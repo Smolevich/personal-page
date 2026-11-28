@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Ролло Полоскун, временная картинка">
+  <!-- Placeholder until the generated character images are approved; see public/character/README.md. -->
+  <rect width="160" height="160" rx="40" fill="#e3ebfb"/>
+  <path d="M34 62 26 22l38 22M126 62l8-40-38 22" fill="#6b6f7a"/>
+  <path d="M36 54 32 32l20 14M124 54l4-22-20 14" fill="#2b2d33"/>
+  <ellipse cx="80" cy="88" rx="56" ry="48" fill="#8a8f9b"/>
+  <path d="M24 84c14-16 34-18 56-6 22-12 42-10 56 6-6 14-22 22-38 18-8-2-12-6-18-6s-10 4-18 6c-16 4-32-4-38-18z" fill="#2b2d33"/>
+  <ellipse cx="80" cy="112" rx="30" ry="22" fill="#f3f2ed"/>
+  <path d="M38 64c10-8 22-10 32-6M122 64c-10-8-22-10-32-6" stroke="#f3f2ed" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <circle cx="58" cy="86" r="9" fill="#f3f2ed"/><circle cx="102" cy="86" r="9" fill="#f3f2ed"/>
+  <circle cx="59" cy="87" r="5" fill="#121317"/><circle cx="101" cy="87" r="5" fill="#121317"/>
+  <ellipse cx="80" cy="104" rx="9" ry="6" fill="#121317"/>
+  <path d="M72 118c4 4 12 4 16 0" stroke="#121317" stroke-width="3" stroke-linecap="round" fill="none"/>
+</svg>
