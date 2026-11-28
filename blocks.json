@@ -1,0 +1,280 @@
+{
+  "$comment": "Catalog of every block the page can render. An agent picks blocks from here and lists them in data.json under x.page.blocks (sections) or in a case's \"figure\" (figures). props are validated against these schemas at build time. A new block type needs an entry here and a component in src/blocks/registry.ts — a test fails if one exists without the other.",
+  "version": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "kind": "section",
+      "purpose": "First screen: name, role, one selling sentence, contacts, the first recommendation as a pull quote, and a figure under it.",
+      "use": "Always first. The figure is x.hero.figure (any figure block); iso-line suits people who run systems or processes.",
+      "reads": ["basics", "x.hero", "x.recommendations[0]"],
+      "props": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "showQuote": { "type": "boolean", "default": true, "description": "Pull quote from the first recommendation." },
+          "showFigure": { "type": "boolean", "default": true }
+        }
+      },
+      "example": { "type": "hero", "props": { "showQuote": true } }
+    },
+    {
+      "type": "stats",
+      "kind": "section",
+      "purpose": "Up to four big numbers, each with a small chart: years, scale, load, count.",
+      "use": "Right after the hero when there are hard numbers. Skip it rather than invent them.",
+      "reads": ["x.hero.facts"],
+      "props": { "type": "object", "additionalProperties": false, "properties": {} },
+      "example": { "type": "stats" }
+    },
+    {
+      "type": "cases",
+      "kind": "section",
+      "purpose": "The main section: each case as problem → decision → why this decision (alternatives) → result, with the customer, metrics and an optional figure.",
+      "use": "Two or three strongest cases. Give each a different figure so the page does not repeat itself.",
+      "reads": ["x.cases"],
+      "props": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "kicker": { "type": "string" },
+          "title": { "type": "string", "description": "**bold** is drawn in the accent colour." },
+          "only": { "type": "array", "items": { "type": "string" }, "description": "Case ids to show, in this order; default all." }
+        }
+      },
+      "example": { "type": "cases", "props": { "kicker": "Кейсы", "title": "Три задачи, **три разных решения**" } }
+    },
+    {
+      "type": "recommendations",
+      "kind": "section",
+      "purpose": "Recommendations from former managers and peers, the first one large on a dark plate.",
+      "use": "Only recommendations with consent.given reach the page; scope private ones disappear once the page is indexable.",
+      "reads": ["x.recommendations"],
+      "props": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": { "kicker": { "type": "string" }, "title": { "type": "string" } }
+      },
+      "example": { "type": "recommendations", "props": { "kicker": "Рекомендации" } }
+    },
+    {
+      "type": "timeline",
+      "kind": "section",
+      "purpose": "Career as bars on a year axis (desktop) and a vertical list (phone).",
+      "use": "When the path itself sells: growth, long tenures, a pivot.",
+      "reads": ["work"],
+      "props": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "kicker": { "type": "string" },
+          "title": { "type": "string" },
+          "from": { "type": "integer", "description": "First year on the axis; default the earliest start." }
+        }
+      },
+      "example": { "type": "timeline", "props": { "kicker": "Путь", "title": "Десять лет, **четыре компании**" } }
+    },
+    {
+      "type": "stack",
+      "kind": "section",
+      "purpose": "Tools grouped by area, core ones highlighted, coloured dots for the companies where each was used.",
+      "use": "After cases and path. The dots link the stack back to the timeline.",
+      "reads": ["x.stack", "work"],
+      "props": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": { "kicker": { "type": "string" }, "title": { "type": "string" } }
+      },
+      "example": { "type": "stack", "props": { "title": "Что в руках" } }
+    },
+    {
+      "type": "contact",
+      "kind": "section",
+      "purpose": "Closing call to action with the allowed contacts.",
+      "use": "Last. Shows nothing but the text if every contact flag is off.",
+      "reads": ["x.contact", "basics", "x.privacy.contacts"],
+      "props": { "type": "object", "additionalProperties": false, "properties": {} },
+      "example": { "type": "contact" }
+    },
+    {
+      "type": "process",
+      "kind": "figure",
+      "purpose": "A process step by step: the main path, branches that drop out with a reason, a retry on a flaky step and compensation that undoes earlier steps. A switch replays each scenario.",
+      "use": "Workflows, orchestration, sagas, funnels, any pipeline where things can fail midway.",
+      "presets": {
+        "supplier-order": "Заказ поставщику: собрать заказ → подтвердить у поставщика → оплатить → принять на склад.",
+        "procurement": "Закупка: заявка → согласование → тендер → договор → поставка.",
+        "ticket-booking": "Бронирование билетов: найти рейс → удержать место → оплатить → выписать билет.",
+        "job-search": "Поиск вакансий: собрать вакансии → отфильтровать → подобрать → откликнуться."
+      },
+      "props": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "preset": { "enum": ["supplier-order", "procurement", "ticket-booking", "job-search"], "description": "Fills every field you leave out." },
+          "title": { "type": "string" },
+          "steps": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 6,
+            "items": {
+              "type": "object",
+              "required": ["id", "title"],
+              "additionalProperties": false,
+              "properties": { "id": { "type": "string" }, "title": { "type": "string" }, "sub": { "type": "string" } }
+            }
+          },
+          "exits": {
+            "type": "array",
+            "description": "Branches that leave the main path after a step, with the reason.",
+            "items": {
+              "type": "object",
+              "required": ["after", "label"],
+              "additionalProperties": false,
+              "properties": {
+                "after": { "type": "string", "description": "Step id." },
+                "label": { "type": "string" },
+                "reason": { "type": "string" },
+                "tone": { "enum": ["skip", "fail"], "default": "skip" }
+              }
+            }
+          },
+          "retry": {
+            "type": "object",
+            "required": ["at"],
+            "additionalProperties": false,
+            "properties": { "at": { "type": "string" }, "label": { "type": "string" }, "attempts": { "type": "integer", "minimum": 2 } }
+          },
+          "compensation": {
+            "type": "object",
+            "required": ["from"],
+            "additionalProperties": false,
+            "properties": {
+              "from": { "type": "string", "description": "The step that fails; every step before it is undone." },
+              "label": { "type": "string" }
+            }
+          },
+          "outcome": { "type": "string", "description": "What the happy path ends with." },
+          "caption": { "type": "string" }
+        }
+      },
+      "example": {
+        "type": "process",
+        "props": {
+          "preset": "supplier-order",
+          "retry": { "at": "confirm", "label": "поставщик молчит — повтор через 5 мин", "attempts": 3 }
+        }
+      }
+    },
+    {
+      "type": "reconcile",
+      "kind": "figure",
+      "purpose": "Reconciliation of two sources: rows on the left and right, each matched, mismatched or without a pair, with the totals.",
+      "use": "Data quality, syncs, migrations, accounting, dedup — anything where two lists have to agree.",
+      "presets": {
+        "warehouse-ledger": "Склад ↔ учёт: остатки на полках против остатков в учётной системе.",
+        "bank-accounting": "Банк ↔ бухгалтерия: выписка против проводок.",
+        "catalog-marketplace": "Каталог ↔ маркетплейс: карточки товаров против выгрузки площадки.",
+        "crm-billing": "CRM ↔ биллинг: клиенты и тарифы в CRM против счетов."
+      },
+      "props": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "preset": { "enum": ["warehouse-ledger", "bank-accounting", "catalog-marketplace", "crm-billing"] },
+          "title": { "type": "string" },
+          "left": { "$ref": "#/definitions/side" },
+          "right": { "$ref": "#/definitions/side" },
+          "rows": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 10,
+            "items": {
+              "type": "object",
+              "required": ["key", "status"],
+              "additionalProperties": false,
+              "properties": {
+                "key": { "type": "string" },
+                "left": { "type": ["string", "null"] },
+                "right": { "type": ["string", "null"] },
+                "status": { "enum": ["match", "mismatch", "no-pair"] },
+                "note": { "type": "string" }
+              }
+            }
+          },
+          "caption": { "type": "string" }
+        },
+        "definitions": {
+          "side": {
+            "type": "object",
+            "required": ["title"],
+            "additionalProperties": false,
+            "properties": { "title": { "type": "string" }, "sub": { "type": "string" } }
+          }
+        }
+      },
+      "example": { "type": "reconcile", "props": { "preset": "warehouse-ledger" } }
+    },
+    {
+      "type": "before-after",
+      "kind": "figure",
+      "purpose": "Paired bars: each metric before and after, with the change in percent.",
+      "use": "When the result is a set of measured improvements: latency, cost, error rate, time to do something.",
+      "props": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["metrics"],
+        "properties": {
+          "title": { "type": "string" },
+          "beforeLabel": { "type": "string", "default": "до" },
+          "afterLabel": { "type": "string", "default": "после" },
+          "metrics": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 5,
+            "items": {
+              "type": "object",
+              "required": ["label", "before", "after"],
+              "additionalProperties": false,
+              "properties": {
+                "label": { "type": "string" },
+                "before": { "type": "number", "minimum": 0 },
+                "after": { "type": "number", "minimum": 0 },
+                "unit": { "type": "string" },
+                "better": { "enum": ["lower", "higher"], "default": "lower" }
+              }
+            }
+          },
+          "caption": { "type": "string" }
+        }
+      },
+      "example": {
+        "type": "before-after",
+        "props": { "metrics": [{ "label": "Время ответа", "before": 840, "after": 210, "unit": "мс", "better": "lower" }] }
+      }
+    },
+    {
+      "type": "iso-line",
+      "kind": "figure",
+      "purpose": "Isometric line of stations on a base plate driven by a controller cabinet; lamps light up station by station.",
+      "use": "Hero figure for people who build systems: each station is a stage of what they run.",
+      "props": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["stations"],
+        "properties": {
+          "label": { "type": "string", "description": "Short text on the cabinet, Latin capitals read best.", "maxLength": 12 },
+          "title": { "type": "string" },
+          "stations": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 5,
+            "items": { "type": "string" }
+          },
+          "caption": { "type": "string" }
+        }
+      },
+      "example": { "type": "iso-line", "props": { "label": "NIGHT OPS", "stations": ["Склад", "Сортировка", "Маршрут", "Кафе"] } }
+    }
+  ]
+}
