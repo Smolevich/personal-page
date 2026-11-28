@@ -1,3 +1,4 @@
+import { fontsHref, resolveLook } from "./look";
 import { isIndexable } from "./privacy";
 import type { PageData } from "./types";
 
@@ -25,6 +26,7 @@ export function headHtml(data: PageData): string {
     `<meta property="og:title" content="${title}" />`,
     `<meta property="og:description" content="${description}" />`,
     `<meta name="twitter:card" content="summary" />`,
+    `<link rel="stylesheet" data-fonts href="${escapeHtml(fontsHref(resolveLook(data.x.theme)))}" />`,
   ];
   if (!isIndexable(data)) tags.push(`<meta name="robots" content="noindex, nofollow" />`);
   return tags.join("\n    ");

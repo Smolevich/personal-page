@@ -1,13 +1,15 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { FigureBlock } from "./blocks/FigureBlock";
+import { LookContext } from "./blocks/lookContext";
 import { FIGURES, SECTIONS } from "./blocks/registry";
 import { initials } from "./blocks/shared";
-import type { PageData, Theme, ThemeName } from "./lib/types";
+import { fontsHref, resolveLook, STYLE_NAMES, STYLES, type Look, type StyleName } from "./lib/look";
+import type { BlockRef, PageData, Theme } from "./lib/types";
 import "./figures/iso/iso.css";
 import "./theme/tokens.css";
 import "./theme/page.css";
+import "./theme/looks.css";
 
-const THEME_LABEL: Record<ThemeName, string> = { paper: "Бумага", night: "Ночь", bold: "Акцент" };
 const NAV: Record<string, [string, string]> = {
   cases: ["#cases", "Кейсы"],
   recommendations: ["#recs", "Рекомендации"],
@@ -23,85 +25,140 @@ const TOKEN_VAR: Record<string, string> = {
   fontDisplay: "--font-display",
   fontText: "--font-text",
 };
-const STORAGE_KEY = "personal-page:skin";
+// In the dashboard these sit in the sticky sidebar; everything else is the main column.
+const SIDEBAR = new Set(["hero", "stats", "contact"]);
+const STORAGE_KEY = "personal-page:style";
 
 export const tokenStyle = (theme?: Theme): CSSProperties =>
   Object.fromEntries(Object.entries(theme?.tokens ?? {}).map(([key, value]) => [TOKEN_VAR[key], value])) as CSSProperties;
 
-function useSkin(theme?: Theme): [ThemeName, (skin: ThemeName) => void] {
-  const initial = theme?.name ?? "paper";
-  const [skin, setSkin] = useState<ThemeName>(initial);
-  // The remembered choice is applied after hydration: the prerendered HTML always shows the data's theme.
+const isStyle = (value: unknown, allowed: StyleName[]): value is StyleName => allowed.includes(value as StyleName);
+
+// The prerendered HTML always shows the data's own look; a link (?style=) or a remembered
+// choice is applied after hydration.
+function useChosenStyle(theme?: Theme): [StyleName | undefined, (style: StyleName) => void] {
+  const allowed = theme?.switcher ?? [];
+  const [chosen, setChosen] = useState<StyleName>();
   useEffect(() => {
+    const fromUrl = new URLSearchParams(window.location.search).get("style");
+    let saved: string | null = null;
     try {
-      const saved = localStorage.getItem(STORAGE_KEY) as ThemeName | null;
-      if (saved && theme?.switcher?.includes(saved)) setSkin(saved);
+      saved = localStorage.getItem(STORAGE_KEY);
     } catch {
-      /* storage blocked: keep the data's theme */
+      /* storage blocked */
     }
-  }, [theme]);
-  const choose = (next: ThemeName) => {
-    setSkin(next);
+    // A shared link may show any style; a remembered choice only one the page offers.
+    const pick = isStyle(fromUrl, STYLE_NAMES) ? fromUrl : isStyle(saved, allowed) ? saved : undefined;
+    if (pick) setChosen(pick);
+  }, []);
+  const choose = (style: StyleName) => {
+    setChosen(style);
     try {
-      localStorage.setItem(STORAGE_KEY, next);
+      localStorage.setItem(STORAGE_KEY, style);
     } catch {
-      /* storage blocked: the choice lasts until reload */
+      /* storage blocked: lasts until reload */
     }
   };
-  return [skin, choose];
+  return [chosen, choose];
+}
+
+function useFonts(look: Look) {
+  useEffect(() => {
+    const href = fontsHref(look);
+    if ([...document.querySelectorAll<HTMLLinkElement>("link[data-fonts]")].some((link) => link.href === href)) return;
+    const link = Object.assign(document.createElement("link"), { rel: "stylesheet", href });
+    link.dataset.fonts = "";
+    document.head.append(link);
+  }, [look]);
+}
+
+function renderBlock(data: PageData, block: BlockRef, i: number): ReactNode {
+  const Section = SECTIONS[block.type];
+  if (Section) return <Section key={i} data={data} props={block.props ?? {}} />;
+  if (FIGURES[block.type])
+    return (
+      <section key={i}>
+        <FigureBlock block={block} fig={`Fig ${i + 1}`} />
+      </section>
+    );
+  return null;
 }
 
 export function App({ data }: { data: PageData }) {
-  const [skin, setSkin] = useSkin(data.x.theme);
+  const [chosen, choose] = useChosenStyle(data.x.theme);
+  const look = resolveLook(data.x.theme, chosen);
+  const active = chosen ?? data.x.theme?.style ?? "blueprint";
+  useFonts(look);
   const blocks = data.x.page.blocks.filter((block) => block.enabled !== false);
   const switcher = data.x.theme?.switcher ?? [];
   const nav = blocks.map((block) => NAV[block.type]).filter(Boolean);
+  const heroFigure = data.x.hero?.figure;
+
+  const body =
+    look.layout === "dashboard" ? (
+      <div className="dash">
+        <aside className="dash-side">{blocks.filter((b) => SIDEBAR.has(b.type)).map((b, i) => renderBlock(data, b, i))}</aside>
+        <div className="dash-main">
+          {heroFigure && heroFigure.enabled !== false && blocks.some((b) => b.type === "hero") && (
+            <div className="hero-fig">
+              <FigureBlock block={heroFigure} fig="Fig 1" />
+            </div>
+          )}
+          {blocks.filter((b) => !SIDEBAR.has(b.type)).map((b, i) => renderBlock(data, b, i + 10))}
+        </div>
+      </div>
+    ) : (
+      blocks.map((block, i) => renderBlock(data, block, i))
+    );
 
   return (
-    <div className="pp" data-skin={skin} style={tokenStyle(data.x.theme)}>
-      <div className="wrap">
-        <nav className="bar" aria-label="Навигация">
-          <a className="mark" href="#top">
-            <i>{initials(data.basics.name)}</i>
-            {data.basics.name}
-          </a>
-          <div className="bar-right">
-            <div className="nav">
-              {nav.map(([href, label]) => (
-                <a key={href} href={href}>
-                  {label}
-                </a>
-              ))}
-            </div>
-            {switcher.length > 1 && (
-              <div className="seg" role="group" aria-label="Тема страницы">
-                {switcher.map((name) => (
-                  <button key={name} type="button" aria-pressed={skin === name} onClick={() => setSkin(name)}>
-                    {THEME_LABEL[name]}
-                  </button>
+    <LookContext.Provider value={look}>
+      <div
+        className="pp"
+        data-skin={look.palette}
+        data-figure={look.figureStyle}
+        data-hero={look.hero}
+        data-layout={look.layout}
+        style={tokenStyle(data.x.theme)}
+      >
+        <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
+          <filter id="pp-rough">
+            <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" />
+            <feDisplacementMap in="SourceGraphic" scale="2.6" />
+          </filter>
+        </svg>
+        <div className="wrap">
+          <nav className="bar" aria-label="Навигация">
+            <a className="mark" href="#top">
+              <i>{initials(data.basics.name)}</i>
+              {data.basics.name}
+            </a>
+            <div className="bar-right">
+              <div className="nav">
+                {nav.map(([href, label]) => (
+                  <a key={href} href={href}>
+                    {label}
+                  </a>
                 ))}
               </div>
-            )}
-          </div>
-        </nav>
-        <main id="top">
-          {blocks.map((block, i) => {
-            const Section = SECTIONS[block.type];
-            if (Section) return <Section key={i} data={data} props={block.props ?? {}} />;
-            if (FIGURES[block.type])
-              return (
-                <section key={i}>
-                  <FigureBlock block={block} fig={`Fig ${i + 1}`} />
-                </section>
-              );
-            return null;
-          })}
-        </main>
-        <footer className="foot">
-          {data.x.sources?.length ? <>Откуда факты: {data.x.sources.join(", ")}. </> : null}
-          Сделано на шаблоне <a href="https://github.com/Smolevich/personal-page">personal-page</a>.
-        </footer>
+              {switcher.length > 1 && (
+                <div className="seg" role="group" aria-label="Стиль страницы">
+                  {switcher.map((name) => (
+                    <button key={name} type="button" aria-pressed={active === name} onClick={() => choose(name)}>
+                      {STYLES[name].label}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </nav>
+          <main id="top">{body}</main>
+          <footer className="foot">
+            {data.x.sources?.length ? <>Откуда факты: {data.x.sources.join(", ")}. </> : null}
+            Сделано на шаблоне <a href="https://github.com/Smolevich/personal-page">personal-page</a>.
+          </footer>
+        </div>
       </div>
-    </div>
+    </LookContext.Provider>
   );
 }

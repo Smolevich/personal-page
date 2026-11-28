@@ -1,4 +1,5 @@
 import type { Fact, PageData } from "../../lib/types";
+import { useLook } from "../lookContext";
 
 function MiniChart({ chart }: { chart: NonNullable<Fact["chart"]> }) {
   const series = chart.series?.length ? chart.series : [1, 2, 3, 4];
@@ -54,7 +55,9 @@ function MiniChart({ chart }: { chart: NonNullable<Fact["chart"]> }) {
 }
 
 export function Stats({ data }: { data: PageData }) {
-  const facts = data.x.hero?.facts ?? [];
+  const look = useLook();
+  // The number hero already shows the first fact in full size.
+  const facts = (data.x.hero?.facts ?? []).slice(look.hero === "number" ? 1 : 0);
   if (!facts.length) return null;
   return (
     <section className="stats-section" aria-label="Цифры">

@@ -1,5 +1,22 @@
 # personal-page
 
+> **Дать любому — из IT и не только — собрать свой опыт максимально ёмко, правдиво и визуально
+> понятно: и самому, и другим.**
+>
+> *Give anyone, in IT or not, a way to lay out their experience as compactly, truthfully and
+> clearly as possible, for themselves and for others.*
+
+Каркас персональной страницы человека — из IT и не только. A personal-page framework for
+anyone, in IT or not.
+
+| Чертёж | Редакция |
+|---|---|
+| ![Чертёж: светлая, изометрия](docs/img/look-blueprint.png) | ![Редакция: засечки, рисованные схемы](docs/img/look-editorial.png) |
+| **Пульт** | **Плакат** |
+| ![Пульт: тёмная панель с главной цифрой](docs/img/look-console.png) | ![Плакат: карточки, путь цветными полосами](docs/img/look-poster.png) |
+
+Один и тот же человек в четырёх стилях: `?style=blueprint|editorial|console|poster` на демо.
+
 **Демо:** https://smolevich.github.io/personal-page/ — енот Ролло Полоскун, персонаж и все факты выдуманы.
 
 [Русский](#русский) · [English](#english)
@@ -38,7 +55,7 @@
 | `x.recommendations` | рекомендации; на страницу попадают только с `consent.given: true` |
 | `x.stack` | стек по группам с отметками компаний |
 | `x.privacy` | контакты показываются только по флагу; `noindex` по умолчанию включён |
-| `x.theme` | `paper` / `night` / `bold`, переключатель тем, свои цвета и шрифты |
+| `x.theme` | стиль страницы (`blueprint`, `editorial`, `console`, `poster`), при желании — отдельные оси и свои цвета |
 
 Полная схема — [`schema/data.schema.json`](schema/data.schema.json), блоки и их параметры —
 [`blocks.json`](blocks.json). Сборка проверяет файл и падает с понятной ошибкой.
@@ -56,6 +73,11 @@ npm run build      # dist/ — готовый статический сайт
 `DATA_PATH=path/to/data.json npm run build`.
 
 ## English
+
+Same person, four looks: `?style=blueprint|editorial|console|poster` on the demo. A style
+combines a palette with its font pair, a figure style (isometric, flat, sketch, geometric), a
+hero (machine, portrait, big number, timeline) and a layout (classic, editorial, dashboard,
+cards); each axis can be set on its own in `x.theme`.
 
 An open template for a personal page: one `data/data.json` in, a prerendered static page
 out. Cases as situation → decision → why this decision → result, figures, recommendations,

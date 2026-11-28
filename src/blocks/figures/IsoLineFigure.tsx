@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { isoLine } from "../../figures/isoLine";
-import { prefersReducedMotion, useInView } from "../shared";
+import { useLook } from "../lookContext";
+import { Plate, prefersReducedMotion, useInView } from "../shared";
 
 export interface IsoLineProps {
   stations: string[];
@@ -11,7 +12,44 @@ export interface IsoLineProps {
 
 const LOOP_MS = 7000;
 
+// The same line as a flat schematic: readable at any width, animated by CSS alone.
+function FlatLine({ props, fig }: { props: IsoLineProps; fig: string }) {
+  const n = props.stations.length;
+  return (
+    <div>
+      <Plate fig={fig} title={props.title}>
+        <div className="fl" style={{ "--n": n } as React.CSSProperties}>
+          {props.label && (
+            <div className="fl-cab">
+              <b>{props.label}</b>
+              <span>управляет линией</span>
+            </div>
+          )}
+          <ol className="fl-line">
+            {props.stations.map((station, i) => (
+              <li key={station} className="fl-st" style={{ "--i": i } as React.CSSProperties}>
+                <em>{String(i + 1).padStart(2, "0")}</em>
+                <b>{station}</b>
+                <s className="fl-lamp" aria-hidden="true" />
+              </li>
+            ))}
+          </ol>
+          <div className="fl-track" aria-hidden="true">
+            <span className="fl-crate" />
+          </div>
+        </div>
+      </Plate>
+      {props.caption && <p className="fig-caption">{props.caption}</p>}
+    </div>
+  );
+}
+
 export function IsoLineFigure({ props, fig }: { props: IsoLineProps; fig: string }) {
+  const look = useLook();
+  return look.figureStyle === "iso" ? <IsoLine props={props} fig={fig} /> : <FlatLine props={props} fig={fig} />;
+}
+
+function IsoLine({ props, fig }: { props: IsoLineProps; fig: string }) {
   const model = useMemo(() => isoLine(props.stations, props.label, props.title), [props]);
   const stage = useRef<HTMLDivElement>(null);
   const [ref, inView] = useInView<HTMLDivElement>();

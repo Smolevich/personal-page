@@ -58,11 +58,40 @@ describe("page", () => {
     expect(html).not.toContain("t.me/hidden");
   });
 
-  test("offers a theme switcher only when the data asks for one", () => {
+  test("offers a style switcher only when the data asks for one", () => {
     render(<App data={demo} />);
-    expect(screen.getByRole("group", { name: "Тема страницы" })).toBeTruthy();
+    expect(screen.getByRole("group", { name: "Стиль страницы" })).toBeTruthy();
     render(<App data={aPage()} />);
-    expect(screen.getAllByRole("group", { name: "Тема страницы" })).toHaveLength(1);
+    expect(screen.getAllByRole("group", { name: "Стиль страницы" })).toHaveLength(1);
+  });
+
+  test("a style sets palette, figures, hero and layout, and data can override one axis", () => {
+    const html = renderToString(<App data={aPage({ theme: { style: "console", layout: "classic" } })} />);
+    expect(html).toContain('data-skin="night"');
+    expect(html).toContain('data-figure="flat"');
+    expect(html).toContain('data-hero="number"');
+    expect(html).toContain('data-layout="classic"');
+  });
+
+  test("the number hero shows the first fact large and the stats skip it", () => {
+    const facts = [{ value: "99,3 %", label: "без ручного разбора" }, { value: "60 кафе", label: "каждую ночь" }];
+    render(<App data={aPage({ hero: { facts }, theme: { hero: "number" }, page: { blocks: [{ type: "hero" }, { type: "stats" }] } })} />);
+    expect(screen.getAllByText("99,3 %")).toHaveLength(1);
+    expect(screen.getByText("60 кафе")).toBeTruthy();
+  });
+
+  test("the dashboard puts the profile in a sidebar and the work beside it", () => {
+    render(<App data={{ ...demo, x: { ...demo.x, theme: { style: "console" } } }} />);
+    const side = document.querySelector(".dash-side")!;
+    expect(within(side as HTMLElement).getByRole("heading", { level: 1, name: "Ролло Полоскун" })).toBeTruthy();
+    expect(side.querySelector("#cases")).toBeNull();
+    expect(document.querySelector(".dash-main #cases")).toBeTruthy();
+  });
+
+  test("outside the isometric style the hero line is drawn flat with readable station names", () => {
+    render(<App data={{ ...demo, x: { ...demo.x, theme: { style: "console", hero: "machine" } } }} />);
+    expect(document.querySelector(".iso-stage")).toBeNull();
+    expect(screen.getAllByText("Сортировка").some((el) => el.closest(".fl-st"))).toBe(true);
   });
 
   test("token overrides from the data reach the page", () => {
@@ -81,5 +110,11 @@ describe("head", () => {
     const head = headHtml(demo);
     expect(head).toContain('<meta property="og:title" content="Ролло Полоскун — Tech Lead, Ночная логистика" />');
     expect(head).toContain("чинится сама");
+  });
+
+  test("loads only the fonts of the page's own style", () => {
+    expect(headHtml(aPage({ theme: { style: "editorial" } }))).toContain("Playfair+Display");
+    expect(headHtml(aPage({ theme: { style: "editorial" } }))).toContain("Caveat");
+    expect(headHtml(aPage())).not.toContain("Playfair");
   });
 });
