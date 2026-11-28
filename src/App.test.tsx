@@ -1,10 +1,85 @@
-import { render, screen } from "@testing-library/react";
-import { expect, test } from "vitest";
+import { render, screen, within } from "@testing-library/react";
+import { readFileSync } from "node:fs";
+import { renderToString } from "react-dom/server";
+import { describe, expect, test } from "vitest";
 import { App } from "./App";
-import { aPage } from "./test/fixture";
+import { headHtml } from "./lib/head";
+import { applyPrivacy } from "./lib/privacy";
+import type { PageData } from "./lib/types";
+import { aCase, aPage } from "./test/fixture";
 
-test("shows the person's name and role", () => {
-  render(<App data={aPage()} />);
-  expect(screen.getByRole("heading", { name: "Ролло Полоскун" })).toBeTruthy();
-  expect(screen.getByText("Tech Lead")).toBeTruthy();
+const demo: PageData = applyPrivacy(JSON.parse(readFileSync("data/data.json", "utf8")));
+
+describe("page", () => {
+  test("renders blocks in the order the data lists them", () => {
+    const data = aPage({ cases: [aCase()], page: { blocks: [{ type: "cases", props: { title: "Кейсы" } }, { type: "hero" }] } });
+    const html = renderToString(<App data={data} />);
+    expect(html.indexOf("Кейсы")).toBeLessThan(html.indexOf("<h1>"));
+  });
+
+  test("a disabled block is not rendered", () => {
+    const data = aPage({ cases: [aCase()], page: { blocks: [{ type: "hero" }, { type: "cases", enabled: false }] } });
+    render(<App data={data} />);
+    expect(screen.queryByText("Заказы поставщикам")).toBeNull();
+  });
+
+  test("every case shows the customer and the situation, decision, why and result in that order", () => {
+    render(<App data={demo} />);
+    const card = document.getElementById("case-supplier-orders")!;
+    expect(within(card).getByText("отдел закупок")).toBeTruthy();
+    expect(within(card).getByText("внутренний заказчик")).toBeTruthy();
+    const headings = within(card).getAllByRole("heading", { level: 4 }).map((h) => h.textContent);
+    expect(headings).toEqual(["!Ситуация", "→Решение", "?Почему так", "✓Результат"]);
+    expect(within(card).getByText("Готовая закупочная система")).toBeTruthy();
+  });
+
+  test("the demo shows three different figure kinds across its cases", () => {
+    render(<App data={demo} />);
+    expect(screen.getByText("Подтвердить у поставщика")).toBeTruthy();
+    expect(screen.getByText("кафе ничего не заказало — дальше не идём")).toBeTruthy();
+    expect(screen.getByText(/совпало 4 · расхождений 1 · без пары 2/)).toBeTruthy();
+    expect(screen.getByText("−83 %")).toBeTruthy();
+  });
+
+  test("an invented recommendation says so on the page", () => {
+    render(<App data={demo} />);
+    expect(screen.getAllByText("Персонаж выдуман: это демо шаблона")).toHaveLength(2);
+  });
+
+  test("a contact hidden by privacy does not appear anywhere in the markup", () => {
+    const data = applyPrivacy(
+      aPage({ page: { blocks: [{ type: "hero" }, { type: "contact" }] } }, {
+        email: "hidden@example.com",
+        profiles: [{ network: "Telegram", url: "https://t.me/hidden" }],
+      }),
+    );
+    const html = renderToString(<App data={data} />);
+    expect(html).not.toContain("hidden@example.com");
+    expect(html).not.toContain("t.me/hidden");
+  });
+
+  test("offers a theme switcher only when the data asks for one", () => {
+    render(<App data={demo} />);
+    expect(screen.getByRole("group", { name: "Тема страницы" })).toBeTruthy();
+    render(<App data={aPage()} />);
+    expect(screen.getAllByRole("group", { name: "Тема страницы" })).toHaveLength(1);
+  });
+
+  test("token overrides from the data reach the page", () => {
+    const html = renderToString(<App data={aPage({ theme: { tokens: { accent: "#ff00aa" } } })} />);
+    expect(html).toContain("--acc:#ff00aa");
+  });
+});
+
+describe("head", () => {
+  test("a page is noindex until the data says otherwise", () => {
+    expect(headHtml(aPage())).toContain('name="robots" content="noindex, nofollow"');
+    expect(headHtml(aPage({ privacy: { noindex: false } }))).not.toContain("noindex");
+  });
+
+  test("carries the title and description for link previews", () => {
+    const head = headHtml(demo);
+    expect(head).toContain('<meta property="og:title" content="Ролло Полоскун — Tech Lead, Ночная логистика" />');
+    expect(head).toContain("чинится сама");
+  });
 });

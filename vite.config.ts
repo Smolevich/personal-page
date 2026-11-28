@@ -9,6 +9,7 @@ export default defineConfig({
   plugins: [react(), pageData(process.env.DATA_PATH ?? "data/data.json")],
   test: {
     environment: "jsdom",
+    setupFiles: ["src/test/setup.ts"],
     // An agent harness can put a worktree with its own copy of every test inside the repo.
     exclude: ["**/node_modules/**", "**/dist/**", "**/dist-ssr/**", "**/.claude/**"],
   },

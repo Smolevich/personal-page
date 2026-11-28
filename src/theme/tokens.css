@@ -1,12 +1,88 @@
-:root {
+/* Design tokens. A theme ("skin") is a set of these variables; every block reads only them.
+   paper — from the reference page, light with an automatic dark variant;
+   night — dark, monospace headings; bold — big type, one loud accent. */
+
+.pp,
+.pp[data-skin="paper"] {
   color-scheme: light;
-  --bg: #f3f2ed;
-  --surface: #fbfbf8;
-  --ink: #121317;
-  --muted: #5d6270;
-  --line: #dfded6;
-  --acc: #2a62d6;
+  --bg: #f3f2ed; --bg2: #ebeae3; --surface: #fbfbf8;
+  --ink: #121317; --ink2: #2c2f37; --muted: #5d6270; --line: #dfded6; --line2: #cfcec5;
+  --acc: #2a62d6; --acc-ink: #1d4fb8; --acc-soft: #e3ebfb; --acc-top: #cfdcf8;
+  --acc-s0: #9db8ef; --acc-s1: #adc4f2; --acc-s2: #bdd0f5; --acc-s3: #c9d8f7;
+  --ok: #1f9d6b; --ok-soft: #dcf2e8; --warn: #d98300; --warn-soft: #fbecd2; --bad: #d9433d; --bad-soft: #fae0de;
+  --c1: #2a78d6; --c2: #eb6834; --c3: #1baf7a; --c4: #eda100; --c5: #e87ba4; --c6: #008300;
+  --quote-bg: #121317; --quote-ink: #f3f2ed; --quote-mark: rgba(91, 140, 255, .45);
+  --shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 0 0 1px rgba(18,19,23,.06), 0 2px 4px -2px rgba(18,19,23,.06), 0 12px 32px -12px rgba(18,19,23,.14);
+  --grid: rgba(18, 19, 23, .045);
+  --radius: 28px; --radius-sm: 16px;
+  --font-display: "Unbounded", "Golos Text", sans-serif;
+  --font-text: "Golos Text", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --display-weight: 600; --display-track: -.03em;
+
+  --anatomy-page: var(--bg); --anatomy-card: var(--surface); --anatomy-text: #57575a; --anatomy-strong: #18181a; --anatomy-muted: #8c8c90;
+  --anatomy-paper: var(--surface); --anatomy-face: #ffffff; --anatomy-top: #ffffff;
+  --anatomy-shade-0: #d9d8d3; --anatomy-shade-1: #e3e2dd; --anatomy-shade-2: #ebeae6; --anatomy-shade-3: #f3f2ef;
+  --anatomy-lit-top: #ffffff; --anatomy-lit-shade: #eeeeeb;
+  --anatomy-hi: #26262a; --anatomy-mid: #85858b; --anatomy-lo: #b2b2b6; --anatomy-faint: #d2d2d4; --anatomy-lit: #0d1b3d;
+  --anatomy-halo: #7d7d72; --anatomy-halo-opacity: .3; --anatomy-dot: #3a3a3e;
+  --anatomy-red: var(--bad); --anatomy-green: var(--ok); --anatomy-blue: var(--acc);
+  --anatomy-weight: .6px; --anatomy-mono: var(--font-mono); --anatomy-ease: cubic-bezier(.32, .72, 0, 1);
 }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 "Golos Text", system-ui, sans-serif; }
-.wrap { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+
+/* Dark values shared by paper-in-dark-mode and night. */
+.pp[data-skin="night"] {
+  color-scheme: dark;
+  --bg: #0c0d10; --bg2: #121419; --surface: #15171c;
+  --ink: #eceef2; --ink2: #cfd3db; --muted: #99a0ad; --line: #252830; --line2: #30343e;
+  --acc: #3ddc97; --acc-ink: #6ff0b6; --acc-soft: #0f2a20; --acc-top: #1c4a37;
+  --acc-s0: #0f2a20; --acc-s1: #12321f; --acc-s2: #163b2a; --acc-s3: #1a4431;
+  --ok: #35c48a; --ok-soft: #10301f; --warn: #f0a630; --warn-soft: #33260c; --bad: #f06560; --bad-soft: #3a1715;
+  --c1: #3987e5; --c2: #d95926; --c3: #199e70; --c4: #c98500; --c5: #d55181; --c6: #0ca30c;
+  --quote-bg: #10231b; --quote-ink: #eceef2; --quote-mark: rgba(61, 220, 151, .35);
+  --shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 0 0 1px rgba(255,255,255,.06), 0 12px 32px -12px rgba(0,0,0,.6);
+  --grid: rgba(255, 255, 255, .035);
+  --radius: 14px; --radius-sm: 10px;
+  --font-display: "JetBrains Mono", ui-monospace, monospace;
+  --display-weight: 600; --display-track: -.04em;
+  --anatomy-text: #a3a3a3; --anatomy-strong: #e6e6e6; --anatomy-muted: #6e6e6e;
+  --anatomy-face: #1d1f25; --anatomy-top: #20232a;
+  --anatomy-shade-0: #101115; --anatomy-shade-1: #13151a; --anatomy-shade-2: #171a1f; --anatomy-shade-3: #1b1e24;
+  --anatomy-lit-top: #2a2d35; --anatomy-lit-shade: #1f2228;
+  --anatomy-hi: #d6d8de; --anatomy-mid: #6c707a; --anatomy-lo: #41444c; --anatomy-faint: #2b2e35; --anatomy-lit: #ffffff;
+  --anatomy-halo: #000000; --anatomy-halo-opacity: .85; --anatomy-dot: #e6e6e6;
+}
+
+@media (prefers-color-scheme: dark) {
+  .pp[data-skin="paper"]:not([data-mode="light"]) {
+    color-scheme: dark;
+    --bg: #0c0d10; --bg2: #121419; --surface: #15171c;
+    --ink: #eceef2; --ink2: #cfd3db; --muted: #99a0ad; --line: #252830; --line2: #30343e;
+    --acc: #5b8cff; --acc-ink: #8eb0ff; --acc-soft: #17213a; --acc-top: #2a3f73;
+    --acc-s0: #16244a; --acc-s1: #1a2b57; --acc-s2: #1f3263; --acc-s3: #24396b;
+    --ok: #35c48a; --ok-soft: #10301f; --warn: #f0a630; --warn-soft: #33260c; --bad: #f06560; --bad-soft: #3a1715;
+    --quote-bg: #1b2236; --quote-ink: #eceef2;
+    --shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 0 0 1px rgba(255,255,255,.06), 0 12px 32px -12px rgba(0,0,0,.6);
+    --grid: rgba(255, 255, 255, .035);
+    --anatomy-text: #a3a3a3; --anatomy-strong: #e6e6e6; --anatomy-muted: #6e6e6e;
+    --anatomy-face: #1d1f25; --anatomy-top: #20232a;
+    --anatomy-shade-0: #101115; --anatomy-shade-1: #13151a; --anatomy-shade-2: #171a1f; --anatomy-shade-3: #1b1e24;
+    --anatomy-lit-top: #2a2d35; --anatomy-lit-shade: #1f2228;
+    --anatomy-hi: #d6d8de; --anatomy-mid: #6c707a; --anatomy-lo: #41444c; --anatomy-faint: #2b2e35; --anatomy-lit: #ffffff;
+    --anatomy-halo: #000000; --anatomy-halo-opacity: .85; --anatomy-dot: #e6e6e6;
+  }
+}
+
+.pp[data-skin="bold"] {
+  color-scheme: light;
+  --bg: #ffffff; --bg2: #f4f4f4; --surface: #ffffff;
+  --ink: #0a0a0a; --ink2: #1f1f1f; --muted: #5c5c5c; --line: #e6e6e6; --line2: #d0d0d0;
+  --acc: #ff4f1f; --acc-ink: #e03a0c; --acc-soft: #ffe8df; --acc-top: #ffd2c2;
+  --acc-s0: #ff9f82; --acc-s1: #ffb29b; --acc-s2: #ffc4b2; --acc-s3: #ffd5c7;
+  --quote-bg: #ff4f1f; --quote-ink: #ffffff; --quote-mark: rgba(10, 10, 10, .25);
+  --shadow: 0 0 0 2px #0a0a0a;
+  --grid: transparent;
+  --radius: 4px; --radius-sm: 4px;
+  --display-weight: 700; --display-track: -.05em;
+  --anatomy-halo-opacity: .15;
+}
