@@ -44,7 +44,7 @@ jobs:
 
       - run: npm ci --ignore-scripts
 
-      - run: npm run build
+      - run: npm run build && npm run build:examples
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
 

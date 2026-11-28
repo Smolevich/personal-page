@@ -4,7 +4,7 @@ import { readFileSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-const dist = resolve("dist");
+const dist = resolve(process.argv[2] ?? "dist");
 const ssrEntry = pathToFileURL(resolve("dist-ssr/entry-server.js")).href;
 const { render } = await import(ssrEntry);
 
@@ -15,4 +15,4 @@ if (!template.includes("<!--app-html-->") || !template.includes("<!--app-head-->
 }
 writeFileSync(resolve(dist, "index.html"), template.replace("<!--app-head-->", head).replace("<!--app-html-->", html));
 rmSync(resolve("dist-ssr"), { recursive: true, force: true });
-console.log(`prerendered dist/index.html (${html.length} chars of markup)`);
+console.log(`prerendered ${dist}/index.html (${html.length} chars of markup)`);

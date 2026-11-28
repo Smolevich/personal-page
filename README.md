@@ -17,7 +17,9 @@ anyone, in IT or not.
 
 Один и тот же человек в четырёх стилях: `?style=blueprint|editorial|console|poster` на демо.
 
-**Демо:** https://smolevich.github.io/personal-page/ — енот Ролло Полоскун, персонаж и все факты выдуманы.
+**Демо:** https://smolevich.github.io/personal-page/ — енот Ролло Полоскун, техлид;
+[второй пример](https://smolevich.github.io/personal-page/examples/chef/) — барсучиха Марфа,
+шеф-повар. Персонажи и все факты выдуманы.
 
 [Русский](#русский) · [English](#english)
 
@@ -37,8 +39,10 @@ anyone, in IT or not.
 1. Нажмите **Use this template** → создайте свой репозиторий. Если данные не должны быть
    публичными — сделайте репозиторий приватным и публикуйте через Cloudflare Pages
    (бесплатный GitHub Pages требует публичный репозиторий, а с ним и ваш `data.json`).
-2. Замените `data/data.json` своими данными. Проще всего — отдать агенту резюме и этот
-   репозиторий и попросить «заполни data.json по AGENT.md»: он задаст недостающие вопросы.
+2. Замените `data/data.json` своими данными — для обычной страницы это единственный файл,
+   который нужно менять. Начните с ближайшего примера в `data/examples/`. Проще всего —
+   отдать агенту резюме и этот репозиторий и попросить «заполни data.json по AGENT.md»: он
+   расспросит вас по [INTERVIEW.md](INTERVIEW.md), чтобы вы не преуменьшили свой опыт.
 3. Положите фото в `public/character/` и укажите путь в `basics.image`.
 4. Проверьте локально (ниже) и опубликуйте. GitHub Pages включается сам после первого
    зелёного CI на `main` (Settings → Pages → ветка `gh-pages`).
@@ -88,8 +92,10 @@ Built for agents: every block is listed in [`blocks.json`](blocks.json) with its
 when to use it, a props schema and an example, so an agent can compose a page without reading
 the code. Agent instructions: [`AGENT.md`](AGENT.md).
 
-**Make your own:** click **Use this template**, replace `data/data.json` (or hand your résumé
-and this repo to your agent and ask it to fill `data.json` following `AGENT.md`), put your photo
+**Make your own:** click **Use this template** and replace `data/data.json`, the only file a
+basic page needs, starting from the closest example in `data/examples/` (or hand your résumé and
+this repo to your agent and ask it to fill `data.json` following `AGENT.md`; it interviews you
+with [INTERVIEW.md](INTERVIEW.md) so you do not undersell yourself), put your photo
 in `public/character/`, then run `npm ci && npm test && npm run dev`. Keep the repo private and
 deploy to Cloudflare Pages if your data should not be public; GitHub Pages on a free plan needs
 a public repo.

@@ -248,6 +248,7 @@
       "noindex": false
     },
     "theme": { "style": "blueprint", "switcher": ["blueprint", "editorial", "console", "poster"] },
+    "alternates": [{ "label": "Другой пример: шеф-повар", "href": "examples/chef/" }],
     "contact": {
       "title": "Нужен техлид на ночную смену?",
       "text": "Отвечаю в Telegram в течение дня. Это демо шаблона personal-page: енот, компании и рекомендации выдуманы."

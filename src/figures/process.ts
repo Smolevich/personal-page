@@ -22,7 +22,15 @@ export interface ProcessProps {
   caption?: string;
 }
 
-export type PresetName = "supplier-order" | "procurement" | "ticket-booking" | "job-search";
+export type PresetName =
+  | "supplier-order"
+  | "procurement"
+  | "ticket-booking"
+  | "job-search"
+  | "venue-launch"
+  | "renovation"
+  | "event"
+  | "client-care";
 
 export interface Process {
   title: string;
@@ -96,6 +104,59 @@ export const PRESETS: Record<PresetName, Process> = {
     retry: { at: "collect", label: "сайт не ответил — повтор", attempts: 3 },
     compensation: { from: "apply", label: "отклик не ушёл — убрать из «отправленных»" },
     outcome: "отклик отправлен",
+  },
+  "venue-launch": {
+    title: "Открытие точки",
+    steps: [
+      { id: "place", title: "Найти помещение", sub: "трафик и аренда" },
+      { id: "permits", title: "Разрешения", sub: "санитария, пожарные" },
+      { id: "fitout", title: "Ремонт и оборудование", sub: "под меню и поток" },
+      { id: "team", title: "Набрать команду", sub: "и обучить" },
+      { id: "open", title: "Открыться", sub: "мягкий старт" },
+    ],
+    exits: [{ after: "place", label: "Не подошло место", reason: "мало людей рядом — ищем дальше", tone: "skip" }],
+    retry: { at: "permits", label: "замечания проверки — исправить и подать снова", attempts: 2 },
+    compensation: { from: "open", label: "старт сорван — отложить открытие, команду на другие точки" },
+    outcome: "точка работает",
+  },
+  renovation: {
+    title: "Ремонт",
+    steps: [
+      { id: "plan", title: "Смета и план", sub: "что, где, за сколько" },
+      { id: "buy", title: "Закупка материалов", sub: "по смете" },
+      { id: "rough", title: "Черновые работы", sub: "стены, коммуникации" },
+      { id: "finish", title: "Чистовая отделка", sub: "и приёмка" },
+    ],
+    exits: [{ after: "plan", label: "Не влезли в бюджет", reason: "урезаем объём до утверждения", tone: "skip" }],
+    retry: { at: "buy", label: "нет нужного в наличии — ищем замену", attempts: 3 },
+    compensation: { from: "finish", label: "брак отделки — вернуть материал, переделать за счёт бригады" },
+    outcome: "ремонт сдан в срок",
+  },
+  event: {
+    title: "Мероприятие",
+    steps: [
+      { id: "idea", title: "Формат и бюджет", sub: "для кого и зачем" },
+      { id: "venue", title: "Площадка и подрядчики", sub: "договоры" },
+      { id: "invite", title: "Приглашения", sub: "регистрация гостей" },
+      { id: "day", title: "День события", sub: "сценарий по минутам" },
+    ],
+    exits: [{ after: "invite", label: "Мало регистраций", reason: "переносим или меняем формат", tone: "skip" }],
+    retry: { at: "venue", label: "площадка отказала — следующая из списка", attempts: 3 },
+    compensation: { from: "day", label: "отмена — вернуть предоплаты и билеты гостям" },
+    outcome: "событие прошло",
+  },
+  "client-care": {
+    title: "Сопровождение клиента",
+    steps: [
+      { id: "request", title: "Обращение", sub: "что случилось" },
+      { id: "diagnose", title: "Разобраться", sub: "уточнить детали" },
+      { id: "solve", title: "Решить", sub: "сделать или назначить" },
+      { id: "follow", title: "Проверить через неделю", sub: "всё ли в порядке" },
+    ],
+    exits: [{ after: "request", label: "Не наш вопрос", reason: "передаём тем, кто поможет", tone: "skip" }],
+    retry: { at: "diagnose", label: "клиент не на связи — перезвонить", attempts: 3 },
+    compensation: { from: "follow", label: "проблема вернулась — извиниться и вернуть деньги" },
+    outcome: "клиент доволен и остаётся",
   },
 };
 

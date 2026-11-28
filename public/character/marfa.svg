@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Марфа Барсукова, временная картинка">
+  <!-- Placeholder for the second demo character until generated images are approved. -->
+  <rect width="160" height="160" rx="40" fill="#f3e2d6"/>
+  <ellipse cx="80" cy="92" rx="54" ry="46" fill="#d9d4cc"/>
+  <path d="M80 46c-10 0-16 10-16 30v40h32V76c0-20-6-30-16-30z" fill="#f6f1e7"/>
+  <path d="M36 70c8-18 20-26 30-24l-4 52c-12 2-24-8-26-28zM124 70c-8-18-20-26-30-24l4 52c12 2 24-8 26-28z" fill="#2b2622"/>
+  <circle cx="34" cy="58" r="10" fill="#2b2622"/><circle cx="126" cy="58" r="10" fill="#2b2622"/>
+  <circle cx="60" cy="86" r="6" fill="#f6f1e7"/><circle cx="100" cy="86" r="6" fill="#f6f1e7"/>
+  <circle cx="60" cy="87" r="3.5" fill="#121317"/><circle cx="100" cy="87" r="3.5" fill="#121317"/>
+  <ellipse cx="80" cy="116" rx="8" ry="5.5" fill="#121317"/>
+  <path d="M52 30h56v10c0 6-6 10-12 10H64c-6 0-12-4-12-10z" fill="#ffffff" stroke="#cfc4ae" stroke-width="2"/>
+  <ellipse cx="80" cy="28" rx="30" ry="14" fill="#ffffff" stroke="#cfc4ae" stroke-width="2"/>
+</svg>
