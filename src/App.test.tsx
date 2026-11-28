@@ -8,7 +8,7 @@ import { applyPrivacy } from "./lib/privacy";
 import type { PageData } from "./lib/types";
 import { aCase, aPage } from "./test/fixture";
 
-const demo: PageData = applyPrivacy(JSON.parse(readFileSync("data/data.json", "utf8")));
+const demo: PageData = applyPrivacy(JSON.parse(readFileSync("data/examples/rollo.json", "utf8")));
 
 describe("page", () => {
   test("renders blocks in the order the data lists them", () => {
@@ -39,6 +39,14 @@ describe("page", () => {
     expect(screen.getByText("кафе ничего не заказало — дальше не идём")).toBeTruthy();
     expect(screen.getByText(/совпало 4 · расхождений 1 · без пары 2/)).toBeTruthy();
     expect(screen.getByText("−83 %")).toBeTruthy();
+  });
+
+  test("reconcile rows taken from a preset are labelled as an illustration, the person's own rows are not", () => {
+    const page = (rows?: unknown) =>
+      aPage({ cases: [aCase({ figure: { type: "reconcile", props: { preset: "schedule-attendance", ...(rows ? { rows } : {}) } } })], page: { blocks: [{ type: "cases" }] } });
+    expect(renderToString(<App data={page()} />)).toContain("Строки — условный пример.");
+    const own = [{ key: "A", left: "1", right: "1", status: "match" }, { key: "B", left: "2", right: "3", status: "mismatch" }];
+    expect(renderToString(<App data={page(own)} />)).not.toContain("условный пример");
   });
 
   test("an invented recommendation says so on the page", () => {

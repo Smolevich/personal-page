@@ -118,6 +118,7 @@ export interface PageData {
     theme?: Theme;
     page: { blocks: BlockRef[] };
     contact?: { title?: string; text?: string };
+    alternates?: { label: string; href: string }[];
     sources?: string[];
   };
 }

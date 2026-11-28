@@ -72,7 +72,9 @@ export function ReconcileFigure({ props, fig }: { props: ReconcileProps; fig: st
           ))}
         </div>
       </Plate>
-      {model.caption && <p className="fig-caption">{model.caption}</p>}
+      {(model.caption || model.illustrative) && (
+        <p className="fig-caption">{[model.illustrative && "Строки — условный пример.", model.caption].filter(Boolean).join(" ")}</p>
+      )}
     </div>
   );
 }

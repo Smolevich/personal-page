@@ -1,102 +1,129 @@
 # AGENT.md — how to build someone's page with this template
 
-You are turning a person's experience into a page. The input is a `data.json` exported from
-find-job, or a résumé and a conversation from scratch. The output is `data/data.json` that
-passes `npm test` and `npm run build`, plus theme choices. You rarely need to touch code.
+The template exists to let anyone — in IT or not — lay out their experience as compactly,
+truthfully and clearly as possible, for themselves and for others. A cook, a teacher, a nurse
+or an engineer get the same blocks; only the words and the figures' presets differ.
+
+**Input:** a `data.json` exported from find-job, or a résumé / a short bio and a conversation.
+**Output:** `data/data.json` that passes `npm test` and `npm run build`.
+**A basic page is one edited file: `data/data.json`.** You do not touch code, tests or CSS. If a
+test fails after you only edited `data/data.json`, that is a bug in the template — report it
+instead of editing the test.
+
+Start by copying the example closest to the person: `data/examples/rollo.json` (a tech lead,
+three cases) or `data/examples/chef.json` (a chef and bistro owner, three cases).
 
 ## 1. Facts
 
 - Nothing invented. Every number comes from the person or their documents.
-- No number — write the sentence without one. The build warns about a case result with no
-  number: ask for it, do not make one up.
-- Anything doubtful (a title, a date, who did what) — ask the person.
+- An estimate is marked: `≈ 20 %` or a range. No number — write the result in words. The build
+  then warns that a result has no number; that warning is fine, a made-up number is not.
+- Employers, clients and people are named only with permission; under an NDA, generalise.
 - Put where facts came from in `x.sources` (`resume`, `linkedin`, `chat:<id>`, `self`).
 
-## 2. Privacy
+## 2. The interview
 
-- Contacts appear only if `x.privacy.contacts.<kind>` is `true`. Ask which ones.
-- A recommendation appears only with `consent.given: true`; `scope: "private"` ones vanish once
-  the page is indexable. Never set consent on someone's behalf.
-- `x.privacy.noindex` stays `true` until the person says «публикуем».
+People undersell themselves. Follow **[INTERVIEW.md](INTERVIEW.md)**: honesty rules, a warm-up
+by job, probes that surface hidden impact, probes per field (sales, medicine, teaching, design,
+logistics, hospitality, IT), before/after numbers, a self-check and a 10-question short version.
+
+Each case needs, in this order (the schema requires all of them):
+
+| Field | Ask |
+|---|---|
+| `customer {name, kind}` | Who was it for — `internal` (a department, a team) or `external` (a client)? |
+| `problem` | What was wrong before, and what did it cost? |
+| `decision` | What did you decide and actually do? |
+| `why {alternatives[], argument}` | What else was considered, why not that, what settled it? |
+| `result` (+ up to 3 `metrics`) | What changed, in numbers if there are any? |
+
+If the person only names rejected options, `why.argument` is one sentence on why the chosen path
+is better, built from their own words — read it back to them. Two or three strong cases beat
+five weak ones.
+
+When you cannot talk to the person (a batch run), write the questions you would ask in your
+report and take the most conservative reading of the input.
+
+## 3. Privacy — automatic, do not work around it
+
+- Contacts appear only if `x.privacy.contacts.<kind>` is `true`.
+- A recommendation appears only with `consent.given: true`. If the person has not asked the
+  author yet, keep it in the file with `"consent": { "given": false }` — it is dropped before
+  render (including the hero quote), and it is ready once consent arrives. Do not disable
+  blocks to hide it.
+- `x.privacy.noindex` stays `true` (the default) until the person says «публикуем».
 - `showEmployers: false` / `showDates: false` hide company names and dates everywhere.
-- `src/lib/privacy.ts` enforces all of this before render; do not route data around it.
-
-## 3. Interview for each case
-
-Cases are the core of the page, and the schema requires every part. Ask in this order and keep
-the person's own words where possible:
-
-1. **Customer** — «Для кого это делалось? Это внутренний заказчик (отдел, команда) или внешний
-   клиент?» → `customer: { name, kind: "internal" | "external" }`.
-2. **Situation** — «Что было сломано или медленно до вас и во что это обходилось? Есть цифра
-   "до"?» → `problem`.
-3. **Decision** — «Что вы решили сделать и что конкретно построили?» → `decision`.
-4. **Why this decision** — «Какие ещё варианты рассматривали и почему отказались от каждого?
-   Какой аргумент всё решил?» → `why.alternatives[] { option, rejected }`, `why.argument`.
-5. **Result** — «Что изменилось? Какая цифра "после"? Кто это подтвердит?» → `result`, and up to
-   three `metrics { value, label }`.
-
-Then pick a figure for the case (section 5). Two or three strong cases beat five weak ones.
+- `src/lib/privacy.ts` enforces all of this before anything is rendered or bundled.
 
 ## 4. Steps
 
-1. `npm ci` → `npm test` (green before you change anything).
-2. Fill `data/data.json` from the input; ask the case questions above for what is missing.
-3. Ask three questions about taste: tone (strict / warm / bold), a favourite colour or brand,
-   what matters more (cases or career path). Map them to `x.theme` (section 6).
-4. `npm test && npm run build`, then look at the page at **375 px and 1280 px**: no horizontal
-   scroll, every theme in the switcher readable.
-5. Deploy following the person's choice (deploy guides: `docs/deploy.md`, coming next).
+1. `npm ci`, then `npm test` — green before you change anything.
+2. Copy the closest example over `data/data.json` and replace its content with the person's.
+   Remove `alternates` and the example's `switcher` unless the person wants them.
+3. Ask three questions about taste: tone (strict / warm / loud), a favourite colour, what
+   matters more (cases or the path). Map them to a style (section 6).
+4. `npm test && npm run build`. Build errors name the exact field (`x.cases[1].figure.props/preset
+   must be equal to one of the allowed values: …`).
+5. Look at the page with `npm run preview` at **375 px and 1280 px**: no horizontal scroll, the
+   figures read in plain words. If you have no browser, say in your report that the visual
+   check is still to be done by the person.
+6. Deploy following the person's choice (guides: `docs/deploy.md`, coming next).
 
 ## 5. Choosing blocks
 
-**Read [`blocks.json`](blocks.json) first.** It lists every block with `kind` (section or
-figure), `purpose`, `use` (when it fits), `reads` (which data it draws from), the `props`
-schema, `presets` and an `example`. Copy the example and adjust it.
+**Read [`blocks.json`](blocks.json).** Every block has `kind` (section or figure), `purpose`,
+`use` (when it fits), `reads` (which data it draws from), the `props` schema, `presets` and an
+`example`.
 
 - The page is `x.page.blocks`, top to bottom: `{ "type", "props", "enabled" }`. Reorder freely;
   `enabled: false` keeps a block in the file but off the page.
 - Typical orders: strong cases — hero → stats → cases → recommendations → timeline → stack →
   contact; a career story — hero → timeline → cases → stack → contact; a first job — hero →
   stack → cases → contact, no stats.
-- Figures go in `x.hero.figure` or a case's `figure`. Give each case a different figure:
-  - a workflow, saga or pipeline that can fail midway → `process` (a preset, or your own `steps`,
-    `exits`, `retry`, `compensation`);
-  - two lists that must agree (sync, migration, accounting, dedup) → `reconcile`;
+- **Ten-second scan:** a stranger to the field should get the person from the hero sentence,
+  the four stat cards and the case titles alone. Write those in plain words, without jargon.
+- Figures go in `x.hero.figure` or a case's `figure`; give each case a different one:
+  - something done in steps that can fail midway → `process` (presets: supplier-order,
+    procurement, ticket-booking, job-search, venue-launch, renovation, event, client-care; or
+    your own `steps`, `exits`, `retry`, `compensation`);
+  - two lists that must agree → `reconcile` (warehouse-ledger, bank-accounting,
+    catalog-marketplace, crm-billing, budget-plan-fact, schedule-attendance). Preset rows are
+    shown with «Строки — условный пример»; give your own `rows` when the person has a real one;
   - measured improvements → `before-after`;
-  - a system someone runs, for the hero → `iso-line`.
-- A preset fills every field you leave out. Replace `steps` and the preset's exits, retry and
+  - a flow of work with 2–5 stages, for the hero → `iso-line`.
+- A preset fills every field you leave out. Replace `steps`, and the preset's exits, retry and
   compensation that point at missing steps are dropped.
+- `x.stack[].items[].at` (where a skill was used) is optional — leave it out rather than guess.
 - Skip a block rather than fill it with filler.
 
 ## 6. Look
 
-Read `styles` in [`blocks.json`](blocks.json): four tested styles, each a combination of a
-palette (colours + font pair), a figure style, a hero variant and a layout, with a line on whom
-it fits.
+Read `styles` in [`blocks.json`](blocks.json): four tested styles, each a palette (colours +
+font pair), a figure style, a hero variant and a layout, with a line on whom it fits.
 
-- Set `x.theme.style` and stop there unless the person asks for more. Map the taste answers:
-  strict/technical → `blueprint` or `console`, warm/stories → `editorial`, loud/confident →
-  `poster`.
+- Set `x.theme.style` and stop there unless the person asks for more: strict/technical →
+  `blueprint` or `console`, warm/stories → `editorial`, loud/confident → `poster`.
 - Mix single axes only on request: `x.theme.name` (palette), `figureStyle`, `hero`, `layout`.
   A portrait hero needs `basics.image`; a number hero needs `x.hero.facts[0]`; a timeline hero
   needs dated `work`.
 - `x.theme.tokens` (`accent`, `accentSoft`, `bg`, `ink`, `fontDisplay`, `fontText`) recolours
   without touching CSS.
-- `x.theme.switcher` offers styles to the visitor; leave it out on a real page unless asked.
 - Deeper: palettes live in `src/theme/tokens.css` and `src/theme/looks.css`, the other axes in
   `looks.css`, keyed by `data-skin` / `data-figure` / `data-hero` / `data-layout` on `.pp`.
 
-## 7. Adding a block type
+## 7. Adding a block type or a preset
 
 1. Write the component in `src/blocks/sections/` (gets `{ data, props }`) or
-   `src/blocks/figures/` (gets `{ props, fig }`). Keep logic in a pure module next to it
+   `src/blocks/figures/` (gets `{ props, fig }`). Keep logic in a pure module
    (`src/figures/*.ts`) and test that.
 2. Register it in `src/blocks/registry.tsx`.
 3. Add its entry to `blocks.json` with `kind`, `purpose`, `use`, `props` schema and `example`.
    `registry.test.tsx` fails until the registry and the catalog agree, and it renders your
    example.
-4. Styles go in `src/theme/page.css` and use only tokens, so every theme works.
+4. Styles go in `src/theme/page.css` / `looks.css` and use only tokens, so every style works.
+
+A new preset for `process` or `reconcile`: add it to `PRESETS` in `src/figures/process.ts` or
+`reconcile.ts`, and to that block's `presets` and `preset.enum` in `blocks.json`.
 
 Do not change the meaning of existing fields in `schema/data.schema.json` (find-job exports
 against it) and do not weaken `privacy.ts`.
@@ -104,7 +131,8 @@ against it) and do not weaken `privacy.ts`.
 ## 8. Before publishing
 
 - `npm test` and `npm run build` are green.
-- No horizontal scroll at 375 px; each offered theme reads well.
-- Links work; contacts are the ones the person approved.
+- No horizontal scroll at 375 px; the chosen style reads well.
+- The ten-second scan works for someone outside the field.
+- Links work; contacts are the ones the person approved; names only with permission.
 - The link preview has a title and description (`<head>` of `dist/index.html`).
 - `noindex` is off only after the person said «публикуем».

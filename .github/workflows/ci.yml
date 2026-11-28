@@ -24,4 +24,4 @@ jobs:
       # A dependency's install hook is arbitrary code running before ours; nothing here needs one.
       - run: npm ci --ignore-scripts
       - run: npm test
-      - run: npm run build
+      - run: npm run build && npm run build:examples

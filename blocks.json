@@ -54,7 +54,7 @@
     {
       "type": "cases",
       "kind": "section",
-      "purpose": "The main section: each case as problem → decision → why this decision (alternatives) → result, with the customer, metrics and an optional figure.",
+      "purpose": "The main section: each case or project as situation → decision → why this decision (alternatives) → result, with who it was for, numbers and an optional figure. Works for any field: a kitchen, a classroom, a clinic, a codebase.",
       "use": "Two or three strongest cases. Give each a different figure so the page does not repeat itself.",
       "reads": [
         "x.cases"
@@ -149,8 +149,8 @@
     {
       "type": "stack",
       "kind": "section",
-      "purpose": "Tools grouped by area, core ones highlighted, coloured dots for the companies where each was used.",
-      "use": "After cases and path. The dots link the stack back to the timeline.",
+      "purpose": "Skills and tools grouped by area — tools, techniques, languages, certificates — core ones highlighted, coloured dots for where each was used.",
+      "use": "After cases and path. `at` (where it was used) is optional; leave it out rather than guess.",
       "reads": [
         "x.stack",
         "work"
@@ -197,12 +197,16 @@
       "type": "process",
       "kind": "figure",
       "purpose": "A process step by step: the main path, branches that drop out with a reason, a retry on a flaky step and compensation that undoes earlier steps. A switch replays each scenario.",
-      "use": "Workflows, orchestration, sagas, funnels, any pipeline where things can fail midway.",
+      "use": "Anything done in steps where things can go wrong midway: an order, a purchase, an opening, a renovation, an event, caring for a client, a pipeline.",
       "presets": {
         "supplier-order": "Заказ поставщику: собрать заказ → подтвердить у поставщика → оплатить → принять на склад.",
         "procurement": "Закупка: заявка → согласование → тендер → договор → поставка.",
         "ticket-booking": "Бронирование билетов: найти рейс → удержать место → оплатить → выписать билет.",
-        "job-search": "Поиск вакансий: собрать вакансии → отфильтровать → подобрать → откликнуться."
+        "job-search": "Поиск вакансий: собрать вакансии → отфильтровать → подобрать → откликнуться.",
+        "venue-launch": "Открытие точки: помещение → разрешения → ремонт и оборудование → команда → открытие.",
+        "renovation": "Ремонт: смета → закупка материалов → черновые работы → чистовая отделка.",
+        "event": "Мероприятие: формат и бюджет → площадка и подрядчики → приглашения → день события.",
+        "client-care": "Сопровождение клиента: обращение → разобраться → решить → проверить через неделю."
       },
       "props": {
         "type": "object",
@@ -213,7 +217,11 @@
               "supplier-order",
               "procurement",
               "ticket-booking",
-              "job-search"
+              "job-search",
+              "venue-launch",
+              "renovation",
+              "event",
+              "client-care"
             ],
             "description": "Fills every field you leave out."
           },
@@ -335,12 +343,14 @@
       "type": "reconcile",
       "kind": "figure",
       "purpose": "Reconciliation of two sources: rows on the left and right, each matched, mismatched or without a pair, with the totals.",
-      "use": "Data quality, syncs, migrations, accounting, dedup — anything where two lists have to agree.",
+      "use": "Two lists that must agree: stock vs books, bank vs accounting, plan vs actual budget, schedule vs attendance, a catalog vs a marketplace, a sync or a migration. Preset rows are shown as an illustration; give your own rows for real facts.",
       "presets": {
         "warehouse-ledger": "Склад ↔ учёт: остатки на полках против остатков в учётной системе.",
         "bank-accounting": "Банк ↔ бухгалтерия: выписка против проводок.",
         "catalog-marketplace": "Каталог ↔ маркетплейс: карточки товаров против выгрузки площадки.",
-        "crm-billing": "CRM ↔ биллинг: клиенты и тарифы в CRM против счетов."
+        "crm-billing": "CRM ↔ биллинг: клиенты и тарифы в CRM против счетов.",
+        "budget-plan-fact": "Бюджет план ↔ факт: статьи расходов, перерасход, внеплановые траты.",
+        "schedule-attendance": "Расписание ↔ посещаемость: занятия или смены, кто должен был прийти и кто пришёл."
       },
       "props": {
         "type": "object",
@@ -351,7 +361,9 @@
               "warehouse-ledger",
               "bank-accounting",
               "catalog-marketplace",
-              "crm-billing"
+              "crm-billing",
+              "budget-plan-fact",
+              "schedule-attendance"
             ]
           },
           "title": {
@@ -515,8 +527,8 @@
     {
       "type": "iso-line",
       "kind": "figure",
-      "purpose": "Isometric line of stations on a base plate driven by a controller cabinet; lamps light up station by station.",
-      "use": "Hero figure for people who build systems: each station is a stage of what they run.",
+      "purpose": "Isometric line of stations on a base plate; lamps light up station by station. Outside the isometric figure style it is drawn as a flat schematic.",
+      "use": "Hero figure for any flow of work with 2–5 stages: a kitchen line, a warehouse, a patient visit, a course, a delivery chain, a data pipeline.",
       "props": {
         "type": "object",
         "additionalProperties": false,

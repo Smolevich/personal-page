@@ -8,7 +8,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:examples": "node scripts/build-examples.mjs"
   },
   "dependencies": {
     "react": "^19.0.0",

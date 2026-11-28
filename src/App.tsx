@@ -134,6 +134,15 @@ export function App({ data }: { data: PageData }) {
               {data.basics.name}
             </a>
             <div className="bar-right">
+              {data.x.alternates?.length ? (
+                <div className="alts-nav">
+                  {data.x.alternates.map((alt) => (
+                    <a key={alt.href} href={alt.href}>
+                      {alt.label}
+                    </a>
+                  ))}
+                </div>
+              ) : null}
               <div className="nav">
                 {nav.map(([href, label]) => (
                   <a key={href} href={href}>
@@ -155,7 +164,8 @@ export function App({ data }: { data: PageData }) {
           <main id="top">{body}</main>
           <footer className="foot">
             {data.x.sources?.length ? <>Откуда факты: {data.x.sources.join(", ")}. </> : null}
-            Сделано на шаблоне <a href="https://github.com/Smolevich/personal-page">personal-page</a>.
+            Сделано на <a href="https://github.com/Smolevich/personal-page">personal-page</a> — каркасе персональной страницы
+            человека, из IT и не только.
           </footer>
         </div>
       </div>

@@ -190,6 +190,26 @@
             "type": "string"
           },
           "description": "Where the facts come from: linkedin, resume, chat:<id>, self. Shown in small print at the bottom."
+        },
+        "alternates": {
+          "type": "array",
+          "description": "Links to other versions of this page (another language, another example), shown small in the top bar.",
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "href"
+            ],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "href": {
+                "type": "string",
+                "description": "Relative to the page or absolute."
+              }
+            }
+          }
         }
       }
     }
@@ -539,7 +559,7 @@
                 "items": {
                   "type": "string"
                 },
-                "description": "work[].name values where it was used; drawn as coloured dots."
+                "description": "Optional: work[].name values where it was used; drawn as coloured dots. Leave out if unknown."
               }
             }
           }

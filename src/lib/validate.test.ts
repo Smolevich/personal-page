@@ -1,13 +1,23 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { aCase, aPage } from "../test/fixture";
 import { validate } from "./validate";
 
-const demo = JSON.parse(readFileSync("data/data.json", "utf8"));
+const demo = JSON.parse(readFileSync("data/examples/rollo.json", "utf8"));
 
 describe("validate", () => {
   test("accepts the demo data without warnings", () => {
     expect(validate(demo)).toEqual({ errors: [], warnings: [] });
+  });
+
+  test.each(readdirSync("data/examples"))("example %s is valid and complete", (file) => {
+    expect(validate(JSON.parse(readFileSync(`data/examples/${file}`, "utf8")))).toEqual({ errors: [], warnings: [] });
+  });
+
+  // Whatever a person puts in data/data.json, the suite only asks that it is valid:
+  // an honest result without a number is a warning, never a failing test.
+  test("the page's own data/data.json is valid", () => {
+    expect(validate(JSON.parse(readFileSync("data/data.json", "utf8"))).errors).toEqual([]);
   });
 
   test.each(["customer", "problem", "decision", "why", "result"])("rejects a case without %s", (field) => {

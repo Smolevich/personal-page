@@ -18,6 +18,8 @@
 }
 .pp[data-skin="bold"] { --font-display: "Dela Gothic One", "Unbounded", sans-serif; --display-weight: 400; --display-track: -.01em; }
 
+.alts-nav a { font: 600 13px var(--font-text); color: var(--acc-ink); text-decoration: none; padding: 7px 12px; border-radius: 999px; background: var(--acc-soft); white-space: nowrap; }
+
 /* ---------- shared component queries: cases and figures adapt to their own width ---------- */
 .case { container: case / inline-size; }
 .plate { container: fig / inline-size; }

@@ -13,7 +13,13 @@ export interface Side {
   sub?: string;
 }
 
-export type PresetName = "warehouse-ledger" | "bank-accounting" | "catalog-marketplace" | "crm-billing";
+export type PresetName =
+  | "warehouse-ledger"
+  | "bank-accounting"
+  | "catalog-marketplace"
+  | "crm-billing"
+  | "budget-plan-fact"
+  | "schedule-attendance";
 
 export interface ReconcileProps {
   preset?: PresetName;
@@ -26,13 +32,15 @@ export interface ReconcileProps {
 
 export interface Reconcile {
   title: string;
+  // Rows taken from a preset are an illustration, not the person's data; the figure says so.
+  illustrative: boolean;
   left: Side;
   right: Side;
   rows: Row[];
   caption?: string;
 }
 
-export const PRESETS: Record<PresetName, Reconcile> = {
+export const PRESETS: Record<PresetName, Omit<Reconcile, "illustrative">> = {
   "warehouse-ledger": {
     title: "Склад ↔ учёт",
     left: { title: "Склад", sub: "остатки на полках" },
@@ -82,11 +90,36 @@ export const PRESETS: Record<PresetName, Reconcile> = {
       { key: "«Ветер»", left: null, right: "Pro", status: "no-pair", note: "счёт клиенту, которого нет в CRM" },
     ],
   },
+  "budget-plan-fact": {
+    title: "Бюджет: план ↔ факт",
+    left: { title: "План", sub: "утверждённый бюджет" },
+    right: { title: "Факт", sub: "что потратили" },
+    rows: [
+      { key: "Аренда", left: "120 000", right: "120 000", status: "match" },
+      { key: "Продукты", left: "300 000", right: "342 000", status: "mismatch", note: "выросли цены поставщика" },
+      { key: "Реклама", left: "40 000", right: "40 000", status: "match" },
+      { key: "Ремонт", left: null, right: "18 000", status: "no-pair", note: "внеплановая трата" },
+      { key: "Обучение", left: "25 000", right: null, status: "no-pair", note: "не потрачено, перенесли" },
+    ],
+  },
+  "schedule-attendance": {
+    title: "Расписание ↔ посещаемость",
+    left: { title: "Расписание", sub: "кто должен прийти" },
+    right: { title: "Посещаемость", sub: "кто пришёл" },
+    rows: [
+      { key: "Пн 9:00", left: "12 человек", right: "12 человек", status: "match" },
+      { key: "Пн 11:00", left: "10 человек", right: "7 человек", status: "mismatch", note: "трое заболели" },
+      { key: "Вт 9:00", left: "8 человек", right: "8 человек", status: "match" },
+      { key: "Вт 15:00", left: "6 человек", right: null, status: "no-pair", note: "занятие не отметили" },
+      { key: "Ср 18:00", left: null, right: "4 человека", status: "no-pair", note: "пришли вне расписания" },
+    ],
+  },
 };
 
 export function resolveReconcile(props: ReconcileProps): Reconcile {
   const base = PRESETS[props.preset ?? "warehouse-ledger"];
   return {
+    illustrative: !props.rows,
     title: props.title ?? base.title,
     left: props.left ?? base.left,
     right: props.right ?? base.right,
