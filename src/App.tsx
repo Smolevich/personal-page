@@ -14,7 +14,8 @@ const NAV: Record<string, [string, string]> = {
   cases: ["#cases", "Кейсы"],
   recommendations: ["#recs", "Рекомендации"],
   timeline: ["#path", "Путь"],
-  stack: ["#stack", "Стек"],
+  stack: ["#stack", "Навыки"],
+  credentials: ["#credentials", "Квалификация"],
   contact: ["#contact", "Контакты"],
 };
 const TOKEN_VAR: Record<string, string> = {

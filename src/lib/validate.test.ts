@@ -47,6 +47,25 @@ describe("validate", () => {
     expect(errors.join("\n")).toContain("x.cases[0].figure.props/preset");
   });
 
+  test("rejects cases.only pointing at a case that does not exist", () => {
+    const { errors } = validate(aPage({ cases: [aCase()], page: { blocks: [{ type: "cases", props: { only: ["orders", "ghost"] } }] } }));
+    expect(errors).toEqual(['x.page.blocks[0].props.only: no case with id "ghost"']);
+  });
+
+  test("warns when a stack dot names a company that is not in work", () => {
+    const { warnings } = validate(aPage({ stack: [{ group: "Навыки", items: [{ name: "Go", at: ["Ночная логистка"] }] }] }));
+    expect(warnings[0]).toContain('"Ночная логистка" is not a work[].name');
+  });
+
+  test("warns when a hero variant lacks the data it draws", () => {
+    expect(validate(aPage({ theme: { hero: "number" } })).warnings.join("\n")).toContain("number hero needs x.hero.facts[0]");
+  });
+
+  test("warns about an email typed into prose while the email flag is off", () => {
+    const { warnings } = validate(aPage({ contact: { text: "Пишите на hidden@example.com" } }));
+    expect(warnings.join("\n")).toContain("x.contact.text contains an email");
+  });
+
   test("warns when a result has no number to show", () => {
     const { warnings } = validate(aPage({ cases: [aCase({ result: "Стало лучше." })] }));
     expect(warnings[0]).toContain("has no number");

@@ -8,7 +8,8 @@ export interface CasesProps {
   only?: string[];
 }
 
-const CUSTOMER_KIND = { internal: "внутренний заказчик", external: "внешний клиент" };
+// Neutral on purpose: a team, patients, guests or a client all fit "who it was for".
+const CUSTOMER_KIND = { internal: "внутри организации", external: "вне организации" };
 
 export function CaseCard({ item, n }: { item: Case; n: number }) {
   const pills = [item.org, item.period].filter(Boolean) as string[];
@@ -19,8 +20,9 @@ export function CaseCard({ item, n }: { item: Case; n: number }) {
           <div className="case-no">КЕЙС {String(n).padStart(2, "0")}</div>
           <h3>{item.title}</h3>
           <div className="customer">
-            <i>{CUSTOMER_KIND[item.customer.kind]}</i>
+            <i>для кого</i>
             {item.customer.name}
+            <small>· {CUSTOMER_KIND[item.customer.kind]}</small>
           </div>
         </div>
         {pills.length > 0 && (

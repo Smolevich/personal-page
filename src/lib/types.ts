@@ -85,10 +85,11 @@ export interface StackGroup {
   items: { name: string; key?: boolean; at?: string[] }[];
 }
 
-export type ContactKind = "telegram" | "email" | "phone" | "linkedin";
+// "email", "phone", "website" or a profile network in lower case ("telegram", "github", "instagram"…).
+export type ContactKind = string;
 
 export interface Privacy {
-  contacts?: Partial<Record<ContactKind, boolean>>;
+  contacts?: Record<ContactKind, boolean>;
   showEmployers?: boolean;
   showDates?: boolean;
   noindex?: boolean;
@@ -109,6 +110,9 @@ export interface Theme {
 export interface PageData {
   basics: Basics;
   work?: Work[];
+  education?: { institution: string; area?: string; studyType?: string; startDate?: string; endDate?: string; url?: string }[];
+  certificates?: { name: string; issuer?: string; date?: string; url?: string }[];
+  awards?: { title: string; awarder?: string; date?: string }[];
   x: {
     hero?: Hero;
     cases?: Case[];

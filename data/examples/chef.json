@@ -17,6 +17,9 @@
     { "name": "«Лесная столовая»", "position": "Су-шеф", "startDate": "2018-02", "endDate": "2022-03", "summary": "Столовая на 300 обедов в день: меню, закупки, обучение поваров." },
     { "name": "Кафе «Шишка»", "position": "Повар горячего цеха", "startDate": "2014-09", "endDate": "2018-01", "summary": "Горячий цех, банкеты, первые свои блюда в меню." }
   ],
+  "education": [{ "institution": "Лесной кулинарный колледж", "studyType": "Повар-технолог", "startDate": "2010-09", "endDate": "2014-06" }],
+  "certificates": [{ "name": "Санитарный минимум и безопасность пищевых продуктов", "issuer": "городской центр гигиены", "date": "2024-03" }],
+  "awards": [{ "title": "Лучшее бистро района по отзывам гостей", "awarder": "городской гид «Где поесть»", "date": "2025-10" }],
   "x": {
     "hero": {
       "eyebrow": "Шеф-повар · Бистро · Своё дело",
@@ -147,7 +150,7 @@
       { "group": "Управление", "items": [{ "name": "Техкарты и себестоимость", "key": true, "at": ["Бистро «Нора»", "«Лесная столовая»"] }, { "name": "Закупки", "at": ["Бистро «Нора»", "«Лесная столовая»"] }] },
       { "group": "Команда", "items": [{ "name": "Обучение поваров", "key": true, "at": ["Бистро «Нора»", "«Лесная столовая»"] }, { "name": "Графики смен", "at": ["Бистро «Нора»"] }] }
     ],
-    "privacy": { "contacts": { "telegram": true, "email": true }, "noindex": false },
+    "privacy": { "contacts": { "telegram": true, "email": true, "instagram": true }, "noindex": false },
     "theme": { "style": "editorial", "switcher": ["editorial", "blueprint", "console", "poster"] },
     "contact": { "title": "Ищете шефа или консультанта по кухне?", "text": "Пишите в Telegram. Это демо шаблона personal-page: барсучиха, бистро и отзыв выдуманы." },
     "alternates": [{ "label": "Другой пример: техлид", "href": "../../" }],
@@ -159,6 +162,7 @@
         { "type": "recommendations", "props": { "kicker": "Отзыв" } },
         { "type": "timeline", "props": { "kicker": "Путь", "title": "Двенадцать лет, **три кухни**" } },
         { "type": "stack", "props": { "kicker": "Умею", "title": "Что в руках" } },
+        { "type": "credentials", "props": { "kicker": "Квалификация", "title": "Учёба, допуски, награды" } },
         { "type": "contact" }
       ]
     },

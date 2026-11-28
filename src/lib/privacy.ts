@@ -2,14 +2,10 @@ import type { ContactKind, PageData, Profile } from "./types";
 
 // Runs before anything is rendered or bundled: what it drops never reaches the HTML or the JS.
 
-const PROFILE_KIND: Record<string, ContactKind> = { telegram: "telegram", linkedin: "linkedin" };
+// Default deny: every channel — email, phone, website and each profile network — needs its own flag.
+export const contactAllowed = (data: PageData, kind: ContactKind) => data.x.privacy?.contacts?.[kind.toLowerCase()] === true;
 
-const contactAllowed = (data: PageData, kind: ContactKind) => data.x.privacy?.contacts?.[kind] === true;
-
-function keepProfile(data: PageData, profile: Profile): boolean {
-  const kind = PROFILE_KIND[profile.network.toLowerCase()];
-  return kind ? contactAllowed(data, kind) : true;
-}
+const keepProfile = (data: PageData, profile: Profile) => contactAllowed(data, profile.network);
 
 export function isIndexable(data: PageData): boolean {
   return data.x.privacy?.noindex === false;
@@ -22,6 +18,7 @@ export function applyPrivacy(input: PageData): PageData {
 
   if (!contactAllowed(data, "email")) delete data.basics.email;
   if (!contactAllowed(data, "phone")) delete data.basics.phone;
+  if (!contactAllowed(data, "website")) delete data.basics.url;
   data.basics.profiles = data.basics.profiles?.filter((profile) => keepProfile(data, profile));
 
   // A private recommendation was agreed to for a page behind a link, not for search engines.

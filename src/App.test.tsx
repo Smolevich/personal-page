@@ -27,7 +27,7 @@ describe("page", () => {
     render(<App data={demo} />);
     const card = document.getElementById("case-supplier-orders")!;
     expect(within(card).getByText("отдел закупок")).toBeTruthy();
-    expect(within(card).getByText("внутренний заказчик")).toBeTruthy();
+    expect(within(card).getByText("· внутри организации")).toBeTruthy();
     const headings = within(card).getAllByRole("heading", { level: 4 }).map((h) => h.textContent);
     expect(headings).toEqual(["!Ситуация", "→Решение", "?Почему так", "✓Результат"]);
     expect(within(card).getByText("Готовая закупочная система")).toBeTruthy();
