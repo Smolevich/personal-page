@@ -247,7 +247,7 @@
       "showDates": true,
       "noindex": false
     },
-    "theme": { "name": "paper", "switcher": ["paper", "night", "bold"] },
+    "theme": { "style": "blueprint", "switcher": ["blueprint", "editorial", "console", "poster"] },
     "contact": {
       "title": "Нужен техлид на ночную смену?",
       "text": "Отвечаю в Telegram в течение дня. Это демо шаблона personal-page: енот, компании и рекомендации выдуманы."

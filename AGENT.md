@@ -69,16 +69,23 @@ schema, `presets` and an `example`. Copy the example and adjust it.
   compensation that point at missing steps are dropped.
 - Skip a block rather than fill it with filler.
 
-## 6. Theme
+## 6. Look
 
-- `x.theme.name`: `paper` (calm, light), `night` (dark, technical), `bold` (loud, one accent).
-- `x.theme.switcher`: themes offered to the visitor; omit it on a real page unless asked.
-- `x.theme.tokens`: `accent`, `accentSoft`, `bg`, `ink`, `fontDisplay`, `fontText` — small
-  changes without touching CSS.
-- Deeper changes: tokens live in `src/theme/tokens.css` (one block per theme), layout in
-  `src/theme/page.css`. Add a theme as a new `[data-skin="name"]` token block, then add the
-  name to the enums in `schema/data.schema.json`, to `ThemeName` in `src/lib/types.ts` and to
-  `THEME_LABEL` in `src/App.tsx`.
+Read `styles` in [`blocks.json`](blocks.json): four tested styles, each a combination of a
+palette (colours + font pair), a figure style, a hero variant and a layout, with a line on whom
+it fits.
+
+- Set `x.theme.style` and stop there unless the person asks for more. Map the taste answers:
+  strict/technical → `blueprint` or `console`, warm/stories → `editorial`, loud/confident →
+  `poster`.
+- Mix single axes only on request: `x.theme.name` (palette), `figureStyle`, `hero`, `layout`.
+  A portrait hero needs `basics.image`; a number hero needs `x.hero.facts[0]`; a timeline hero
+  needs dated `work`.
+- `x.theme.tokens` (`accent`, `accentSoft`, `bg`, `ink`, `fontDisplay`, `fontText`) recolours
+  without touching CSS.
+- `x.theme.switcher` offers styles to the visitor; leave it out on a real page unless asked.
+- Deeper: palettes live in `src/theme/tokens.css` and `src/theme/looks.css`, the other axes in
+  `looks.css`, keyed by `data-skin` / `data-figure` / `data-hero` / `data-layout` on `.pp`.
 
 ## 7. Adding a block type
 

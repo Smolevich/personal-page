@@ -94,11 +94,15 @@ export interface Privacy {
   noindex?: boolean;
 }
 
-export type ThemeName = "paper" | "night" | "bold";
+export type ThemeName = "paper" | "night" | "bold" | "editorial";
 
 export interface Theme {
+  style?: import("./look").StyleName;
   name?: ThemeName;
-  switcher?: ThemeName[];
+  figureStyle?: import("./look").FigureStyle;
+  hero?: import("./look").HeroVariant;
+  layout?: import("./look").Layout;
+  switcher?: import("./look").StyleName[];
   tokens?: Partial<Record<"accent" | "accentSoft" | "bg" | "ink" | "fontDisplay" | "fontText", string>>;
 }
 

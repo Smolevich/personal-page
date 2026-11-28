@@ -18,7 +18,7 @@ a { color: var(--acc-ink); }
 .disp { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-track); }
 .kicker { display: flex; align-items: center; gap: 10px; font: 500 12px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
 .kicker::before { content: ""; width: 22px; height: 1px; background: currentColor; }
-.h2 { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(26px, 3.6vw, 42px); letter-spacing: var(--display-track); max-width: 880px; overflow-wrap: anywhere; }
+.h2 { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(26px, 3.6vw, 42px); letter-spacing: var(--display-track); max-width: 880px; overflow-wrap: break-word; }
 .h2 b, .h2 strong { font-weight: inherit; color: var(--acc-ink); }
 .pp[data-skin="bold"] .h2 { font-size: clamp(32px, 5vw, 64px); }
 
@@ -40,8 +40,8 @@ a { color: var(--acc-ink); }
 .who { display: flex; gap: 18px; align-items: center; }
 .avatar { width: 76px; height: 76px; border-radius: 22px; background: var(--acc-soft); flex: none; object-fit: cover; box-shadow: var(--shadow); }
 .eyebrow { display: inline-flex; gap: 8px; align-items: center; font: 500 12.5px var(--font-mono); color: var(--acc-ink); background: var(--acc-soft); padding: 6px 12px; border-radius: 999px; }
-.hero h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(40px, 5.4vw, 72px); letter-spacing: -.04em; line-height: .98; margin: 22px 0 0; overflow-wrap: anywhere; }
-.pp[data-skin="bold"] .hero h1 { font-size: clamp(48px, 8vw, 112px); }
+.hero h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(40px, 5.4vw, 72px); letter-spacing: -.04em; line-height: .98; margin: 22px 0 0; overflow-wrap: break-word; }
+.pp[data-skin="bold"] .hero h1 { font-size: clamp(44px, 6.4vw, 96px); }
 .hero .label { color: var(--muted); font-weight: 500; font-size: clamp(18px, 1.9vw, 24px); line-height: 1.35; margin-top: 16px; max-width: 560px; }
 .hero .value { font-size: clamp(17px, 1.7vw, 20px); line-height: 1.5; color: var(--ink2); }
 .hero .value b { font-weight: 700; color: var(--ink); background: linear-gradient(transparent 64%, var(--acc-soft) 64%); }
@@ -90,7 +90,7 @@ a { color: var(--acc-ink); }
 .case { margin-top: 36px; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
 .case-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: end; padding: 34px 36px 0; }
 .case-no { font: 600 13px var(--font-mono); color: var(--acc-ink); letter-spacing: .08em; }
-.case h3 { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(24px, 3vw, 38px); letter-spacing: var(--display-track); margin-top: 10px; overflow-wrap: anywhere; }
+.case h3 { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(24px, 3vw, 38px); letter-spacing: var(--display-track); margin-top: 10px; overflow-wrap: break-word; }
 .meta { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 .pill { font: 500 12px var(--font-mono); padding: 5px 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); color: var(--ink2); white-space: nowrap; }
 .pill.acc { background: var(--acc-soft); border-color: transparent; color: var(--acc-ink); }
