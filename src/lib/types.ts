@@ -1,3 +1,119 @@
+// Mirrors schema/data.schema.json; the schema is the contract, these types follow it.
+
+export interface Profile {
+  network: string;
+  username?: string;
+  url: string;
+}
+
+export interface Basics {
+  name: string;
+  label?: string;
+  image?: string;
+  email?: string;
+  phone?: string;
+  url?: string;
+  summary?: string;
+  location?: { city?: string; countryCode?: string };
+  profiles?: Profile[];
+}
+
+export interface Work {
+  name: string;
+  position: string;
+  startDate?: string;
+  endDate?: string;
+  summary?: string;
+  highlights?: string[];
+}
+
+export interface BlockRef {
+  type: string;
+  enabled?: boolean;
+  props?: Record<string, unknown>;
+}
+
+export interface Metric {
+  value: string;
+  label: string;
+}
+
+export interface Fact extends Metric {
+  chart?: { kind: "bars" | "dots" | "gauge" | "steps"; series?: number[]; share?: number };
+}
+
+export interface Hero {
+  eyebrow?: string;
+  value?: string;
+  facts?: Fact[];
+  figure?: BlockRef;
+}
+
+export interface Case {
+  id: string;
+  title: string;
+  customer: { name: string; kind: "internal" | "external" };
+  org?: string;
+  period?: string;
+  problem: string;
+  decision: string;
+  why: { alternatives?: { option: string; rejected: string }[]; argument: string };
+  result: string;
+  metrics?: Metric[];
+  stack?: string[];
+  figure?: BlockRef;
+  featured?: boolean;
+  source?: string;
+}
+
+export interface Recommendation {
+  author: string;
+  role: string;
+  company?: string;
+  relation: "manager" | "peer" | "report" | "client";
+  period?: string;
+  text: string;
+  lang?: string;
+  fictional?: boolean;
+  consent: { given: boolean; at?: string; via?: string; scope?: "private" | "public" };
+  source?: string;
+}
+
+export interface StackGroup {
+  group: string;
+  icon?: "code" | "flow" | "data" | "infra";
+  items: { name: string; key?: boolean; at?: string[] }[];
+}
+
+export type ContactKind = "telegram" | "email" | "phone" | "linkedin";
+
+export interface Privacy {
+  contacts?: Partial<Record<ContactKind, boolean>>;
+  showEmployers?: boolean;
+  showDates?: boolean;
+  noindex?: boolean;
+}
+
+export type ThemeName = "paper" | "night" | "bold";
+
+export interface Theme {
+  name?: ThemeName;
+  switcher?: ThemeName[];
+  tokens?: Partial<Record<"accent" | "accentSoft" | "bg" | "ink" | "fontDisplay" | "fontText", string>>;
+}
+
 export interface PageData {
-  basics: { name: string; label?: string; summary?: string };
+  basics: Basics;
+  work?: Work[];
+  x: {
+    hero?: Hero;
+    cases?: Case[];
+    recommendations?: Recommendation[];
+    stack?: StackGroup[];
+    privacy?: Privacy;
+    theme?: Theme;
+    page: { blocks: BlockRef[] };
+    contact?: { title?: string; text?: string };
+    sources?: string[];
+  };
 }

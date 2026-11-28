@@ -1,16 +1,24 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { Plugin } from "vite";
+import { applyPrivacy } from "./privacy";
+import type { PageData } from "./types";
+import { assertValid } from "./validate";
 
 const ID = "virtual:page-data";
 const RESOLVED = "\0" + ID;
 
-export function readPageData(path: string): unknown {
-  return JSON.parse(readFileSync(resolve(path), "utf8"));
+export function loadPageData(path: string): PageData {
+  const raw: unknown = JSON.parse(readFileSync(resolve(path), "utf8"));
+  return applyPrivacy(assertValid(raw, path));
 }
 
-// The page imports its data from here, never the JSON file itself: whatever this module
-// returns is all that reaches the bundle and the prerendered HTML.
+// The page imports its data from here, never the JSON file itself: only what survives
+// validation and privacy reaches the bundle and the prerendered HTML.
+export function pageModule(path: string): string {
+  return `export default ${JSON.stringify(loadPageData(path))};`;
+}
+
 export function pageData(path: string): Plugin {
   return {
     name: "page-data",
@@ -18,7 +26,7 @@ export function pageData(path: string): Plugin {
     load(id) {
       if (id !== RESOLVED) return undefined;
       this.addWatchFile(resolve(path));
-      return `export default ${JSON.stringify(readPageData(path))};`;
+      return pageModule(path);
     },
   };
 }
