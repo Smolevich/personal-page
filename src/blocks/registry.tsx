@@ -6,6 +6,7 @@ import { ProcessFigure } from "./figures/ProcessFigure";
 import { ReconcileFigure } from "./figures/ReconcileFigure";
 import { Cases } from "./sections/Cases";
 import { Contact } from "./sections/Contact";
+import { Credentials } from "./sections/Credentials";
 import { Hero } from "./sections/Hero";
 import { Recommendations } from "./sections/Recommendations";
 import { Stack } from "./sections/Stack";
@@ -26,6 +27,7 @@ export const SECTIONS: Record<string, SectionComponent> = {
   recommendations: Recommendations,
   timeline: Timeline,
   stack: Stack,
+  credentials: Credentials,
   contact: Contact,
 };
 

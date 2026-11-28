@@ -46,7 +46,10 @@ report and take the most conservative reading of the input.
 
 ## 3. Privacy — automatic, do not work around it
 
-- Contacts appear only if `x.privacy.contacts.<kind>` is `true`.
+- Default deny: a contact appears only if its flag in `x.privacy.contacts` is `true` — `email`,
+  `phone`, `website` (for `basics.url`) and each profile network in lower case (`telegram`,
+  `linkedin`, `github`, `instagram`…). Do not type contacts into prose (`x.contact.text`, the
+  summary); the build warns if you do.
 - A recommendation appears only with `consent.given: true`. If the person has not asked the
   author yet, keep it in the file with `"consent": { "given": false }` — it is dropped before
   render (including the hero quote), and it is ready once consent arrives. Do not disable
@@ -90,10 +93,17 @@ report and take the most conservative reading of the input.
     catalog-marketplace, crm-billing, budget-plan-fact, schedule-attendance). Preset rows are
     shown with «Строки — условный пример»; give your own `rows` when the person has a real one;
   - measured improvements → `before-after`;
-  - a flow of work with 2–5 stages, for the hero → `iso-line`.
+  - a flow of work with 2–5 stages, for the hero → `iso-line`. In the isometric style it is a
+    machine line, which suits physical flows (a kitchen, a warehouse, a workshop, a pipeline);
+    for care and service work (a clinic visit, a lesson, a consultation) pick a style with
+    flat or sketch figures, or leave the hero without a figure.
 - A preset fills every field you leave out. Replace `steps`, and the preset's exits, retry and
   compensation that point at missing steps are dropped.
 - `x.stack[].items[].at` (where a skill was used) is optional — leave it out rather than guess.
+  The stack is "skills": practices, techniques, tools, languages — not only software.
+- Qualifications (education, licences, certificates, awards) go in the standard JSON Resume
+  fields `education`, `certificates`, `awards` and show through the `credentials` block. In
+  regulated professions put it high on the page.
 - Skip a block rather than fill it with filler.
 
 ## 6. Look

@@ -6,6 +6,7 @@ import type { Recommendation } from "./types";
 const contacts = {
   email: "rollo@example.com",
   phone: "+000",
+  url: "https://rollo.example.com",
   profiles: [
     { network: "Telegram", url: "https://t.me/example" },
     { network: "LinkedIn", url: "https://linkedin.com/in/example" },
@@ -27,13 +28,15 @@ describe("applyPrivacy", () => {
     const { basics } = applyPrivacy(aPage({}, contacts));
     expect(basics.email).toBeUndefined();
     expect(basics.phone).toBeUndefined();
-    expect(basics.profiles?.map((p) => p.network)).toEqual(["GitHub"]);
+    expect(basics.url).toBeUndefined();
+    expect(basics.profiles).toEqual([]);
   });
 
   test("shows exactly the contacts whose flag is on", () => {
-    const { basics } = applyPrivacy(aPage({ privacy: { contacts: { telegram: true, email: true } } }, contacts));
+    const { basics } = applyPrivacy(aPage({ privacy: { contacts: { telegram: true, email: true, github: true } } }, contacts));
     expect(basics.email).toBe("rollo@example.com");
     expect(basics.phone).toBeUndefined();
+    expect(basics.url).toBeUndefined();
     expect(basics.profiles?.map((p) => p.network)).toEqual(["Telegram", "GitHub"]);
   });
 

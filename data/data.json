@@ -242,7 +242,7 @@
       }
     ],
     "privacy": {
-      "contacts": { "telegram": true, "email": true, "phone": false, "linkedin": true },
+      "contacts": { "telegram": true, "email": true, "phone": false, "linkedin": true, "github": true },
       "showEmployers": true,
       "showDates": true,
       "noindex": false

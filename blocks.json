@@ -175,6 +175,36 @@
       }
     },
     {
+      "type": "credentials",
+      "kind": "section",
+      "purpose": "Education, licences, certificates and awards — from the standard JSON Resume fields education, certificates and awards.",
+      "use": "For professions where qualifications matter: medicine, teaching, law, trades, finance. Skip it when there is nothing beyond a degree nobody asks about.",
+      "reads": [
+        "education",
+        "certificates",
+        "awards"
+      ],
+      "props": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "kicker": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
+      "example": {
+        "type": "credentials",
+        "props": {
+          "kicker": "Квалификация",
+          "title": "Образование и допуски"
+        }
+      }
+    },
+    {
       "type": "contact",
       "kind": "section",
       "purpose": "Closing call to action with the allowed contacts.",

@@ -20,6 +20,17 @@
 
 .alts-nav a { font: 600 13px var(--font-text); color: var(--acc-ink); text-decoration: none; padding: 7px 12px; border-radius: 999px; background: var(--acc-soft); white-space: nowrap; }
 
+/* ---------- credentials ---------- */
+.creds { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+.creds li { background: var(--surface); border-radius: var(--radius-sm); box-shadow: var(--shadow); padding: 16px 18px; display: grid; gap: 4px; }
+.creds b { font-size: 15.5px; }
+.creds b a { color: inherit; }
+.creds span { font-size: 14px; color: var(--muted); }
+.creds time { font: 500 12px var(--font-mono); color: var(--acc-ink); }
+.customer small { font-size: 12.5px; color: var(--muted); }
+.stats > .stat:last-child:nth-child(odd) { grid-column: span 2; }
+.fl-st b { overflow-wrap: anywhere; }
+
 /* ---------- shared component queries: cases and figures adapt to their own width ---------- */
 .case { container: case / inline-size; }
 .plate { container: fig / inline-size; }
@@ -42,6 +53,9 @@
   .pstep:nth-child(2n) .pbox::after { display: none; }
   .fl-line { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@container fig (max-width: 380px) {
+  .fl-line { grid-template-columns: 1fr; }
+}
 @container fig (max-width: 460px) {
   .proc-steps { grid-template-columns: 1fr; gap: 10px; }
   .pstep .pbox::after { display: none; }
@@ -52,7 +66,7 @@
 
 /* ---------- hero variants ---------- */
 .hero-portrait { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: center; }
-.portrait { width: 100%; max-width: 360px; aspect-ratio: 1; border-radius: var(--radius); object-fit: cover; background: var(--acc-soft); box-shadow: var(--shadow); }
+.portrait { width: 100%; height: auto; max-width: 360px; aspect-ratio: 1; border-radius: var(--radius); object-fit: cover; background: var(--acc-soft); box-shadow: var(--shadow); }
 .portrait-empty { display: grid; place-items: center; font: var(--display-weight) 96px var(--font-display); color: var(--acc-ink); }
 .hero-portrait .pitch { margin-top: 26px; }
 .hero-number { align-items: center; }
@@ -201,6 +215,8 @@
   .portrait { max-width: 240px; }
 }
 @media (max-width: 720px) {
+  .pp .nav { display: flex; flex-wrap: wrap; gap: 6px 14px; width: 100%; }
+  .pp .nav a { font-size: 13px; }
   .pp[data-layout="cards"] #cases { grid-template-columns: 1fr; }
   .pp[data-layout="editorial"] .hero-portrait { grid-template-columns: 1fr; }
   .pp[data-layout="editorial"] .star > div { grid-template-columns: 1fr; gap: 4px; }

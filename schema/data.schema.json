@@ -63,7 +63,7 @@
             "properties": {
               "network": {
                 "type": "string",
-                "description": "Telegram, LinkedIn, GitHub… Telegram and LinkedIn are shown only if x.privacy.contacts allows it."
+                "description": "Telegram, LinkedIn, GitHub, Instagram… Shown only if x.privacy.contacts.<network in lower case> is true."
               },
               "username": {
                 "type": "string"
@@ -111,7 +111,33 @@
       }
     },
     "education": {
-      "type": "array"
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "institution"
+        ],
+        "properties": {
+          "institution": {
+            "type": "string"
+          },
+          "area": {
+            "type": "string"
+          },
+          "studyType": {
+            "type": "string"
+          },
+          "startDate": {
+            "$ref": "#/definitions/date"
+          },
+          "endDate": {
+            "$ref": "#/definitions/date"
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      }
     },
     "skills": {
       "type": "array"
@@ -209,6 +235,49 @@
                 "description": "Relative to the page or absolute."
               }
             }
+          }
+        }
+      }
+    },
+    "certificates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "issuer": {
+            "type": "string"
+          },
+          "date": {
+            "$ref": "#/definitions/date"
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "awards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "title"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "awarder": {
+            "type": "string"
+          },
+          "date": {
+            "$ref": "#/definitions/date"
           }
         }
       }
@@ -571,20 +640,9 @@
       "properties": {
         "contacts": {
           "type": "object",
-          "description": "Every contact is hidden unless its flag is true.",
-          "properties": {
-            "telegram": {
-              "type": "boolean"
-            },
-            "email": {
-              "type": "boolean"
-            },
-            "phone": {
-              "type": "boolean"
-            },
-            "linkedin": {
-              "type": "boolean"
-            }
+          "description": "Default deny: every channel is hidden unless its flag is true. Keys: email, phone, website, and each profile network in lower case (telegram, linkedin, github, instagram…).",
+          "additionalProperties": {
+            "type": "boolean"
           }
         },
         "showEmployers": {
