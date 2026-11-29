@@ -6,11 +6,17 @@ or an engineer get the same blocks; only the words and the figures' presets diff
 
 **Input:** a `data.json` exported from find-job, or a résumé / a short bio and a conversation.
 **Output:** `data/data.json` that passes `npm test` and `npm run build`.
+**Interview gate — read this first.** Do not copy an example, scaffold, edit `data/data.json`,
+run `npm` or pick a style until the interview is done and the person has confirmed the cases
+(the checklist is in [INTERVIEW.md](INTERVIEW.md#gate), "Gate"). A page built from a one-line bio is
+the failure this template exists to prevent. Only a batch run with nobody to talk to skips the
+gate (see section 2).
+
 **A basic page is one edited file: `data/data.json`.** You do not touch code, tests or CSS. If a
 test fails after you only edited `data/data.json`, that is a bug in the template — report it
 instead of editing the test.
 
-Start by copying the example closest to the person: `data/examples/rollo.json` (a tech lead,
+Once the gate is passed, start by copying the example closest to the person: `data/examples/rollo.json` (a tech lead,
 three cases) or `data/examples/chef.json` (a chef and bistro owner, three cases).
 
 ## 1. Facts
@@ -28,9 +34,15 @@ to you in, and keep the case text in `data.json` in that language too, unless th
 The question files are bilingual (Russian and English); translate the questions on the fly for any
 other language.
 
-People undersell themselves. Follow **[INTERVIEW.md](INTERVIEW.md)**: honesty rules, a warm-up
-by job, probes that surface hidden impact, probes per field (sales, medicine, teaching, design,
-logistics, hospitality, IT), before/after numbers, a self-check and a 10-question short version.
+People undersell themselves. Follow **[INTERVIEW.md](INTERVIEW.md)**: the process (one question
+at a time, a follow-up ladder, playback, minimum depth, stop rules), honesty rules, a warm-up by
+job, probes that surface hidden impact, probes per field, before/after numbers and a self-check.
+
+The flow in short: send the opening message → warm up by job → for each case climb the ladder
+(what exactly you did / for whom / what changed / number or proof / why this way) → read the case
+back in the person's words and get «верно» or a correction → only then write it down. One question
+per message, two at most; never a list of twenty. Aim for 3 cases, each with situation → decision
+→ why → result; fewer only with a one-line note in the report saying why.
 
 Each case needs, in this order (the schema requires all of them):
 
@@ -65,6 +77,7 @@ report and take the most conservative reading of the input.
 
 ## 4. Steps
 
+0. The interview gate is passed ([INTERVIEW.md](INTERVIEW.md#gate)).
 1. `npm ci`, then `npm test` — green before you change anything.
 2. Copy the closest example over `data/data.json` and replace its content with the person's.
    Remove `alternates` and the example's `switcher` unless the person wants them.

@@ -94,7 +94,9 @@ keep the origin hidden: [Why this stack](#why-this-stack).
 2. Replace `data/data.json` with your data, the only file a basic page needs. Start from the
    closest example in `data/examples/`. The easiest way: hand your résumé and this repo to
    your agent and ask it to "fill `data.json` following `AGENT.md`"; it interviews you with
-   [INTERVIEW.md](INTERVIEW.md), in your language, so you do not undersell yourself.
+   [INTERVIEW.md](INTERVIEW.md), in your language, one question at a time (about 20–30 minutes,
+   voice answers are fine), and builds nothing until you have confirmed your cases, so you do
+   not undersell yourself.
 3. Put your photo in `public/character/` and set the path in `basics.image`.
 4. Check locally (below) and publish with [docs/deploy.md](docs/deploy.md): GitHub Pages,
    Cloudflare Pages with your own domain, your own server behind Cloudflare Tunnel, or locally
