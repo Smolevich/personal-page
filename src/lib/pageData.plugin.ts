@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { Plugin } from "vite";
 import { applyPrivacy } from "./privacy";
@@ -8,9 +8,12 @@ import { assertValid } from "./validate";
 const ID = "virtual:page-data";
 const RESOLVED = "\0" + ID;
 
+export const themeNames = (dir = "themes"): string[] =>
+  existsSync(dir) ? readdirSync(dir).filter((name) => existsSync(resolve(dir, name, "theme.json"))) : [];
+
 export function loadPageData(path: string): PageData {
   const raw: unknown = JSON.parse(readFileSync(resolve(path), "utf8"));
-  return applyPrivacy(assertValid(raw, path));
+  return applyPrivacy(assertValid(raw, path, themeNames()));
 }
 
 // The page imports its data from here, never the JSON file itself: only what survives

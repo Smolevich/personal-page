@@ -1,0 +1,38 @@
+{
+  "$schema": "../theme.schema.json",
+  "name": "paper",
+  "label": "Бумага",
+  "author": "community sample",
+  "description": "Warm notebook paper, serif text, ink-blue accent; a dark variant for night mode. The reference for a community theme.",
+  "base": "paper",
+  "palette": {
+    "light": {
+      "bg": "#f7f3ea", "bg2": "#efe9dc", "surface": "#fffdf8",
+      "ink": "#1f1d1a", "ink2": "#3b3732", "muted": "#66605a", "line": "#e4ddcd", "line2": "#d3cab6",
+      "acc": "#2b4c8c", "acc-ink": "#223f78", "acc-soft": "#e5eaf4", "acc-top": "#d3dcef",
+      "quote-bg": "#2b2824", "quote-ink": "#f7f3ea",
+      "grid": "rgba(43, 76, 140, .06)",
+      "radius": "10px", "radius-sm": "6px"
+    },
+    "dark": {
+      "bg": "#1a1815", "bg2": "#211f1b", "surface": "#24211d",
+      "ink": "#efe9dc", "ink2": "#d8d1c2", "muted": "#a59d8f", "line": "#35312b", "line2": "#433e36",
+      "acc": "#8fb0ee", "acc-ink": "#a9c3f3", "acc-soft": "#232c3d", "acc-top": "#2f3b54",
+      "quote-bg": "#2b2824", "quote-ink": "#efe9dc",
+      "grid": "rgba(239, 233, 220, .04)",
+      "radius": "10px", "radius-sm": "6px"
+    }
+  },
+  "fonts": {
+    "display": "\"Literata\", Georgia, serif",
+    "text": "\"Literata\", Georgia, serif",
+    "google": ["Literata:opsz,wght@7..72,400;7..72,600;7..72,700", "JetBrains+Mono:wght@500;600"]
+  },
+  "figureStyle": "flat",
+  "hero": "machine",
+  "layout": "classic",
+  "credits": [
+    { "what": "Literata font", "license": "SIL Open Font License 1.1", "source": "https://fonts.google.com/specimen/Literata" },
+    { "what": "JetBrains Mono font", "license": "SIL Open Font License 1.1", "source": "https://fonts.google.com/specimen/JetBrains+Mono" }
+  ]
+}

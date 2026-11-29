@@ -24,4 +24,6 @@ jobs:
       # A dependency's install hook is arbitrary code running before ours; nothing here needs one.
       - run: npm ci --ignore-scripts
       - run: npm test
+      # Contract, screenshot and CSS safety of every themes/<name>/; the build below proves each one builds.
+      - run: node scripts/check-themes.mjs
       - run: npm run build && npm run build:examples

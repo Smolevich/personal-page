@@ -7,6 +7,8 @@ import { pageData } from "./src/lib/pageData.plugin";
 export default defineConfig({
   base: process.env.BASE_PATH ?? "/personal-page/",
   plugins: [react(), pageData(process.env.DATA_PATH ?? "data/data.json")],
+  // The theme gallery is a second, client-only page next to the prerendered one.
+  build: { rollupOptions: { input: { main: "index.html", gallery: "gallery.html" } } },
   test: {
     environment: "jsdom",
     setupFiles: ["src/test/setup.ts"],

@@ -87,3 +87,9 @@ describe("validate", () => {
     expect(warnings[0]).toContain("has no number");
   });
 });
+
+test("x.theme.style accepts a built-in style or a theme folder and rejects anything else", () => {
+  const withStyle = (style: string) => aPage({ theme: { style, switcher: [style] } });
+  expect(validate(withStyle("paper"), ["paper"]).errors).toEqual([]);
+  expect(validate(withStyle("nope"), ["paper"]).errors.join()).toContain('x.theme.style "nope"');
+});

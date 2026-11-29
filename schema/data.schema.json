@@ -664,14 +664,10 @@
       "description": "How the page looks. Pick a style; override single axes only if asked. Every axis is listed in blocks.json under \"styles\".",
       "properties": {
         "style": {
-          "enum": [
-            "blueprint",
-            "editorial",
-            "console",
-            "poster"
-          ],
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$",
           "default": "blueprint",
-          "description": "blueprint — light, isometric figures; editorial — serif, single column; console — dark two-column dashboard; poster — loud card grid."
+          "description": "blueprint — light, isometric figures; editorial — serif, single column; console — dark two-column dashboard; poster — loud card grid. Or the name of a theme folder in themes/ (see CONTRIBUTING.md)."
         },
         "name": {
           "enum": [
@@ -712,14 +708,10 @@
         "switcher": {
           "type": "array",
           "items": {
-            "enum": [
-              "blueprint",
-              "editorial",
-              "console",
-              "poster"
-            ]
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
           },
-          "description": "Styles a visitor can switch between; omit for none."
+          "description": "Styles a visitor can switch between (built-in or from themes/); omit for none."
         },
         "tokens": {
           "type": "object",

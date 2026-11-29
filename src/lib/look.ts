@@ -10,10 +10,15 @@ export interface Look {
   figureStyle: FigureStyle;
   hero: HeroVariant;
   layout: Layout;
+  // Set only for a theme from themes/<name>/: it repaints its base palette and brings its own fonts.
+  themeName?: string;
+  fonts?: string[];
 }
 
+export type StyleDef = Look & { label: string };
+
 // A style is a tested combination of the four axes; data can still override any one of them.
-export const STYLES: Record<StyleName, Look & { label: string }> = {
+export const STYLES: Record<StyleName, StyleDef> = {
   blueprint: { label: "Чертёж", palette: "paper", figureStyle: "iso", hero: "machine", layout: "classic" },
   editorial: { label: "Редакция", palette: "editorial", figureStyle: "sketch", hero: "portrait", layout: "editorial" },
   console: { label: "Пульт", palette: "night", figureStyle: "flat", hero: "number", layout: "dashboard" },
@@ -22,13 +27,15 @@ export const STYLES: Record<StyleName, Look & { label: string }> = {
 
 export const STYLE_NAMES = Object.keys(STYLES) as StyleName[];
 
-export function resolveLook(theme: Theme | undefined, chosen?: StyleName): Look {
-  if (chosen) {
-    const { label, ...look } = STYLES[chosen];
+// styles is passed in by code that can see themes/ (see themes.ts); the build-time validator cannot.
+export function resolveLook(theme: Theme | undefined, chosen?: string, styles: Record<string, StyleDef> = STYLES): Look {
+  if (chosen && styles[chosen]) {
+    const { label, ...look } = styles[chosen];
     return look;
   }
-  const { label, ...base } = STYLES[theme?.style ?? "blueprint"];
+  const { label, ...base } = styles[theme?.style ?? "blueprint"] ?? STYLES.blueprint;
   return {
+    ...base,
     palette: theme?.name ?? base.palette,
     figureStyle: theme?.figureStyle ?? base.figureStyle,
     hero: theme?.hero ?? base.hero,
@@ -45,6 +52,6 @@ const PALETTE_FONTS: Record<ThemeName, string[]> = {
 
 // Only the active look's fonts are requested, so a style nobody uses costs nothing.
 export function fontsHref(look: Look): string {
-  const families = [...PALETTE_FONTS[look.palette], ...(look.figureStyle === "sketch" ? ["Caveat:wght@500;700"] : [])];
+  const families = [...(look.fonts ?? PALETTE_FONTS[look.palette]), ...(look.figureStyle === "sketch" ? ["Caveat:wght@500;700"] : [])];
   return `https://fonts.googleapis.com/css2?${families.map((family) => `family=${family}`).join("&")}&display=swap`;
 }

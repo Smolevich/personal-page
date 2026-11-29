@@ -1,4 +1,5 @@
 import { fontsHref, resolveLook } from "./look";
+import { ALL_STYLES } from "./themes";
 import { jsonLdScript } from "./geo";
 import { pageDescription, pageTitle } from "./meta";
 import { isIndexable } from "./privacy";
@@ -20,7 +21,7 @@ export function headHtml(data: PageData, pageUrl?: string): string {
     `<meta property="og:title" content="${title}" />`,
     `<meta property="og:description" content="${description}" />`,
     `<meta name="twitter:card" content="summary" />`,
-    `<link rel="stylesheet" data-fonts href="${escapeHtml(fontsHref(resolveLook(data.x.theme)))}" />`,
+    `<link rel="stylesheet" data-fonts href="${escapeHtml(fontsHref(resolveLook(data.x.theme, undefined, ALL_STYLES)))}" />`,
   ];
   if (isIndexable(data)) tags.push(jsonLdScript(data, pageUrl));
   else tags.push(`<meta name="robots" content="noindex, nofollow" />`);

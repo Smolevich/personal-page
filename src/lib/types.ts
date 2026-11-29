@@ -98,12 +98,13 @@ export interface Privacy {
 export type ThemeName = "paper" | "night" | "bold" | "editorial";
 
 export interface Theme {
-  style?: import("./look").StyleName;
+  // A built-in style name or the name of a folder in themes/.
+  style?: string;
   name?: ThemeName;
   figureStyle?: import("./look").FigureStyle;
   hero?: import("./look").HeroVariant;
   layout?: import("./look").Layout;
-  switcher?: import("./look").StyleName[];
+  switcher?: string[];
   tokens?: Partial<Record<"accent" | "accentSoft" | "bg" | "ink" | "fontDisplay" | "fontText", string>>;
 }
 
