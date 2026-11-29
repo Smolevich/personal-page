@@ -21,6 +21,30 @@ anyone, in IT or not.
 [второй пример](https://smolevich.github.io/personal-page/examples/chef/) — барсучиха Марфа,
 шеф-повар. Персонажи и все факты выдуманы.
 
+## How it works / Как это работает
+
+```mermaid
+flowchart TD
+    A["data/data.json<br/>(the only file you edit)"] --> B["Agent interview<br/>INTERVIEW.md, AGENT.md"]
+    B --> A
+    A --> C["Validation + privacy<br/>schema, consent, contact flags"]
+    C -->|"error names the field"| B
+    C --> D["Build: npm run build<br/>prerendered static HTML in dist/"]
+    D --> E["GitHub Pages<br/>public repo, minimal path"]
+    D --> F["Cloudflare Pages<br/>private repo"]
+    D --> G["Docker on your own server<br/>nginx + Cloudflare Tunnel"]
+    E --> H(["Visitors"])
+    F --> I["Optional: Cloudflare in front"]
+    G --> I
+    E -.->|"optional, needs a domain on Cloudflare"| I
+    I --> J["Access: closed page<br/>Analytics: visits, AI bots<br/>Own domain, cache"]
+    J --> H
+```
+
+Solid path to a live page: `data.json` → check → build → GitHub Pages. Everything on the right
+of the build step is a choice; the Cloudflare box is never required. Why each piece exists and
+when to skip it: [Русский](#когда-что-нужно) · [English](#when-you-need-what).
+
 [Русский](#русский) · [English](#english)
 
 ## Русский
@@ -46,6 +70,25 @@ anyone, in IT or not.
 3. Положите фото в `public/character/` и укажите путь в `basics.image`.
 4. Проверьте локально (ниже) и опубликуйте по [docs/deploy.md](docs/deploy.md): GitHub Pages,
    Cloudflare Pages со своим доменом, свой сервер через Cloudflare Tunnel или локально в Docker.
+
+### Когда что нужно
+
+Минимальный путь — **только GitHub Pages**: бесплатно, без Cloudflare, без домена. Всё остальное
+добавляется, когда появляется причина.
+
+| Что | Какую проблему решает | Когда можно пропустить | Цена |
+|---|---|---|---|
+| [GitHub Pages](https://docs.github.com/pages) | Бесплатный хостинг статической страницы на `<вы>.github.io/<репо>/`, публикация при каждом пуше | Нужен закрытый репозиторий или закрытая страница | Бесплатно; на бесплатном тарифе репозиторий публичный, значит и `data.json` публичный |
+| [Cloudflare Pages](https://developers.cloudflare.com/pages/) | Тот же хостинг, но репозиторий может быть **приватным**; свой домен подключается в панели | Данные не секретны и адрес `github.io` устраивает | Бесплатный тариф: 500 сборок в месяц ([лимиты](https://developers.cloudflare.com/pages/platform/limits/)) |
+| [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/policies/access/) | Закрывает страницу входом по почте: видят только перечисленные люди (черновик до «публикуем», страница для одного рекрутёра) | Страница публичная | Бесплатный тариф Zero Trust есть, число мест смотрите на [странице цен](https://www.cloudflare.com/plans/zero-trust-services/) |
+| [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/) и [AI Crawl Control](https://developers.cloudflare.com/ai-crawl-control/) | Сколько людей открыло страницу и какие ИИ-боты её читают (поиск ИИ, ИИ-ассистенты). Web Analytics работает и без проксирования через Cloudflare, ему нужен лишь небольшой скрипт; данные по ботам требуют, чтобы домен был на Cloudflare. Через API те же цифры можно забрать агентом ([GraphQL Analytics API](https://developers.cloudflare.com/analytics/graphql-api/)) | Вам не важно, кто и сколько читает | Web Analytics бесплатен; AI Crawl Control доступен на всех тарифах |
+| [Docker](https://docs.docker.com/get-started/) на своём сервере | Страница и данные остаются у вас; тот же образ (nginx) запускается и локально для проверки | Хватает GitHub Pages или Cloudflare Pages: сервер нужно обновлять и следить за ним самим | Цена вашего сервера. Cloudflare Tunnel ([Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/)) открывает его наружу без открытых портов |
+| Свой домен | Короткий постоянный адрес (`name.com`), который не меняется при переезде с одного хостинга на другой | Адрес `github.io` / `pages.dev` устраивает | Домен ≈ $10 в год (`.com` у регистратора, в том числе у Cloudflare по себестоимости); кэш и HTTPS Cloudflare даёт бесплатно, когда домен у него |
+
+Что выбрать: открытая страница — GitHub Pages и всё. Закрытый репозиторий или своя почта на
+домене — Cloudflare Pages. Хочется знать, кто читает, — домен на Cloudflare и Web Analytics.
+Закрыть страницу для всех, кроме нескольких людей, — Access. Свой сервер нужен только если
+данные не должны лежать у хостинга. Пошаговые инструкции — [docs/deploy.md](docs/deploy.md).
 
 ### Как устроен `data.json`
 
@@ -102,6 +145,25 @@ a public repo.
 
 Publish: [docs/deploy.md](docs/deploy.md) — GitHub Pages, Cloudflare Pages with your own
 domain, your own server behind Cloudflare Tunnel, or locally with Docker.
+
+### When you need what
+
+The minimal path is **GitHub Pages only**: free, no Cloudflare, no domain. Add the rest when
+there is a reason.
+
+| Piece | Problem it solves | Skip it when | Cost |
+|---|---|---|---|
+| [GitHub Pages](https://docs.github.com/pages) | Free hosting of the static page at `<you>.github.io/<repo>/`, published on every push | You need a private repo or a closed page | Free; on a free plan the repo is public, so `data.json` is public too |
+| [Cloudflare Pages](https://developers.cloudflare.com/pages/) | The same hosting, but the repo can stay **private**; a custom domain is connected in the dashboard | The data is not secret and the `github.io` address is fine | Free plan: 500 builds a month ([limits](https://developers.cloudflare.com/pages/platform/limits/)) |
+| [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/policies/access/) | Puts an email login in front of the page: only listed people get in (a draft before you go public, a page for one recruiter) | The page is public | A free Zero Trust plan exists; see the [pricing page](https://www.cloudflare.com/plans/zero-trust-services/) for the seat limit |
+| [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/) and [AI Crawl Control](https://developers.cloudflare.com/ai-crawl-control/) | How many people open the page and which AI bots read it. Web Analytics works without proxying through Cloudflare (one small script); bot data needs the domain on Cloudflare. An agent can pull the same numbers through the [GraphQL Analytics API](https://developers.cloudflare.com/analytics/graphql-api/) | You do not care who reads it | Web Analytics is free; AI Crawl Control is available on all plans |
+| [Docker](https://docs.docker.com/get-started/) on your own server | The page and data stay with you; the same nginx image also runs locally to check the result | GitHub Pages or Cloudflare Pages is enough: a server needs updates and watching | The cost of your server. [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/) exposes it without open ports |
+| Custom domain | A short permanent address (`name.com`) that survives a move between hosts | The `github.io` / `pages.dev` address is fine | About $10 a year for a `.com` at a registrar (Cloudflare sells at cost); with the domain on Cloudflare, cache and HTTPS come free |
+
+Choosing: a public page is GitHub Pages and nothing more. A private repo or email on your own
+domain: Cloudflare Pages. Want to know who reads it: domain on Cloudflare plus Web Analytics.
+Closed to everyone but a few people: Access. Your own server only if the data must not sit with
+a host. Step by step: [docs/deploy.md](docs/deploy.md).
 
 `data.json` is a [JSON Resume](https://jsonresume.org/schema) document plus template fields
 under `x`; the schema is [`schema/data.schema.json`](schema/data.schema.json). The build
