@@ -42,19 +42,22 @@ jobs:
         with:
           node-version: 24
 
+      # Pages hosts are lower-case; repository_owner keeps the account's capitals.
+      - run: echo "OWNER_LC=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_ENV"
+
       - run: npm ci --ignore-scripts
 
       - run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
-          SITE_URL: https://${{ github.repository_owner }}.github.io
+          SITE_URL: https://${{ env.OWNER_LC }}.github.io
 
       # The second demo person belongs to the template's own demo, not to a copy of it.
       - if: github.repository == 'Smolevich/personal-page'
         run: npm run build:examples
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
-          SITE_URL: https://${{ github.repository_owner }}.github.io
+          SITE_URL: https://${{ env.OWNER_LC }}.github.io
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
