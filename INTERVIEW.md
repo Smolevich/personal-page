@@ -11,10 +11,18 @@
 
 ### Процесс — как вести разговор
 
-**Сначала анкета.** Порядок: отправьте человеку [ANKETA.md](ANKETA.md) → он заполняет её сам
+**Сначала анкета.** Порядок: отправьте человеку [QUESTIONNAIRE.ru.md](QUESTIONNAIRE.ru.md) → он заполняет её сам
 (15–20 минут, можно голосом) → вы читаете ответы и задаёте только уточнения по лесенке ниже —
 там, где ступени пустые → пересказ и подтверждение → ворота → сборка. Если человеку удобнее
 говорить, а не заполнять, ведите разговор целиком в чате, как описано ниже.
+
+**Сохраняйте всё в `interview/answers.md`** (шаблон —
+[`interview/answers.example.md`](interview/answers.example.md)), по ходу разговора, с датами:
+ответы анкеты дословно, каждый уточняющий вопрос и ответ, подтверждённые кейсы с пометкой
+«подтверждено» / «оценка ≈» / «не подтверждено». Только дописывайте, ничего не перезаписывайте.
+`data/data.json` собирается из этого файла и только из подтверждённого. Папка `interview/` в
+`.gitignore` (репозиторий на бесплатном GitHub Pages публичный); история в git — только в
+приватном репозитории.
 
 **Первое сообщение с анкетой** (своими словами, коротко):
 > Привет! Я помогу собрать вашу страницу об опыте. Вот короткая анкета на 15–20 минут —
@@ -251,10 +259,17 @@
 
 ### Process: how to run the conversation
 
-**Questionnaire first.** The flow: send the person [ANKETA.md](ANKETA.md) → they fill it in on
+**Questionnaire first.** The flow: send the person [QUESTIONNAIRE.md](QUESTIONNAIRE.md) → they fill it in on
 their own (15–20 minutes, voice is fine) → you read the answers and ask only targeted follow-ups
 with the ladder below, where a step is empty → playback and confirmation → the gate → build. If
 the person prefers talking to filling in a form, run the whole interview in chat as below.
+
+**Save everything to `interview/answers.md`** (template:
+[`interview/answers.example.md`](interview/answers.example.md)) as you go, with dates: the
+questionnaire answers verbatim, every follow-up question and answer, and each confirmed case with
+facts marked `confirmed` / `estimate ≈` / `not confirmed`. Append only, never overwrite.
+`data/data.json` is built from this file, and only from what was confirmed. `interview/` is
+git-ignored (a free GitHub Pages repo is public); history in git needs a private repo.
 
 **Opening message with the questionnaire** (in your own words, short):
 > Hi! I will help you turn your experience into a page. Here is a short form, 15–20 minutes;

@@ -38,7 +38,7 @@ People undersell themselves. Follow **[INTERVIEW.md](INTERVIEW.md)**: the proces
 at a time, a follow-up ladder, playback, minimum depth, stop rules), honesty rules, a warm-up by
 job, probes that surface hidden impact, probes per field, before/after numbers and a self-check.
 
-The flow in short: send **[ANKETA.md](ANKETA.md)** → the person fills it in on their own → you
+The flow in short: send **[QUESTIONNAIRE.md](QUESTIONNAIRE.md)** → the person fills it in on their own → you
 read it and ask only targeted follow-ups with the ladder (what exactly you did / for whom / what
 changed / number or proof / why this way), one empty step at a time → read each case back and get
 «верно» or a correction → the gate → build. If the person prefers talking, fall back to the
@@ -47,6 +47,23 @@ chat-only interview: send the opening message → warm up by job → for each ca
 back in the person's words and get «верно» or a correction → only then write it down. One question
 per message, two at most; never a list of twenty. Aim for 3 cases, each with situation → decision
 → why → result; fewer only with a one-line note in the report saying why.
+
+### Save everything to `interview/answers.md`
+
+From the first message, keep a running log in `interview/answers.md` (start it from
+[`interview/answers.example.md`](interview/answers.example.md)). Append as you go, never overwrite
+or rewrite earlier entries, and date each entry:
+
+- the questionnaire answers, verbatim;
+- every follow-up question and the person's answer;
+- each case you read back, with every fact marked `confirmed`, `estimate ≈` or `not confirmed`.
+
+`data/data.json` is built from this file, and **only from what the person confirmed for the page**.
+Anything `not confirmed` stays in the log and never reaches `data.json`.
+
+`interview/` is in `.gitignore` on purpose: a free GitHub Pages repo is public, and the log holds raw
+answers. If the person wants the history in git, they need a private repo; tell them so rather than
+un-ignoring the folder.
 
 Each case needs, in this order (the schema requires all of them):
 
