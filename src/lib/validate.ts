@@ -67,7 +67,9 @@ export function validate(input: unknown): Report {
     }),
   );
 
-  warnings.push(...lookWarnings(data), ...proseWarnings(data));
+  const prose = proseFindings(data);
+  errors.push(...prose.errors);
+  warnings.push(...lookWarnings(data), ...prose.warnings);
 
   return { errors, warnings };
 }
@@ -82,24 +84,42 @@ function lookWarnings(data: PageData): string[] {
 }
 
 const EMAIL = /[\w.+-]+@[\w-]+\.[\w.]+/;
+const PHONE = /\+\d[\d\s()-]{7,}\d/;
 const LINK = /(https?:\/\/|t\.me\/|(^|\s)@\w{3,})/;
 
-// Contact flags strip structured fields; a contact typed into prose would slip past them.
-function proseWarnings(data: PageData): string[] {
-  const contacts = data.x.privacy?.contacts ?? {};
-  const prose: [string, string | undefined][] = [
+function proseOf(data: PageData): [string, string | undefined][] {
+  const out: [string, string | undefined][] = [
+    ["basics.label", data.basics.label],
     ["basics.summary", data.basics.summary],
+    ["x.hero.eyebrow", data.x.hero?.eyebrow],
     ["x.hero.value", data.x.hero?.value],
     ["x.contact.title", data.x.contact?.title],
     ["x.contact.text", data.x.contact?.text],
   ];
-  const out: string[] = [];
-  for (const [at, text] of prose) {
-    if (!text) continue;
-    if (EMAIL.test(text) && !contacts.email) out.push(`${at} contains an email, but x.privacy.contacts.email is off — remove it from the text`);
-    if (LINK.test(text)) out.push(`${at} contains a link or @handle; contact flags do not cover free text — check it is allowed`);
-  }
+  data.x.hero?.facts?.forEach((fact, i) => out.push([`x.hero.facts[${i}].label`, fact.label]));
+  data.work?.forEach((job, i) => out.push([`work[${i}].summary`, job.summary]));
+  data.x.recommendations?.forEach((rec, i) => out.push([`x.recommendations[${i}].text`, rec.text]));
+  data.x.cases?.forEach((item, i) => {
+    const at = `x.cases[${i}]`;
+    out.push([`${at}.title`, item.title], [`${at}.problem`, item.problem], [`${at}.decision`, item.decision]);
+    out.push([`${at}.why.argument`, item.why.argument], [`${at}.result`, item.result]);
+    item.why.alternatives?.forEach((alt, j) => out.push([`${at}.why.alternatives[${j}]`, `${alt.option} ${alt.rejected}`]));
+  });
   return out;
+}
+
+// Contact flags strip structured fields only; a contact typed into prose would slip past them,
+// so a hidden email or phone in text stops the build.
+function proseFindings(data: PageData): Report {
+  const contacts = data.x.privacy?.contacts ?? {};
+  const report: Report = { errors: [], warnings: [] };
+  for (const [at, text] of proseOf(data)) {
+    if (!text) continue;
+    if (EMAIL.test(text) && !contacts.email) report.errors.push(`${at} contains an email, but x.privacy.contacts.email is off — remove it from the text`);
+    if (PHONE.test(text) && !contacts.phone) report.errors.push(`${at} contains a phone number, but x.privacy.contacts.phone is off — remove it from the text`);
+    if (LINK.test(text)) report.warnings.push(`${at} contains a link or @handle; contact flags do not cover free text — check it is allowed`);
+  }
+  return report;
 }
 
 export function assertValid(input: unknown, source: string): PageData {
