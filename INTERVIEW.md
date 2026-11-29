@@ -110,6 +110,47 @@
 9. Кого вы обучили или кому помогли вырасти?
 10. Что из этого можно показать: ссылка, фото, отзыв, документ?
 
+### 9. Пример: из «просто чинил баги» — в кейс
+
+Короткий кусок настоящего по форме разговора (персонаж выдуман). Человек — бэкенд-разработчик,
+о себе он сказал: «да я в основном баги в платёжке чинил».
+
+> **Агент:** Что ломалось чаще всего, когда вы пришли?
+> **Человек:** Ну, платежи иногда двоились. Клиент нажимал «оплатить», сеть моргала — и списывало два раза.
+> **Агент:** Как часто? Хотя бы порядок: раз в день, раз в неделю?
+> **Человек:** В поддержку приходило где-то 30–40 жалоб в месяц. Каждую разбирали вручную.
+> **Агент:** Что сделали лично вы, а что команда?
+> **Человек:** Я предложил ключ идемпотентности на каждый платёж и сам написал. Ревьюил тимлид.
+> **Агент:** Были другие варианты?
+> **Человек:** Хотели просто блокировать кнопку на фронте. Но двойные запросы шли и от ретраев мобильного клиента, кнопка бы не спасла.
+> **Агент:** Что стало после?
+> **Человек:** Двойных списаний за полгода не было ни одного, насколько я знаю. Жалоб по этой теме — ноль.
+> **Агент:** Для кого это было? И можно ли назвать компанию?
+> **Человек:** Для поддержки и для клиентов. Компанию лучше не называть, NDA.
+
+Что агент кладёт в `data.json` — сильно, но ничего сверх сказанного:
+
+```json
+{
+  "id": "double-charge",
+  "title": "Платёж списывается один раз",
+  "customer": { "name": "клиенты и служба поддержки", "kind": "external" },
+  "org": "сервис онлайн-платежей",
+  "problem": "При сбое сети платёж иногда проходил дважды: ≈ 30–40 жалоб в месяц, каждую поддержка разбирала вручную.",
+  "decision": "Предложил и сделал ключ идемпотентности для каждого платежа: повторный запрос возвращает результат первого, а не списывает снова.",
+  "why": {
+    "alternatives": [{ "option": "Блокировать кнопку «Оплатить» на сайте", "rejected": "дубли шли и от автоматических повторов мобильного приложения" }],
+    "argument": "Защита на сервере закрывает дубли из любого источника, а не только из одной кнопки."
+  },
+  "result": "За полгода после запуска — ни одного известного двойного списания; жалобы на дубли пропали (было ≈ 30–40 в месяц).",
+  "metrics": [{ "value": "≈ 35 → 0", "label": "жалоб на двойные списания в месяц" }]
+}
+```
+
+Что здесь сделано правильно: «мы» отделено от «я» (ревью — тимлида, решение и код — его);
+«где-то 30–40» стало `≈ 30–40`, а не «40»; «насколько я знаю» сохранено как «известного»;
+компания по NDA обобщена; заголовок понятен человеку не из IT.
+
 ## English
 
 ### Honesty rules, before the first question
@@ -171,3 +212,14 @@ no invented numbers, estimates marked `≈`; names only with permission.
 proudest of solving? 4. Who was it for? 5. Other options, and why yours? 6. What changed in
 numbers (roughly is fine)? 7. What did people come to you for? 8. What would fall apart without
 you? 9. Whom did you train? 10. What can be shown: a link, photo, review, document?
+
+### 9. Worked example
+
+A backend developer says "I mostly fixed bugs in payments". Asking what broke most often, how
+often, what *he* did versus the team, what else was considered and what changed afterwards
+turns it into: *"A payment is charged once"* — duplicate charges on network glitches (≈ 30–40
+complaints a month, each handled by hand) → he proposed and built an idempotency key per payment
+→ chosen over disabling the button because duplicates also came from the mobile app's retries →
+no known duplicate charges in six months, complaints gone. The company stays unnamed (NDA), the
+estimate keeps its `≈`, and the title reads for a non-engineer. The full JSON is in the Russian
+section above.

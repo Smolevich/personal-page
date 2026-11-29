@@ -44,7 +44,13 @@ jobs:
 
       - run: npm ci --ignore-scripts
 
-      - run: npm run build && npm run build:examples
+      - run: npm run build
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/
+
+      # The second demo person belongs to the template's own demo, not to a copy of it.
+      - if: github.repository == 'Smolevich/personal-page'
+        run: npm run build:examples
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
 
