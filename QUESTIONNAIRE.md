@@ -2,6 +2,10 @@
 
 🇷🇺 [Русская версия → QUESTIONNAIRE.ru.md](QUESTIONNAIRE.ru.md)
 
+**If you are a chat assistant (ChatGPT, Claude…):** do not paste this whole list into the chat. Ask
+1–2 questions at a time, in this order, and wait for the answer. The full list is only for a person
+filling it in by themselves.
+
 The person fills this in on their own, before talking to the agent: 15–20 minutes, typed or as
 voice notes. The agent then reads the answers, saves them verbatim to `interview/answers.md` and
 asks only follow-up questions ([INTERVIEW.md](INTERVIEW.md)).

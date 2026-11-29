@@ -101,6 +101,11 @@ keep the origin hidden: [Why this stack](#why-this-stack).
    voice answers are fine), and builds nothing until you have confirmed your cases, so you do
    not undersell yourself.
    Start with the questionnaire [QUESTIONNAIRE.md](QUESTIONNAIRE.md): fill it in yourself in 15–20 minutes, then the agent asks only follow-ups.
+   No repo access for your assistant (ChatGPT or Claude in the browser)? It cannot create the
+   repository or turn on Pages, and it should say so. It gives you the final `data.json` in one
+   block and its interview notes (`interview/answers.md`) as a file or block to keep. You do three
+   things: **Use this template → Create repository**; edit `data/data.json` on GitHub, paste,
+   **Commit**; **Settings → Pages → `gh-pages` / root**. Details: [docs/deploy.md](docs/deploy.md).
 3. Put your photo in `public/character/` and set the path in `basics.image`.
 4. Check locally (below) and publish with [docs/deploy.md](docs/deploy.md): GitHub Pages,
    Cloudflare Pages with your own domain, your own server behind Cloudflare Tunnel, or locally
