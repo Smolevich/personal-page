@@ -1,0 +1,13 @@
+# Марфа Барсукова
+
+> Готовлю простую еду так, чтобы её хотелось заказать снова, и считаю кухню так, чтобы бистро зарабатывало, а не только кормило.
+
+## Page
+
+- [Profile page](https://Smolevich.github.io/personal-page/examples/chef/): the full page
+- [Markdown copy](https://Smolevich.github.io/personal-page/examples/chef/index.md): the same content as plain text
+
+## Profiles
+
+- [Telegram](https://t.me/example)
+- [Instagram](https://www.instagram.com/example)
