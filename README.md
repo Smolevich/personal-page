@@ -32,8 +32,13 @@ anyone, in IT or not.
    ([`scripts/prerender.mjs`](scripts/prerender.mjs)); заголовок, описание и превью для
    соцсетей собираются из данных ([`src/lib/head.ts`](src/lib/head.ts)); индексацию включает
    флаг `x.privacy.noindex` ([docs/deploy.md](docs/deploy.md)); сколько людей и ИИ-ботов читает
-   страницу, видно в Cloudflare ([таблица ниже](#когда-что-нужно)). **В планах** (пока нет в
-   репозитории): `llms.txt`, разметка JSON-LD `Person`/`ProfilePage`, копия страницы в markdown.
+   страницу, видно в Cloudflare ([таблица ниже](#когда-что-нужно)). **Есть и собирается из
+   данных при сборке** ([`src/lib/geo.ts`](src/lib/geo.ts)): [`llms.txt`](https://smolevich.github.io/personal-page/llms.txt),
+   разметка JSON-LD `ProfilePage` + `Person` в `<head>` и копия страницы в markdown
+   ([`index.md`](https://smolevich.github.io/personal-page/index.md)). Скрытые контакты, работодатели,
+   отключённые блоки и рекомендации без согласия туда не попадают; при `x.privacy.noindex`
+   (по умолчанию включён) этих файлов и разметки нет. Чтобы ссылки были абсолютными, собирайте с
+   `SITE_URL=https://ваш-домен`.
 2. **Важнее всего это вне IT.** Строителя, мастера, дизайнера всё чаще ищут, спросив ChatGPT.
    В IT это помогает в основном тем, у кого действительно редкая экспертиза.
 3. **Самопрезентация.** Интервью оцифровывает ваш опыт один раз. На каждом собеседовании не
@@ -56,8 +61,13 @@ into it and how people find it.
    ([`scripts/prerender.mjs`](scripts/prerender.mjs)); title, description and link previews are
    built from the data ([`src/lib/head.ts`](src/lib/head.ts)); indexing is switched on with
    `x.privacy.noindex` ([docs/deploy.md](docs/deploy.md)); Cloudflare shows how many people and
-   AI bots read the page ([table below](#when-you-need-what)). **Planned** (not in the repo
-   yet): `llms.txt`, JSON-LD `Person`/`ProfilePage` markup, a markdown copy of the page.
+   AI bots read the page ([table below](#when-you-need-what)). **Also shipped, generated from
+   the data at build time** ([`src/lib/geo.ts`](src/lib/geo.ts)): [`llms.txt`](https://smolevich.github.io/personal-page/llms.txt),
+   JSON-LD `ProfilePage` + `Person` markup in the `<head>`, and a markdown copy of the page
+   ([`index.md`](https://smolevich.github.io/personal-page/index.md)). Hidden contacts, employers,
+   disabled blocks and recommendations without consent never reach them; with `x.privacy.noindex`
+   (on by default) neither the files nor the markup are produced. For absolute links build with
+   `SITE_URL=https://your-domain`.
 2. **It matters most outside IT.** People look up builders, tradespeople and designers by asking
    ChatGPT. In IT it mostly helps those with genuinely unique expertise.
 3. **Self-presentation.** The interview digitizes your experience once. You do not improvise at
