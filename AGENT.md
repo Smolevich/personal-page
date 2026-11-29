@@ -45,7 +45,8 @@ changed / number or proof / why this way), one empty step at a time → read eac
 chat-only interview: send the opening message → warm up by job → for each case climb the ladder
 (what exactly you did / for whom / what changed / number or proof / why this way) → read the case
 back in the person's words and get «верно» or a correction → only then write it down. One question
-per message, two at most; never a list of twenty. Aim for 3 cases, each with situation → decision
+per message, two at most; never a list of twenty. A chat assistant does not paste the whole
+questionnaire either: it asks 1–2 questions from it at a time. Aim for 3 cases, each with situation → decision
 → why → result; fewer only with a one-line note in the report saying why.
 
 ### Save everything to `interview/answers.md`
@@ -65,6 +66,11 @@ Anything `not confirmed` stays in the log and never reaches `data.json`.
 answers. If the person wants the history in git, they need a private repo; tell them so rather than
 un-ignoring the folder.
 
+**Result check before building.** Each case has a number or the person's explicit "there is no
+number"; every thanks or feedback mentioned in the interview is a `x.recommendations` entry or the
+person said to omit it ([INTERVIEW.md](INTERVIEW.md), "Result check"). The build's "result has no
+number" warning is not a substitute for asking.
+
 Each case needs, in this order (the schema requires all of them):
 
 | Field | Ask |
@@ -81,6 +87,20 @@ five weak ones.
 
 When you cannot talk to the person (a batch run), write the questions you would ask in your
 report and take the most conservative reading of the input.
+
+### If you have no repo access (ChatGPT / Claude web)
+
+You cannot create the repository, edit files or enable Pages, so say so plainly at the start. Do
+the interview and the result check as usual, then give the person:
+
+1. The steps: open https://github.com/Smolevich/personal-page → **Use this template → Create a new
+   repository** (Public) → open `data/data.json` → pencil icon, replace all with your JSON →
+   **Commit changes** → **Settings → Pages → Source: Deploy from a branch → `gh-pages` / `(root)`**
+   (after the first green deploy in the Actions tab; details in [docs/deploy.md](docs/deploy.md)).
+2. The final `data.json` in **one** code block, ready to copy, checked against
+   `schema/data.schema.json` as far as you can.
+3. The content of `interview/answers.md` as a separate downloadable file or copyable block. The
+   folder is git-ignored, so it is the only copy of the raw answers.
 
 ## 3. Privacy — automatic, do not work around it
 

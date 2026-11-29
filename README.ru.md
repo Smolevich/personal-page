@@ -100,6 +100,12 @@ flowchart TD
    можно голосом), и ничего не соберёт, пока вы не подтвердите кейсы, чтобы вы не преуменьшили
    свой опыт.
    Начните с анкеты [QUESTIONNAIRE.ru.md](QUESTIONNAIRE.ru.md): заполните её сами за 15–20 минут, потом агент задаст только уточнения.
+   У ассистента нет доступа к репозиторию (ChatGPT или Claude в браузере)? Он не может сам создать
+   репозиторий и включить Pages и должен прямо это сказать. Он выдаёт готовый `data.json` одним
+   блоком, а свои заметки интервью (`interview/answers.md`) — файлом или блоком, чтобы вы их
+   сохранили. От вас три шага: **Use this template → Create repository**; на GitHub открыть
+   `data/data.json`, вставить, **Commit**; **Settings → Pages → `gh-pages` / root**. Подробности:
+   [docs/deploy.md](docs/deploy.md).
 3. Положите фото в `public/character/` и укажите путь в `basics.image`.
 4. Проверьте локально (ниже) и опубликуйте по [docs/deploy.md](docs/deploy.md): GitHub Pages,
    Cloudflare Pages со своим доменом, свой сервер через Cloudflare Tunnel или локально в Docker.

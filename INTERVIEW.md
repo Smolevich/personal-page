@@ -56,11 +56,18 @@
 словами человека: «Правильно ли я понял: … ?» Ждите «да» или правку. Оценки помечайте вслух:
 «вы сказали "примерно 30" — пишу ≈ 30». Неподтверждённое в данные не идёт.
 
+**Проверка результата — до сборки.** В каждом кейсе есть цифра (≈ с пометкой или диапазон) либо
+человек прямо подтвердил: «цифры нет». Не нашли — спросите, не молчите: сборка предупредит о
+кейсе без числа, а человек так и не узнает, что его просили. Каждая благодарность или отзыв,
+которые он упомянул («меня благодарил директор», «клиент написал…»), становятся записью в
+`x.recommendations` (с согласием автора, см. AGENT.md, раздел 3) либо человек говорит «не
+включать».
+
 <a id="gate"></a>
 **Ворота: когда можно переходить к сборке.** Все пункты:
 - есть минимум 3 кейса, в каждом ситуация → решение → почему → результат (меньше — только
   если человек правда больше не вспомнил; тогда напишите в отчёте, почему);
-- каждый кейс пересказан и подтверждён;
+- каждый кейс пересказан и подтверждён, проверка результата выше пройдена;
 - пройдена самопроверка (раздел 7), названия и контакты разрешены явно.
 
 **Когда продолжать, а когда остановиться.** Продолжайте, пока ответ не отвечает на ступени
@@ -303,10 +310,17 @@ On every "we", ask: "which part was you personally?"
 words: "Did I get it right: …?" Wait for a yes or a correction. Say estimates aloud ("you said
 about 30, I write ≈ 30"). Anything unconfirmed stays out of the data.
 
+**Result check, before building.** Every case has a number (marked `≈` or a range) or the person
+has explicitly confirmed "there is no number". If neither, ask; do not stay silent: the build only
+warns about a case without a number and the person never learns they were asked. Every thanks or
+feedback they mentioned ("the director thanked me", "a client wrote…") becomes an
+`x.recommendations` entry (with the author's consent, see AGENT.md section 3) or the person says
+to leave it out.
+
 **Gate: when building may start.** All of:
 - at least 3 cases, each with situation → decision → why → result (fewer only if the person truly
   has no more; say why in the report);
-- every case read back and confirmed;
+- every case read back and confirmed, the result check above done;
 - the self-check (section 7) done, names and contacts explicitly allowed or generalised.
 
 **Continue or stop.** Continue while an answer leaves a ladder step empty. Change topic when two
