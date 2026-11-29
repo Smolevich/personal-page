@@ -91,7 +91,7 @@ flowchart TD
 
 Solid path to a live page: `data.json` → check → build → GitHub Pages. Everything on the right
 of the build step is a choice; the Cloudflare box is never required. Why each piece exists and
-when to skip it: [Русский](#когда-что-нужно) · [English](#when-you-need-what).
+when to skip it: [Русский](#когда-что-нужно) · [English](#when-you-need-what). Why Cloudflare in front, and how to keep the origin hidden: [Русский](#почему-именно-такая-связка) · [English](#why-this-stack).
 
 [Русский](#русский) · [English](#english)
 
@@ -131,12 +131,75 @@ when to skip it: [Русский](#когда-что-нужно) · [English](#w
 | [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/policies/access/) | Закрывает страницу входом по почте: видят только перечисленные люди (черновик до «публикуем», страница для одного рекрутёра) | Страница публичная | Бесплатный тариф Zero Trust есть, число мест смотрите на [странице цен](https://www.cloudflare.com/plans/zero-trust-services/) |
 | [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/) и [AI Crawl Control](https://developers.cloudflare.com/ai-crawl-control/) | Сколько людей открыло страницу и какие ИИ-боты её читают (поиск ИИ, ИИ-ассистенты). Web Analytics работает и без проксирования через Cloudflare, ему нужен лишь небольшой скрипт; данные по ботам требуют, чтобы домен был на Cloudflare. Через API те же цифры можно забрать агентом ([GraphQL Analytics API](https://developers.cloudflare.com/analytics/graphql-api/)) | Вам не важно, кто и сколько читает | Web Analytics бесплатен; AI Crawl Control доступен на всех тарифах |
 | [Docker](https://docs.docker.com/get-started/) на своём сервере | Страница и данные остаются у вас; тот же образ (nginx) запускается и локально для проверки | Хватает GitHub Pages или Cloudflare Pages: сервер нужно обновлять и следить за ним самим | Цена вашего сервера. Cloudflare Tunnel ([Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/)) открывает его наружу без открытых портов |
+| [Cloudflare перед любым хостом](https://developers.cloudflare.com/fundamentals/security/protect-your-origin-server/): правила WAF, [Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/), [Bot Fight Mode](https://developers.cloudflare.com/bots/get-started/free/) | Решает, кто видит сайт и как с ботами; настоящий адрес сервера не светится. Работает с любым хостом: GitHub Pages, Vercel, Netlify, свой сервер | Достаточно хостинга «как есть» | Бесплатный тариф: [5 пользовательских правил WAF](https://developers.cloudflare.com/waf/custom-rules/), Bot Fight Mode, Tunnel |
 | Свой домен | Короткий постоянный адрес (`name.com`), который не меняется при переезде с одного хостинга на другой | Адрес `github.io` / `pages.dev` устраивает | Домен ≈ $10 в год (`.com` у регистратора, в том числе у Cloudflare по себестоимости); кэш и HTTPS Cloudflare даёт бесплатно, когда домен у него |
 
 Что выбрать: открытая страница — GitHub Pages и всё. Закрытый репозиторий или своя почта на
 домене — Cloudflare Pages. Хочется знать, кто читает, — домен на Cloudflare и Web Analytics.
 Закрыть страницу для всех, кроме нескольких людей, — Access. Свой сервер нужен только если
 данные не должны лежать у хостинга. Пошаговые инструкции — [docs/deploy.md](docs/deploy.md).
+
+### Почему именно такая связка
+
+Обязательна здесь только сборка в статику. Всё остальное — рекомендация, и у неё есть честные
+альтернативы: [GitHub Pages](https://docs.github.com/pages),
+[Vercel](https://vercel.com/docs) и [Netlify](https://docs.netlify.com/) тоже отлично
+хостят такую страницу. Cloudflare перед сайтом даёт больше свободы, и вот чем:
+
+- **Правила, даже на бесплатном тарифе.** Сеть Cloudflare одна из крупнейших и держит большой
+  наплыв трафика. Пользовательские правила [WAF](https://developers.cloudflare.com/waf/custom-rules/)
+  (на Free — 5 штук) и [Access](https://developers.cloudflare.com/cloudflare-one/policies/access/)
+  решают, кто вообще видит сайт; [Bot Fight Mode](https://developers.cloudflare.com/bots/get-started/free/)
+  усложняет жизнь ботам.
+- **Аналитика аудитории.** [AI Crawl Control](https://developers.cloudflare.com/ai-crawl-control/)
+  (есть на всех тарифах) показывает, какие ИИ-сервисы читают страницу и как они соблюдают
+  `robots.txt`; Cloudflare делит ИИ-ботов по поведению: поиск, агент, обучение
+  ([классификация](https://developers.cloudflare.com/bots/concepts/bot/)).
+- **Туннель к любому серверу.** [`cloudflared`](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/)
+  сам открывает исходящее соединение к Cloudflare, поэтому серверу не нужен публичный IP и
+  входящие порты: подойдёт Vercel-проект, Hetzner или домашняя коробка. Посетитель видит
+  только Cloudflare.
+
+```mermaid
+flowchart LR
+    V(["Посетитель"]) --> CF
+    B(["ИИ-бот"]) --> CF
+    subgraph CF["Cloudflare"]
+        direction TB
+        R["Правила: WAF, Access"]
+        D["Распознавание ботов: verified bots, Web Bot Auth"]
+        A["Аналитика: аудитория, ИИ-краулеры"]
+    end
+    CF -->|"туннель, только исходящее"| O["Сервер: Vercel, Hetzner, домашний"]
+```
+
+**Как Cloudflare узнаёт ИИ-ботов.** «Проверенный» бот проходит один из двух способов
+([verified bots](https://developers.cloudflare.com/bots/concepts/bot/verified-bots/)): его
+запросы идут с адресов, которые Cloudflare может сверить, либо он подписывает каждый запрос
+([Web Bot Auth](https://developers.cloudflare.com/bots/concepts/bot/verified-bots/web-bot-auth/)).
+Во втором случае бот хранит закрытый ключ Ed25519, публикует открытый на
+`/.well-known/http-message-signatures-directory`, а в запрос кладёт заголовки `Signature`,
+`Signature-Input` и `Signature-Agent` (HTTP Message Signatures); Cloudflare сверяет подпись с
+опубликованным ключом. Честная оговорка: так опознаются только боты, которые назвались. Боты без
+подписи и без известных адресов оцениваются вероятностно
+([оценка бота](https://developers.cloudflare.com/bots/concepts/bot-detection-engines/): это
+«предсказанная вероятность, что клиент — человек», и она со временем меняется), поэтому
+идеально отличить человека от необъявленного бота нельзя, а Bot Fight Mode
+[может задеть](https://developers.cloudflare.com/bots/get-started/free/) и честные API-клиенты.
+
+**Не выдайте сервер сами.** Туннель скрывает адрес, только пока вы его не раскрыли
+([источник](https://developers.cloudflare.com/fundamentals/security/protect-your-origin-server/)):
+
+- в DNS и в его истории не осталось старой записи с настоящим IP (при переезде за Cloudflare
+  смените IP сервера: старые записи остаются в открытых архивах); проверьте и TXT/SPF;
+- почта не уходит с того же сервера: письма об ошибках доставки показывают его адрес;
+- входящие порты закрыты, сервер принимает только соединение от `cloudflared`, прямой заход
+  по IP не отвечает;
+- заголовки ответа (`Server`, `X-Powered-By`, `Via`) не называют ни хостинг, ни версию:
+  сам Cloudflare этого не требует, но так раскрывают платформу и помогают найти сервер;
+- если вместо туннеля вы пускаете трафик по IP, разрешите только
+  [адреса Cloudflare](https://www.cloudflare.com/ips/) и проверяйте секретный заголовок:
+  одних адресов мало, их можно подделать.
 
 ### Как устроен `data.json`
 
@@ -206,12 +269,76 @@ there is a reason.
 | [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/policies/access/) | Puts an email login in front of the page: only listed people get in (a draft before you go public, a page for one recruiter) | The page is public | A free Zero Trust plan exists; see the [pricing page](https://www.cloudflare.com/plans/zero-trust-services/) for the seat limit |
 | [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/) and [AI Crawl Control](https://developers.cloudflare.com/ai-crawl-control/) | How many people open the page and which AI bots read it. Web Analytics works without proxying through Cloudflare (one small script); bot data needs the domain on Cloudflare. An agent can pull the same numbers through the [GraphQL Analytics API](https://developers.cloudflare.com/analytics/graphql-api/) | You do not care who reads it | Web Analytics is free; AI Crawl Control is available on all plans |
 | [Docker](https://docs.docker.com/get-started/) on your own server | The page and data stay with you; the same nginx image also runs locally to check the result | GitHub Pages or Cloudflare Pages is enough: a server needs updates and watching | The cost of your server. [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/) exposes it without open ports |
+| [Cloudflare in front of any host](https://developers.cloudflare.com/fundamentals/security/protect-your-origin-server/): WAF rules, [Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/), [Bot Fight Mode](https://developers.cloudflare.com/bots/get-started/free/) | Decides who sees the site and how bots are treated; the real server address stays out of sight. Works with any host: GitHub Pages, Vercel, Netlify, your own server | The host as it is is enough | Free plan: [5 custom WAF rules](https://developers.cloudflare.com/waf/custom-rules/), Bot Fight Mode, Tunnel |
 | Custom domain | A short permanent address (`name.com`) that survives a move between hosts | The `github.io` / `pages.dev` address is fine | About $10 a year for a `.com` at a registrar (Cloudflare sells at cost); with the domain on Cloudflare, cache and HTTPS come free |
 
 Choosing: a public page is GitHub Pages and nothing more. A private repo or email on your own
 domain: Cloudflare Pages. Want to know who reads it: domain on Cloudflare plus Web Analytics.
 Closed to everyone but a few people: Access. Your own server only if the data must not sit with
 a host. Step by step: [docs/deploy.md](docs/deploy.md).
+
+### Why this stack
+
+Only the static build is required here. The rest is a recommendation, and it has fair
+alternatives: [GitHub Pages](https://docs.github.com/pages), [Vercel](https://vercel.com/docs)
+and [Netlify](https://docs.netlify.com/) host a page like this just as well. Cloudflare in front
+adds flexibility:
+
+- **Rules, even on the free plan.** Cloudflare runs one of the largest networks and absorbs big
+  traffic spikes. [WAF custom rules](https://developers.cloudflare.com/waf/custom-rules/) (5 on
+  Free) and [Access](https://developers.cloudflare.com/cloudflare-one/policies/access/) decide
+  who sees the site at all; [Bot Fight Mode](https://developers.cloudflare.com/bots/get-started/free/)
+  makes life harder for bots.
+- **Audience analytics.** [AI Crawl Control](https://developers.cloudflare.com/ai-crawl-control/)
+  (on every plan) shows which AI services read the page and whether they respect `robots.txt`;
+  Cloudflare groups AI bots by behaviour: search, agent, training
+  ([classification](https://developers.cloudflare.com/bots/concepts/bot/)).
+- **A tunnel to any origin.** [`cloudflared`](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/)
+  opens an outbound connection to Cloudflare itself, so the origin needs no public IP and no
+  inbound ports: a Vercel project, Hetzner or a home box all work. Visitors only see
+  Cloudflare.
+
+```mermaid
+flowchart LR
+    V(["Visitor"]) --> CF
+    B(["AI bot"]) --> CF
+    subgraph CF["Cloudflare"]
+        direction TB
+        R["Rules: WAF, Access"]
+        D["Bot detection: verified bots, Web Bot Auth"]
+        A["Analytics: audience, AI crawlers"]
+    end
+    CF -->|"tunnel, outbound only"| O["Origin: Vercel, Hetzner, home box"]
+```
+
+**How Cloudflare recognises AI bots.** A verified bot passes one of two checks
+([verified bots](https://developers.cloudflare.com/bots/concepts/bot/verified-bots/)): its
+requests come from IP addresses Cloudflare can validate, or it signs every request
+([Web Bot Auth](https://developers.cloudflare.com/bots/concepts/bot/verified-bots/web-bot-auth/)).
+In the second case the bot keeps an Ed25519 private key, publishes the public key at
+`/.well-known/http-message-signatures-directory`, and sends `Signature`, `Signature-Input` and
+`Signature-Agent` headers (HTTP Message Signatures); Cloudflare checks the signature against the
+published key. An honest caveat: this identifies only bots that declare themselves. Everything
+else is scored probabilistically
+([bot score](https://developers.cloudflare.com/bots/concepts/bot-detection-engines/) is "the
+predicted probability that a client is human", and it shifts as the model learns), so humans
+and undeclared bots cannot be told apart perfectly, and Bot Fight Mode
+[may challenge](https://developers.cloudflare.com/bots/get-started/free/) legitimate API
+clients too.
+
+**Do not leak the origin yourself.** A tunnel hides the address only while you do not reveal it
+([source](https://developers.cloudflare.com/fundamentals/security/protect-your-origin-server/)):
+
+- no old DNS record with the real IP remains, nor in DNS history (after moving behind
+  Cloudflare, change the server IP: old records live on in public archives); audit TXT/SPF too;
+- mail does not go out from the same server: bounce messages show its address;
+- inbound ports are closed, the origin accepts only the `cloudflared` connection, and a direct
+  hit on the IP gets no answer;
+- response headers (`Server`, `X-Powered-By`, `Via`) name neither the platform nor a version:
+  Cloudflare does not require this, but they give away the stack and help find the server;
+- if you route by IP instead of a tunnel, allow only
+  [Cloudflare ranges](https://www.cloudflare.com/ips/) and check a secret header: addresses
+  alone can be spoofed.
 
 `data.json` is a [JSON Resume](https://jsonresume.org/schema) document plus template fields
 under `x`; the schema is [`schema/data.schema.json`](schema/data.schema.json). The build
