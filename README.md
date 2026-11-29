@@ -21,6 +21,54 @@ anyone, in IT or not.
 [второй пример](https://smolevich.github.io/personal-page/examples/chef/) — барсучиха Марфа,
 шеф-повар. Персонажи и все факты выдуманы.
 
+## Зачем шаблон, если агент сделает сайт за 5 минут
+
+Сайт агент действительно сделает быстро. Шаблон нужен не для страницы, а для того, что в неё
+кладётся и как её находят.
+
+1. **Видимость, а не просто страница.** Если сайт — часть личного бренда при поиске работы,
+   важно, чтобы вас находили и цитировали ИИ-ассистенты (ChatGPT, Claude, Perplexity) и поиск.
+   Что уже есть: страница приходит готовым HTML, а не пустым скриптом
+   ([`scripts/prerender.mjs`](scripts/prerender.mjs)); заголовок, описание и превью для
+   соцсетей собираются из данных ([`src/lib/head.ts`](src/lib/head.ts)); индексацию включает
+   флаг `x.privacy.noindex` ([docs/deploy.md](docs/deploy.md)); сколько людей и ИИ-ботов читает
+   страницу, видно в Cloudflare ([таблица ниже](#когда-что-нужно)). **В планах** (пока нет в
+   репозитории): `llms.txt`, разметка JSON-LD `Person`/`ProfilePage`, копия страницы в markdown.
+2. **Важнее всего это вне IT.** Строителя, мастера, дизайнера всё чаще ищут, спросив ChatGPT.
+   В IT это помогает в основном тем, у кого действительно редкая экспертиза.
+3. **Самопрезентация.** Интервью оцифровывает ваш опыт один раз. На каждом собеседовании не
+   нужно импровизировать: вы приходите с уже записанными сильными кейсами.
+4. **Кейсы, которые вы недооцениваете.** Интервью ([INTERVIEW.md](INTERVIEW.md)) вытаскивает то,
+   что кажется мелочью. Каждый кейс уникален и стоит рассказа; шаблон помогает сделать его
+   настолько сильным, насколько он честно есть.
+5. **Честность.** Не выдумывайте опыт: заявленный навык, которого нет, придётся быстро
+   выучить. Поэтому у кейсов есть поле `source`, а у страницы `x.sources`, откуда взят факт
+   ([AGENT.md](AGENT.md)). Разметка «подтверждено» и «со слов человека» **в планах**.
+
+### Why a template if an agent can build a site in 5 minutes
+
+An agent will build the page fast. The template is not about the page; it is about what goes
+into it and how people find it.
+
+1. **Visibility, not just a page.** If the site is part of your personal brand while job
+   hunting, what matters is being findable and quotable by AI assistants (ChatGPT, Claude,
+   Perplexity) and search. Already shipped: the page is prerendered HTML, not an empty script
+   ([`scripts/prerender.mjs`](scripts/prerender.mjs)); title, description and link previews are
+   built from the data ([`src/lib/head.ts`](src/lib/head.ts)); indexing is switched on with
+   `x.privacy.noindex` ([docs/deploy.md](docs/deploy.md)); Cloudflare shows how many people and
+   AI bots read the page ([table below](#when-you-need-what)). **Planned** (not in the repo
+   yet): `llms.txt`, JSON-LD `Person`/`ProfilePage` markup, a markdown copy of the page.
+2. **It matters most outside IT.** People look up builders, tradespeople and designers by asking
+   ChatGPT. In IT it mostly helps those with genuinely unique expertise.
+3. **Self-presentation.** The interview digitizes your experience once. You do not improvise at
+   every job interview: you walk in with your strongest cases already written up.
+4. **Cases you undervalue.** The interview ([INTERVIEW.md](INTERVIEW.md)) pulls out what feels
+   small. Every case is unique and worth telling; the template helps make each one as strong as
+   it honestly is.
+5. **Honesty.** Do not invent experience: if you claim a skill you do not have, you will have to
+   learn it fast. That is why cases carry a `source` field and the page has `x.sources`, where a
+   fact came from ([AGENT.md](AGENT.md)). A "confirmed" vs "self-reported" status is **planned**.
+
 ## How it works / Как это работает
 
 ```mermaid
