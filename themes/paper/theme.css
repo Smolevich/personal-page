@@ -1,0 +1,10 @@
+/* Ruled-notebook lines instead of the grid of the base palette. */
+.pp[data-theme-name="paper"] {
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, var(--grid) 31px 32px);
+  background-size: auto;
+}
+.pp[data-theme-name="paper"] h1,
+.pp[data-theme-name="paper"] h2 {
+  font-weight: 700;
+  letter-spacing: -.01em;
+}

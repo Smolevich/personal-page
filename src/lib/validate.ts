@@ -1,7 +1,7 @@
 import Ajv, { type ErrorObject, type ValidateFunction } from "ajv";
 import catalog from "../../blocks.json";
 import schema from "../../schema/data.schema.json";
-import { resolveLook } from "./look";
+import { resolveLook, STYLE_NAMES } from "./look";
 import type { BlockRef, PageData } from "./types";
 
 export interface CatalogEntry {
@@ -37,11 +37,18 @@ function checkBlock(block: BlockRef, at: string, allowed: "section" | "figure" |
 
 const hasNumber = (text: string) => /\d/.test(text);
 
-export function validate(input: unknown): Report {
+// themeNames are the folders in themes/; this module runs inside the Vite config, where
+// import.meta.glob does not exist, so the caller reads them from disk.
+export function validate(input: unknown, themeNames: string[] = []): Report {
   if (!validateData(input)) return { errors: describe("data", validateData.errors), warnings: [] };
   const data = input as unknown as PageData;
   const errors: string[] = [];
   const warnings: string[] = [];
+
+  const known = [...STYLE_NAMES, ...themeNames];
+  const { style, switcher = [] } = data.x.theme ?? {};
+  if (style && !known.includes(style)) errors.push(`x.theme.style "${style}" is neither a built-in style nor a folder in themes/: ${known.join(", ")}`);
+  for (const name of switcher) if (!known.includes(name)) errors.push(`x.theme.switcher: unknown style "${name}"`);
 
   data.x.page.blocks.forEach((block, i) => errors.push(...checkBlock(block, `x.page.blocks[${i}]`, "any")));
   if (data.x.hero?.figure) errors.push(...checkBlock(data.x.hero.figure, "x.hero.figure", "figure"));
@@ -122,8 +129,8 @@ function proseFindings(data: PageData): Report {
   return report;
 }
 
-export function assertValid(input: unknown, source: string): PageData {
-  const { errors, warnings } = validate(input);
+export function assertValid(input: unknown, source: string, themeNames: string[] = []): PageData {
+  const { errors, warnings } = validate(input, themeNames);
   for (const warning of warnings) console.warn(`[personal-page] ${source}: ${warning}`);
   if (errors.length) throw new Error(`[personal-page] ${source} does not match the schema:\n  ${errors.join("\n  ")}`);
   return input as PageData;

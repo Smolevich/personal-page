@@ -13,7 +13,10 @@ A personal-page framework for anyone, in IT or not.
 | **Console** | **Poster** |
 | ![Console: dark panel with one big number](docs/img/look-console.png) | ![Poster: cards, the career path in coloured bands](docs/img/look-poster.png) |
 
-The same person in four looks: `?style=blueprint|editorial|console|poster` on the demo. A style
+The same person in four looks: `?style=blueprint|editorial|console|poster` on the demo. More
+themes, including ones from the community, are in the
+[theme gallery](https://smolevich.github.io/personal-page/gallery.html); how to add your own —
+[CONTRIBUTING.md](CONTRIBUTING.md). A style
 combines a palette with its font pair, a figure style (isometric, flat, sketch, geometric), a
 hero (machine, portrait, big number, timeline) and a layout (classic, editorial, dashboard,
 cards); each axis can be set on its own in `x.theme`.

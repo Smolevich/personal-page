@@ -1,0 +1,68 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "theme.schema.json",
+  "title": "personal-page theme",
+  "description": "themes/<name>/theme.json. Colours and fonts repaint a built-in palette; the optional axes pick figures, hero and layout.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "label", "author", "palette", "fonts", "credits"],
+  "definitions": {
+    "cssValue": { "type": "string", "minLength": 1, "maxLength": 300, "pattern": "^[^<>{};\\\\]*$" },
+    "tokens": {
+      "type": "object",
+      "description": "CSS custom properties without the leading --, e.g. \"bg\", \"ink\", \"acc\". The full list is in src/theme/tokens.css.",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "^[a-z][a-z0-9-]*$" },
+      "additionalProperties": { "$ref": "#/definitions/cssValue" }
+    }
+  },
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,30}$", "description": "Same as the folder name; used in ?style= and x.theme.style." },
+    "label": { "type": "string", "minLength": 1, "maxLength": 30, "description": "Shown in the style switcher." },
+    "author": { "type": "string", "minLength": 1, "maxLength": 80, "description": "A handle or a project name, shown in the gallery." },
+    "description": { "type": "string", "maxLength": 200 },
+    "base": { "enum": ["paper", "night", "bold", "editorial"], "default": "paper", "description": "Built-in palette whose tokens the theme starts from." },
+    "palette": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["light"],
+      "properties": {
+        "light": { "$ref": "#/definitions/tokens" },
+        "dark": { "$ref": "#/definitions/tokens", "description": "Used when the visitor's system is in dark mode. Without it the light palette stays." }
+      }
+    },
+    "fonts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["display", "text"],
+      "properties": {
+        "display": { "$ref": "#/definitions/cssValue" },
+        "text": { "$ref": "#/definitions/cssValue" },
+        "mono": { "$ref": "#/definitions/cssValue" },
+        "google": {
+          "type": "array",
+          "description": "Google Fonts css2 family specs, e.g. \"Literata:wght@400;600\". No other font host is allowed.",
+          "items": { "type": "string", "pattern": "^[A-Za-z0-9+]+(:[a-z,]+@[0-9.;,]+)?$" }
+        }
+      }
+    },
+    "figureStyle": { "enum": ["iso", "flat", "sketch", "geometric"] },
+    "hero": { "enum": ["machine", "portrait", "number", "timeline"] },
+    "layout": { "enum": ["classic", "editorial", "dashboard", "cards"] },
+    "credits": {
+      "type": "array",
+      "description": "Every font and image the theme uses: what, licence, source URL.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["what", "license", "source"],
+        "properties": {
+          "what": { "type": "string", "minLength": 1 },
+          "license": { "type": "string", "minLength": 1 },
+          "source": { "type": "string", "pattern": "^https://" }
+        }
+      }
+    }
+  }
+}
