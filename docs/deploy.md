@@ -29,8 +29,16 @@ public, and so is `data/data.json` in it.
    by themselves.
 
 The sub-path comes from the repository name automatically (`BASE_PATH` in
-`.github/workflows/deploy.yml`). For a custom domain on GitHub Pages, add it in Settings →
-Pages and build with `BASE_PATH=/` (change that line in `deploy.yml`).
+`.github/workflows/deploy.yml`).
+
+Custom domain on GitHub Pages: every deploy replaces the whole `gh-pages` branch, so a domain
+typed only in Settings would be wiped. Instead:
+
+1. Create `public/CNAME` containing just your domain, e.g. `me.example.com` (it ships in
+   every build).
+2. In `.github/workflows/deploy.yml` set `BASE_PATH: /` (both places).
+3. At your DNS provider add a `CNAME` record `me` → `<you>.github.io`, then in Settings → Pages
+   enter the same domain and tick **Enforce HTTPS** once the certificate is issued.
 
 *Tested end-to-end:* a fresh repository created from the template, first push → CI → deploy →
 Pages on → the page loaded with its assets.

@@ -14,9 +14,10 @@ describe("validate", () => {
     expect(validate(JSON.parse(readFileSync(`data/examples/${file}`, "utf8")))).toEqual({ errors: [], warnings: [] });
   });
 
-  test("the worked case in INTERVIEW.md is a valid case", () => {
-    const block = readFileSync("INTERVIEW.md", "utf8").match(/```json\n([\s\S]*?)\n```/)![1];
-    expect(validate(aPage({ cases: [JSON.parse(block)] }))).toEqual({ errors: [], warnings: [] });
+  test("every worked case in INTERVIEW.md is a valid case", () => {
+    const blocks = [...readFileSync("INTERVIEW.md", "utf8").matchAll(/```json\n([\s\S]*?)\n```/g)].map((m) => JSON.parse(m[1]));
+    expect(blocks.length).toBeGreaterThanOrEqual(2);
+    expect(validate(aPage({ cases: blocks }))).toEqual({ errors: [], warnings: [] });
   });
 
   // Whatever a person puts in data/data.json, the suite only asks that it is valid:
@@ -66,9 +67,19 @@ describe("validate", () => {
     expect(validate(aPage({ theme: { hero: "number" } })).warnings.join("\n")).toContain("number hero needs x.hero.facts[0]");
   });
 
-  test("warns about an email typed into prose while the email flag is off", () => {
-    const { warnings } = validate(aPage({ contact: { text: "Пишите на hidden@example.com" } }));
-    expect(warnings.join("\n")).toContain("x.contact.text contains an email");
+  test("stops the build on an email or phone typed into any text while its flag is off", () => {
+    const { errors } = validate(
+      aPage({ contact: { text: "Пишите на hidden@example.com" }, cases: [aCase({ result: "Звоните +7 999 123-45-67, расскажу." })] }),
+    );
+    expect(errors).toEqual([
+      "x.contact.text contains an email, but x.privacy.contacts.email is off — remove it from the text",
+      "x.cases[0].result contains a phone number, but x.privacy.contacts.phone is off — remove it from the text",
+    ]);
+  });
+
+  test("an email in text is fine once the email flag is on", () => {
+    const data = aPage({ contact: { text: "Пишите на me@example.com" }, privacy: { contacts: { email: true } } });
+    expect(validate(data).errors).toEqual([]);
   });
 
   test("warns when a result has no number to show", () => {
