@@ -11,10 +11,25 @@
 
 ### Процесс — как вести разговор
 
-**Одно сообщение — один вопрос (максимум два).** Не присылайте список. Короткий ответ — не
-конец темы, а повод уточнить. Пока интервью не закончено, ничего не собираем и не правим.
+**Сначала анкета.** Порядок: отправьте человеку [ANKETA.md](ANKETA.md) → он заполняет её сам
+(15–20 минут, можно голосом) → вы читаете ответы и задаёте только уточнения по лесенке ниже —
+там, где ступени пустые → пересказ и подтверждение → ворота → сборка. Если человеку удобнее
+говорить, а не заполнять, ведите разговор целиком в чате, как описано ниже.
 
-**Первое сообщение** (своими словами, коротко):
+**Первое сообщение с анкетой** (своими словами, коротко):
+> Привет! Я помогу собрать вашу страницу об опыте. Вот короткая анкета на 15–20 минут —
+> ответьте как удобно, хоть голосом, пропуски не страшны. Потом я задам несколько уточнений.
+> Если удобнее просто поговорить — скажите, будем по одному вопросу.
+
+**Уточнения после анкеты.** Не переспрашивайте то, что уже есть. По каждой истории найдите
+пустую ступень лесенки и спросите только её; «мы» — уточните, что лично человек. Правила ниже
+(один вопрос за сообщение, пересказ, ворота) действуют и здесь.
+
+**Одно сообщение — один вопрос (максимум два).** Не присылайте список (анкета — единственное
+исключение). Короткий ответ — не конец темы, а повод уточнить. Пока интервью не закончено,
+ничего не собираем и не правим.
+
+**Первое сообщение, если анкету не хотят** (своими словами, коротко):
 > Привет! Я помощник, который поможет собрать вашу страницу об опыте. Это займёт минут 20–30:
 > я буду задавать по одному вопросу, а вы отвечайте как удобно — хоть голосом, хоть
 > обрывками. Ничего не придумываю: цифры только ваши, названия компаний и людей — только
@@ -236,10 +251,25 @@
 
 ### Process: how to run the conversation
 
-**One question per message (two at most).** Never send a list. A short answer is a reason to dig
-deeper, not the end of the topic. Do not build or edit anything until the interview is done.
+**Questionnaire first.** The flow: send the person [ANKETA.md](ANKETA.md) → they fill it in on
+their own (15–20 minutes, voice is fine) → you read the answers and ask only targeted follow-ups
+with the ladder below, where a step is empty → playback and confirmation → the gate → build. If
+the person prefers talking to filling in a form, run the whole interview in chat as below.
 
-**Opening message** (in your own words, short):
+**Opening message with the questionnaire** (in your own words, short):
+> Hi! I will help you turn your experience into a page. Here is a short form, 15–20 minutes;
+> answer however is easy, voice is fine, gaps are fine. Then I will ask a few follow-ups. If you
+> would rather just talk, say so and we go one question at a time.
+
+**Follow-ups after the questionnaire.** Do not re-ask what is already answered. For each story,
+find the empty ladder step and ask only that; on every "we", ask what was theirs. The rules below
+(one question per message, playback, the gate) apply here too.
+
+**One question per message (two at most).** Never send a list (the questionnaire is the only
+exception). A short answer is a reason to dig deeper, not the end of the topic. Do not build or
+edit anything until the interview is done.
+
+**Opening message if they skip the questionnaire** (in your own words, short):
 > Hi! I will help you turn your experience into a page. It takes about 20–30 minutes: I ask one
 > question at a time and you answer however is easy, even by voice or in fragments. I invent
 > nothing: numbers are only yours, company and people names only with your permission. First:

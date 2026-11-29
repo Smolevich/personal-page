@@ -38,7 +38,11 @@ People undersell themselves. Follow **[INTERVIEW.md](INTERVIEW.md)**: the proces
 at a time, a follow-up ladder, playback, minimum depth, stop rules), honesty rules, a warm-up by
 job, probes that surface hidden impact, probes per field, before/after numbers and a self-check.
 
-The flow in short: send the opening message → warm up by job → for each case climb the ladder
+The flow in short: send **[ANKETA.md](ANKETA.md)** → the person fills it in on their own → you
+read it and ask only targeted follow-ups with the ladder (what exactly you did / for whom / what
+changed / number or proof / why this way), one empty step at a time → read each case back and get
+«верно» or a correction → the gate → build. If the person prefers talking, fall back to the
+chat-only interview: send the opening message → warm up by job → for each case climb the ladder
 (what exactly you did / for whom / what changed / number or proof / why this way) → read the case
 back in the person's words and get «верно» or a correction → only then write it down. One question
 per message, two at most; never a list of twenty. Aim for 3 cases, each with situation → decision
