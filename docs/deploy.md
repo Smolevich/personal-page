@@ -9,6 +9,9 @@ Four ways, from the simplest. Pick one; each takes 5–15 minutes.
 | [C. Own server + Cloudflare Tunnel](#c-own-server--cloudflare-tunnel) | your server | stays on your server | yes | Docker, Cloudflare account |
 | [D. Locally](#d-locally) | free | your machine | — | Node 24 or Docker |
 
+The picture of the whole pipeline and a table of what each piece is for (and what you can
+skip) is in the [README](../README.md#how-it-works--как-это-работает); the minimal path is A alone.
+
 Before any of them: `data/data.json` is yours, `npm test && npm run build` are green, and
 `x.privacy.noindex` is `false` only if you want search engines to find the page.
 

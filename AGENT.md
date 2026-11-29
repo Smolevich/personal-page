@@ -72,6 +72,8 @@ report and take the most conservative reading of the input.
    check is still to be done by the person.
 6. Deploy following the person's choice: [`docs/deploy.md`](docs/deploy.md) — GitHub Pages (public
    repo), Cloudflare Pages + own domain (private repo), own server + Cloudflare Tunnel, local Docker.
+   Cloudflare is optional; the minimal path is GitHub Pages. If the person asks why a piece is
+   needed, point to the [README table](README.md#when-you-need-what) instead of explaining ad hoc.
 
 ## 5. Choosing blocks
 
