@@ -23,6 +23,11 @@ three cases) or `data/examples/chef.json` (a chef and bistro owner, three cases)
 
 ## 2. The interview
 
+Run the interview in the person's language: ask, confirm and read back in whatever language they write
+to you in, and keep the case text in `data.json` in that language too, unless they ask otherwise.
+The question files are bilingual (Russian and English); translate the questions on the fly for any
+other language.
+
 People undersell themselves. Follow **[INTERVIEW.md](INTERVIEW.md)**: honesty rules, a warm-up
 by job, probes that surface hidden impact, probes per field (sales, medicine, teaching, design,
 logistics, hospitality, IT), before/after numbers, a self-check and a 10-question short version.
