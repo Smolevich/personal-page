@@ -1,0 +1,26 @@
+# Local:        docker compose up --build                    → http://localhost:8080
+# Try a tunnel: docker compose --profile quick-tunnel up      → a temporary *.trycloudflare.com URL in the logs
+# Own server:   TUNNEL_TOKEN=... docker compose --profile tunnel up -d
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:8080:80"
+    restart: unless-stopped
+
+  # Named tunnel from the Cloudflare dashboard: the page is served on your domain, no open ports.
+  tunnel:
+    profiles: [tunnel]
+    image: cloudflare/cloudflared:2026.10.7
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    depends_on: [web]
+    restart: unless-stopped
+
+  # No account needed: a random public URL that lives as long as the container.
+  quick-tunnel:
+    profiles: [quick-tunnel]
+    image: cloudflare/cloudflared:2026.10.7
+    command: tunnel --no-autoupdate --url http://web:80
+    depends_on: [web]

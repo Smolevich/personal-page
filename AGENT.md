@@ -70,7 +70,8 @@ report and take the most conservative reading of the input.
 5. Look at the page with `npm run preview` at **375 px and 1280 px**: no horizontal scroll, the
    figures read in plain words. If you have no browser, say in your report that the visual
    check is still to be done by the person.
-6. Deploy following the person's choice (guides: `docs/deploy.md`, coming next).
+6. Deploy following the person's choice: [`docs/deploy.md`](docs/deploy.md) — GitHub Pages (public
+   repo), Cloudflare Pages + own domain (private repo), own server + Cloudflare Tunnel, local Docker.
 
 ## 5. Choosing blocks
 

@@ -14,6 +14,11 @@ describe("validate", () => {
     expect(validate(JSON.parse(readFileSync(`data/examples/${file}`, "utf8")))).toEqual({ errors: [], warnings: [] });
   });
 
+  test("the worked case in INTERVIEW.md is a valid case", () => {
+    const block = readFileSync("INTERVIEW.md", "utf8").match(/```json\n([\s\S]*?)\n```/)![1];
+    expect(validate(aPage({ cases: [JSON.parse(block)] }))).toEqual({ errors: [], warnings: [] });
+  });
+
   // Whatever a person puts in data/data.json, the suite only asks that it is valid:
   // an honest result without a number is a warning, never a failing test.
   test("the page's own data/data.json is valid", () => {

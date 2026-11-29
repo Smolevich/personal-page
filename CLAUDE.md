@@ -11,6 +11,7 @@ npm ci
 npm test          # vitest
 npm run build     # tsc + client build + SSR build + prerender
 npm run dev       # http://localhost:5173/personal-page/
+docker compose up --build   # production build behind nginx, http://localhost:8080
 ```
 
 Show the output of both before calling anything finished, and look at the page at 375 and

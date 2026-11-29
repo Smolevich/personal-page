@@ -44,8 +44,8 @@ anyone, in IT or not.
    отдать агенту резюме и этот репозиторий и попросить «заполни data.json по AGENT.md»: он
    расспросит вас по [INTERVIEW.md](INTERVIEW.md), чтобы вы не преуменьшили свой опыт.
 3. Положите фото в `public/character/` и укажите путь в `basics.image`.
-4. Проверьте локально (ниже) и опубликуйте. GitHub Pages включается сам после первого
-   зелёного CI на `main` (Settings → Pages → ветка `gh-pages`).
+4. Проверьте локально (ниже) и опубликуйте по [docs/deploy.md](docs/deploy.md): GitHub Pages,
+   Cloudflare Pages со своим доменом, свой сервер через Cloudflare Tunnel или локально в Docker.
 
 ### Как устроен `data.json`
 
@@ -99,6 +99,9 @@ with [INTERVIEW.md](INTERVIEW.md) so you do not undersell yourself), put your ph
 in `public/character/`, then run `npm ci && npm test && npm run dev`. Keep the repo private and
 deploy to Cloudflare Pages if your data should not be public; GitHub Pages on a free plan needs
 a public repo.
+
+Publish: [docs/deploy.md](docs/deploy.md) — GitHub Pages, Cloudflare Pages with your own
+domain, your own server behind Cloudflare Tunnel, or locally with Docker.
 
 `data.json` is a [JSON Resume](https://jsonresume.org/schema) document plus template fields
 under `x`; the schema is [`schema/data.schema.json`](schema/data.schema.json). The build
