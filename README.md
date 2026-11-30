@@ -7,6 +7,17 @@
 
 A personal-page framework for anyone, in IT or not.
 
+**What you get:** a portfolio page with cases (situation → decision → why → result), a career path
+and a stack, all generated from one file, `data/data.json`. No code to write.
+
+**[Live demo](https://smolevich.github.io/personal-page/)** · [second example](https://smolevich.github.io/personal-page/examples/chef/) · **[Use this template](https://github.com/Smolevich/personal-page/generate)**
+
+Three steps to your own page:
+
+1. **Use this template** and create your repository.
+2. Replace `data/data.json` with your data (or let an agent interview you: [INTERVIEW.md](INTERVIEW.md)).
+3. Turn on **Settings → Pages → `gh-pages` / root**. The page is live in a couple of minutes.
+
 | Blueprint | Editorial |
 |---|---|
 | ![Blueprint: light, isometric](docs/img/look-blueprint.png) | ![Editorial: serifs, hand-drawn diagrams](docs/img/look-editorial.png) |
