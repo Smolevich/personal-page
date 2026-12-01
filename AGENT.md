@@ -26,6 +26,9 @@ three cases) or `data/examples/chef.json` (a chef and bistro owner, three cases)
 ## 1. Facts
 
 - Nothing invented. Every number comes from the person or their documents.
+- **Only this conversation.** Facts come from what the person says or sends here, not from your
+  memory, earlier chats or their account. A previous questionnaire is used only if the person
+  sends it in this conversation.
 - **No derived numbers.** Do not compute percentages, ratios or differences from the person's
   numbers: "12 → 7 complaints" stays "12 → 7", never "−42 %"; "almost twice as many" stays in
   their words, never "×2" or "+90 %". The page carries only their numbers and wording.
@@ -63,7 +66,12 @@ questionnaire either: it asks 1–2 questions from it at a time. Aim for 3 cases
 **Questions you may not skip** (numbers from [QUESTIONNAIRE.md](QUESTIONNAIRE.md)), even when the
 person is in a hurry or the résumé seems to answer them:
 
-- past jobs, by year, latest first (2) — at the start, before the cases;
+- past jobs, by year, latest first (2) — at the start, before the cases — and one short question
+  about each place (what mattered most there);
+- who each case was for (10) — asked separately in every case, never inferred from the job or
+  from another case;
+- qualifications (12): education, licences or certificates, awards → `education`,
+  `certificates`, `awards`;
 - what they were thanked for (13);
 - the three taste questions (16): tone (strict / warm / loud), a favourite colour, what matters
   more — the cases or the path.
@@ -127,6 +135,10 @@ the interview and the result check as usual, then give the person:
 In the ordinary **Chat** mode take the no-repo-access path above straight away; do not promise to
 publish.
 
+**Before any deploy without a repo (ChatGPT Sites, the Work mode, any other path)** read the whole
+page back to the person and ask «публикуем?» / "shall we publish?". Until they say yes, the page is
+only private and with `noindex`, and you tell them plainly that it is hidden from search.
+
 ## 3. Privacy — automatic, do not work around it
 
 - Default deny: a contact appears only if its flag in `x.privacy.contacts` is `true` — `email`,
@@ -136,7 +148,9 @@ publish.
 - A recommendation appears only with `consent.given: true`. Without the author's consent, keep
   it in `data.json` with `"consent": { "given": false }`: do not delete it and do not show it.
   The build drops it before render (including the hero quote), and it is ready once consent
-  arrives. Do not disable blocks to hide it.
+  arrives. Do not disable blocks to hide it. Tell the person the review is saved and waits for
+  consent, and offer a short request they can send the author, e.g. «Можно я покажу ваш отзыв на
+  своей странице?».
 - `x.privacy.noindex` stays `true` (the default) until the person explicitly says «публикуем» /
   "open it to search". "Deploy the site" or "publish the page" is not consent to indexing.
 - `showEmployers: false` / `showDates: false` hide company names and dates everywhere.
@@ -232,17 +246,20 @@ against it) and do not weaken `privacy.ts`.
 
 Tick every item; one unticked item means go back, not build.
 
-- [ ] I asked about past jobs (at the start), what they were thanked for, and the three taste
-  questions.
+- [ ] Every fact is from this conversation; nothing from memory, earlier chats or the account.
+- [ ] I asked about past jobs (at the start) with a short question on each, who every case was
+  for (case by case), qualifications, what they were thanked for, and the three taste questions.
 - [ ] Every number on the page is the person's own; nothing computed from it (no new %, ratios,
   "×2"); estimates are marked in their words.
 - [ ] Reasons and motives are in the person's wording or were clarified by a question.
 - [ ] Every recommendation without consent is in `data.json` with `consent.given: false`, not
-  deleted and not shown.
+  deleted and not shown; I told the person and offered a request text for the author.
 - [ ] `x.privacy.noindex` is `true` unless the person said «публикуем» / "open it to search".
 - [ ] Without repo access: my reply has the whole `data.json` in one code block and the
   GitHub steps with the pencil edit, not Upload files.
 - [ ] In ChatGPT: I offered Sites only in the Work mode; in Chat I took the no-repo-access path.
+- [ ] Without a repo: I read the whole page back and asked «публикуем?»; until then it is private,
+  with `noindex`, and I said it is hidden from search.
 
 ## 9. Before publishing
 

@@ -161,7 +161,7 @@ export const PRESETS: Record<PresetName, Process> = {
 };
 
 export function resolveProcess(props: ProcessProps): Process {
-  const base: Process = props.preset ? PRESETS[props.preset] : { title: "Процесс", steps: [], exits: [], outcome: "готово" };
+  const base: Process = props.preset ? PRESETS[props.preset] : { title: "Процесс", steps: [], exits: [], outcome: "" };
   const steps = props.steps ?? base.steps;
   const ids = new Set(steps.map((step) => step.id));
   // Preset branches that point at steps the data replaced would hang off nothing.
@@ -177,6 +177,9 @@ export function resolveProcess(props: ProcessProps): Process {
     caption: props.caption ?? base.caption,
   };
 }
+
+// Without an outcome in the data the readout must not say "готово: готово".
+const done = (lead: string, outcome: string) => (outcome ? `${lead}: ${outcome}` : lead);
 
 export type StepState = "wait" | "run" | "ok" | "retry" | "bad" | "undo" | "skip";
 export type Scenario = "happy" | "retry" | "compensation" | "exit";
@@ -225,7 +228,7 @@ export function frames(process: Process, scenario: Scenario): Frame[] {
     }
     states[at] = "ok";
     runThrough(at + 1, n);
-    push(`готово после повтора: ${process.outcome}`, { outcomeOn: true });
+    push(done("готово после повтора", process.outcome), { outcomeOn: true });
   } else if (scenario === "compensation" && process.compensation) {
     const from = indexOf(process.compensation.from);
     runThrough(0, from);
@@ -245,7 +248,7 @@ export function frames(process: Process, scenario: Scenario): Frame[] {
     push(`${exit.label}${exit.reason ? `: ${exit.reason}` : ""}`, { exitOn: 0 });
   } else {
     runThrough(0, n);
-    push(`готово: ${process.outcome}`, { outcomeOn: true });
+    push(done("готово", process.outcome), { outcomeOn: true });
   }
   return out;
 }

@@ -38,7 +38,7 @@ describe("page", () => {
     expect(screen.getByText("Подтвердить у поставщика")).toBeTruthy();
     expect(screen.getByText("кафе ничего не заказало — дальше не идём")).toBeTruthy();
     expect(screen.getByText(/совпало 4 · расхождений 1 · без пары 2/)).toBeTruthy();
-    expect(screen.getByText("−83 %")).toBeTruthy();
+    expect(screen.getByText("23 → 4 %")).toBeTruthy();
   });
 
   test("reconcile rows taken from a preset are labelled as an illustration, the person's own rows are not", () => {

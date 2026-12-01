@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { resolveReconcile, totals, type ReconcileProps, type RowStatus } from "../../figures/reconcile";
+import { resolveReconcile, summary, totals, type ReconcileProps, type RowStatus } from "../../figures/reconcile";
 import { Plate, prefersReducedMotion, useInView } from "../shared";
 
 const STATUS_LABEL: Record<RowStatus, string> = { match: "совпало", mismatch: "расхожд.", "no-pair": "нет пары" };
@@ -25,7 +25,7 @@ export function ReconcileFigure({ props, fig }: { props: ReconcileProps; fig: st
 
   const done = scan < 0 || scan >= model.rows.length;
   const readout = done
-    ? `${model.rows.length} строк · совпало ${sum.match} · расхождений ${sum.mismatch} · без пары ${sum["no-pair"]}`
+    ? summary(model.rows)
     : `сверяю ${model.rows[scan].key}…`;
 
   return (

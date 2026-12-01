@@ -92,7 +92,7 @@ export function ProcessFigure({ props, fig }: { props: ProcessProps; fig: string
             </div>
           )}
           <div className="pline out" data-on={frame.outcomeOn || undefined}>
-            ✓ {process.outcome}
+            ✓ {process.outcome || "готово"}
           </div>
         </div>
       </Plate>

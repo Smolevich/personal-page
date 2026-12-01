@@ -1,3 +1,5 @@
+import { pluralRu } from "../lib/plural";
+
 export type RowStatus = "match" | "mismatch" | "no-pair";
 
 export interface Row {
@@ -126,6 +128,12 @@ export function resolveReconcile(props: ReconcileProps): Reconcile {
     rows: props.rows ?? base.rows,
     caption: props.caption ?? base.caption,
   };
+}
+
+export function summary(rows: Row[]): string {
+  const sum = totals(rows);
+  const word = pluralRu(rows.length, { one: "строка", few: "строки", many: "строк" });
+  return `${rows.length} ${word} · совпало ${sum.match} · расхождений ${sum.mismatch} · без пары ${sum["no-pair"]}`;
 }
 
 export function totals(rows: Row[]): Record<RowStatus, number> {

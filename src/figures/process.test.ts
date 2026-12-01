@@ -34,6 +34,11 @@ describe("process figure", () => {
     expect(last.readout).toContain("кафе ничего не заказало");
   });
 
+  test("without an outcome in the data the readout says 'готово' once", () => {
+    const own = resolveProcess({ steps: [{ id: "a", title: "Принять" }] });
+    expect(frames(own, "happy").at(-1)!.readout).toBe("готово");
+  });
+
   test("replacing a preset's steps drops branches that point at steps that are gone", () => {
     const own = resolveProcess({ preset: "supplier-order", steps: [{ id: "a", title: "A" }, { id: "b", title: "B" }] });
     expect(own.exits).toEqual([]);

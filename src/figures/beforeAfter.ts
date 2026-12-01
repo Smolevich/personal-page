@@ -4,6 +4,8 @@ export interface BeforeAfterMetric {
   after: number;
   unit?: string;
   better?: "lower" | "higher";
+  // The change in the person's own words ("≈ −50 %"); the page never derives one from the numbers.
+  change?: string;
 }
 
 export interface BeforeAfterProps {
@@ -15,17 +17,15 @@ export interface BeforeAfterProps {
 }
 
 export interface Change {
-  percent: number;
   text: string;
   good: boolean;
 }
 
-export function change({ before, after, better = "lower" }: BeforeAfterMetric): Change {
-  if (before === 0) return { percent: 0, text: after === 0 ? "0 %" : "новое", good: better === "higher" };
-  const percent = Math.round(((after - before) / before) * 100);
-  const good = better === "lower" ? after <= before : after >= before;
-  return { percent, text: `${percent > 0 ? "+" : percent < 0 ? "−" : ""}${Math.abs(percent)} %`, good };
-}
-
 const formatter = new Intl.NumberFormat("ru-RU");
-export const formatValue = (value: number, unit?: string) => `${formatter.format(value)}${unit ? (unit === "%" ? " %" : ` ${unit}`) : ""}`;
+const formatUnit = (unit?: string) => (unit ? (unit === "%" ? " %" : ` ${unit}`) : "");
+export const formatValue = (value: number, unit?: string) => `${formatter.format(value)}${formatUnit(unit)}`;
+
+export function change({ before, after, unit, better = "lower", change: said }: BeforeAfterMetric): Change {
+  const good = better === "lower" ? after <= before : after >= before;
+  return { text: said ?? `${formatter.format(before)} → ${formatter.format(after)}${formatUnit(unit)}`, good };
+}

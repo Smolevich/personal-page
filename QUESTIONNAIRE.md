@@ -23,7 +23,8 @@ numbers. Companies, clients and people are named only if you write "yes".
 
 Answer:
 
-**2. Where and as whom did you work before? Briefly, by year, latest first.**
+**2. Where and as whom did you work before? Briefly, by year, latest first. For each place, one
+line: what mattered most there.**
 
 Answer:
 
@@ -76,7 +77,8 @@ _If "no", we generalise, e.g. "a large pharmacy chain"._
 
 Answer:
 
-**12. What can be shown as proof: a link, photo, review, award, publication, report?**
+**12. Education, licences and certificates, awards? And what can be shown as proof: a link, photo,
+review, award, publication, report?**
 
 Answer:
 
