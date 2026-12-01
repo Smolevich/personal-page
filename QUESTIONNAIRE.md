@@ -93,6 +93,12 @@ _Only the ones you are happy for anyone to see._
 
 Answer:
 
+**16. What should the page feel like?**
+
+Tone — strict, warm or loud:
+A favourite colour:
+What matters more — the stories (cases) or the path by year:
+
 ---
 
 Done. Send your answers to the agent. It will read each story back to you and build nothing

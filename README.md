@@ -112,11 +112,20 @@ keep the origin hidden: [Why this stack](#why-this-stack).
    voice answers are fine), and builds nothing until you have confirmed your cases, so you do
    not undersell yourself.
    Start with the questionnaire [QUESTIONNAIRE.md](QUESTIONNAIRE.md): fill it in yourself in 15–20 minutes, then the agent asks only follow-ups.
+   Paste this into ChatGPT or Claude as your first message:
+   ```text
+   Work strictly by AGENT.md from this repository, step by step, skipping nothing and inventing nothing: https://github.com/Smolevich/personal-page/blob/main/AGENT.md
+   ```
    No repo access for your assistant (ChatGPT or Claude in the browser)? It cannot create the
-   repository or turn on Pages, and it should say so. It gives you the final `data.json` in one
-   block and its interview notes (`interview/answers.md`) as a file or block to keep. You do three
-   things: **Use this template → Create repository**; edit `data/data.json` on GitHub, paste,
-   **Commit**; **Settings → Pages → `gh-pages` / root**. Details: [docs/deploy.md](docs/deploy.md).
+   repository or turn on Pages, and it should say so. It gives you the whole `data.json` in one
+   code block (even if it also offers a file) and its interview notes (`interview/answers.md`) as
+   a file or block to keep. You do three things: **Use this template → Create repository**; open
+   `data/data.json` on GitHub, click the pencil (not **Upload files**), paste, **Commit**;
+   **Settings → Pages → `gh-pages` / root**. Details: [docs/deploy.md](docs/deploy.md). In
+   ChatGPT, publishing to Sites works only in the **Work** mode (**Create → Site**); in **Chat**
+   use the GitHub path.
+   Your page stays hidden from search (`noindex`) until you tell the assistant "open it to
+   search"; deploying it is not that.
 3. Put your photo in `public/character/` and set the path in `basics.image`.
 4. Check locally (below) and publish with [docs/deploy.md](docs/deploy.md): GitHub Pages,
    Cloudflare Pages with your own domain, your own server behind Cloudflare Tunnel, or locally

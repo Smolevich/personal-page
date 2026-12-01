@@ -1,5 +1,9 @@
 # AGENT.md — how to build someone's page with this template
 
+> **You work strictly by this file.** The rules below are required steps, not advice; do not
+> skip, reorder or soften them. If a rule gets in the way or is unclear, ask the person; do not
+> decide on your own. Before building, go through the [self-check](#self-check) item by item.
+
 The template exists to let anyone — in IT or not — lay out their experience as compactly,
 truthfully and clearly as possible, for themselves and for others. A cook, a teacher, a nurse
 or an engineer get the same blocks; only the words and the figures' presets differ.
@@ -22,8 +26,15 @@ three cases) or `data/examples/chef.json` (a chef and bistro owner, three cases)
 ## 1. Facts
 
 - Nothing invented. Every number comes from the person or their documents.
-- An estimate is marked: `≈ 20 %` or a range. No number — write the result in words. The build
-  then warns that a result has no number; that warning is fine, a made-up number is not.
+- **No derived numbers.** Do not compute percentages, ratios or differences from the person's
+  numbers: "12 → 7 complaints" stays "12 → 7", never "−42 %"; "almost twice as many" stays in
+  their words, never "×2" or "+90 %". The page carries only their numbers and wording.
+- An estimate is marked as one in the person's words: `≈ 20 %` or a range. No number — write the
+  result in words. The build then warns that a result has no number; that warning is fine, a
+  made-up number is not.
+- **No reworded reasons.** A motive or reason goes on the page in the person's wording ("guests
+  would have noticed sooner" is not "shifts it onto guests"). If it needs shortening and the
+  meaning could shift, ask a clarifying question instead of paraphrasing.
 - Employers, clients and people are named only with permission; under an NDA, generalise.
 - Put where facts came from in `x.sources` (`resume`, `linkedin`, `chat:<id>`, `self`).
 
@@ -48,6 +59,14 @@ back in the person's words and get «верно» or a correction → only then 
 per message, two at most; never a list of twenty. A chat assistant does not paste the whole
 questionnaire either: it asks 1–2 questions from it at a time. Aim for 3 cases, each with situation → decision
 → why → result; fewer only with a one-line note in the report saying why.
+
+**Questions you may not skip** (numbers from [QUESTIONNAIRE.md](QUESTIONNAIRE.md)), even when the
+person is in a hurry or the résumé seems to answer them:
+
+- past jobs, by year, latest first (2) — at the start, before the cases;
+- what they were thanked for (13);
+- the three taste questions (16): tone (strict / warm / loud), a favourite colour, what matters
+  more — the cases or the path.
 
 ### Save everything to `interview/answers.md`
 
@@ -94,13 +113,19 @@ You cannot create the repository, edit files or enable Pages, so say so plainly 
 the interview and the result check as usual, then give the person:
 
 1. The steps: open https://github.com/Smolevich/personal-page → **Use this template → Create a new
-   repository** (Public) → open `data/data.json` → pencil icon, replace all with your JSON →
-   **Commit changes** → **Settings → Pages → Source: Deploy from a branch → `gh-pages` / `(root)`**
-   (after the first green deploy in the Actions tab; details in [docs/deploy.md](docs/deploy.md)).
-2. The final `data.json` in **one** code block, ready to copy, checked against
-   `schema/data.schema.json` as far as you can.
+   repository** (Public) → open `data/data.json` → **pencil icon** (edit in the browser, not
+   **Upload files**), replace all with your JSON → **Commit changes** → **Settings → Pages →
+   Source: Deploy from a branch → `gh-pages` / `(root)`** (after the first green deploy in the
+   Actions tab; details in [docs/deploy.md](docs/deploy.md)).
+2. The final `data.json` **in full, in one code block** in your reply, ready to copy, checked
+   against `schema/data.schema.json` as far as you can. Always, even if you also offer it as a
+   downloadable file: a file link can expire, the block cannot.
 3. The content of `interview/answers.md` as a separate downloadable file or copyable block. The
    folder is git-ignored, so it is the only copy of the raw answers.
+
+**In ChatGPT:** publishing to Sites works only in the **Work** mode (**Create → Site**, `@Sites`).
+In the ordinary **Chat** mode take the no-repo-access path above straight away; do not promise to
+publish.
 
 ## 3. Privacy — automatic, do not work around it
 
@@ -108,11 +133,12 @@ the interview and the result check as usual, then give the person:
   `phone`, `website` (for `basics.url`) and each profile network in lower case (`telegram`,
   `linkedin`, `github`, `instagram`…). Do not type contacts into prose (`x.contact.text`, the
   summary); the build warns if you do.
-- A recommendation appears only with `consent.given: true`. If the person has not asked the
-  author yet, keep it in the file with `"consent": { "given": false }` — it is dropped before
-  render (including the hero quote), and it is ready once consent arrives. Do not disable
-  blocks to hide it.
-- `x.privacy.noindex` stays `true` (the default) until the person says «публикуем».
+- A recommendation appears only with `consent.given: true`. Without the author's consent, keep
+  it in `data.json` with `"consent": { "given": false }`: do not delete it and do not show it.
+  The build drops it before render (including the hero quote), and it is ready once consent
+  arrives. Do not disable blocks to hide it.
+- `x.privacy.noindex` stays `true` (the default) until the person explicitly says «публикуем» /
+  "open it to search". "Deploy the site" or "publish the page" is not consent to indexing.
 - `showEmployers: false` / `showDates: false` hide company names and dates everywhere.
 - `src/lib/privacy.ts` enforces all of this before anything is rendered or bundled.
 
@@ -122,8 +148,8 @@ the interview and the result check as usual, then give the person:
 1. `npm ci`, then `npm test` — green before you change anything.
 2. Copy the closest example over `data/data.json` and replace its content with the person's.
    Remove `alternates` and the example's `switcher` unless the person wants them.
-3. Ask three questions about taste: tone (strict / warm / loud), a favourite colour, what
-   matters more (cases or the path). Map them to a style (section 6).
+3. Map the three taste answers (questionnaire, 16) to a style (section 6); the colour goes to
+   `x.theme.tokens.accent`.
 4. `npm test && npm run build`. Build errors name the exact field (`x.cases[1].figure.props/preset
    must be equal to one of the allowed values: …`).
 5. Look at the page with `npm run preview` at **375 px and 1280 px**: no horizontal scroll, the
@@ -179,7 +205,8 @@ font pair), a figure style, a hero variant and a layout, with a line on whom it 
   A portrait hero needs `basics.image`; a number hero needs `x.hero.facts[0]`; a timeline hero
   needs dated `work`.
 - `x.theme.tokens` (`accent`, `accentSoft`, `bg`, `ink`, `fontDisplay`, `fontText`) recolours
-  without touching CSS.
+  without touching CSS, in every style. `accent` alone is enough: link, highlight and figure
+  shades are derived from it; `accentSoft` overrides the derived light fill.
 - Deeper: palettes live in `src/theme/tokens.css` and `src/theme/looks.css`, the other axes in
   `looks.css`, keyed by `data-skin` / `data-figure` / `data-hero` / `data-layout` on `.pp`.
 
@@ -200,7 +227,24 @@ A new preset for `process` or `reconcile`: add it to `PRESETS` in `src/figures/p
 Do not change the meaning of existing fields in `schema/data.schema.json` (find-job exports
 against it) and do not weaken `privacy.ts`.
 
-## 8. Before publishing
+<a id="self-check"></a>
+## 8. Self-check before building
+
+Tick every item; one unticked item means go back, not build.
+
+- [ ] I asked about past jobs (at the start), what they were thanked for, and the three taste
+  questions.
+- [ ] Every number on the page is the person's own; nothing computed from it (no new %, ratios,
+  "×2"); estimates are marked in their words.
+- [ ] Reasons and motives are in the person's wording or were clarified by a question.
+- [ ] Every recommendation without consent is in `data.json` with `consent.given: false`, not
+  deleted and not shown.
+- [ ] `x.privacy.noindex` is `true` unless the person said «публикуем» / "open it to search".
+- [ ] Without repo access: my reply has the whole `data.json` in one code block and the
+  GitHub steps with the pencil edit, not Upload files.
+- [ ] In ChatGPT: I offered Sites only in the Work mode; in Chat I took the no-repo-access path.
+
+## 9. Before publishing
 
 - `npm test` and `npm run build` are green.
 - No horizontal scroll at 375 px; the chosen style reads well.

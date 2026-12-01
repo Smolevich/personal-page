@@ -100,12 +100,20 @@ flowchart TD
    можно голосом), и ничего не соберёт, пока вы не подтвердите кейсы, чтобы вы не преуменьшили
    свой опыт.
    Начните с анкеты [QUESTIONNAIRE.ru.md](QUESTIONNAIRE.ru.md): заполните её сами за 15–20 минут, потом агент задаст только уточнения.
+   Первым сообщением в ChatGPT или Claude вставьте:
+   ```text
+   Работай строго по AGENT.md из этого репозитория, по шагам, ничего не пропуская и не додумывая: https://github.com/Smolevich/personal-page/blob/main/AGENT.md
+   ```
    У ассистента нет доступа к репозиторию (ChatGPT или Claude в браузере)? Он не может сам создать
-   репозиторий и включить Pages и должен прямо это сказать. Он выдаёт готовый `data.json` одним
-   блоком, а свои заметки интервью (`interview/answers.md`) — файлом или блоком, чтобы вы их
-   сохранили. От вас три шага: **Use this template → Create repository**; на GitHub открыть
-   `data/data.json`, вставить, **Commit**; **Settings → Pages → `gh-pages` / root**. Подробности:
-   [docs/deploy.md](docs/deploy.md).
+   репозиторий и включить Pages и должен прямо это сказать. Он выдаёт `data.json` целиком одним
+   блоком кода (даже если даёт ещё и файл), а свои заметки интервью (`interview/answers.md`) —
+   файлом или блоком, чтобы вы их сохранили. От вас три шага: **Use this template → Create
+   repository**; на GitHub открыть `data/data.json`, нажать карандаш (не **Upload files**),
+   вставить, **Commit**; **Settings → Pages → `gh-pages` / root**. Подробности:
+   [docs/deploy.md](docs/deploy.md). В ChatGPT опубликовать в Sites можно только в режиме
+   **«Работа»** (**Создать → Сайт**); в обычном **«Чате»** — путь через GitHub.
+   Страница скрыта от поиска (`noindex`), пока вы не скажете ассистенту «открыть для поиска»;
+   «разверни сайт» — это не то же самое.
 3. Положите фото в `public/character/` и укажите путь в `basics.image`.
 4. Проверьте локально (ниже) и опубликуйте по [docs/deploy.md](docs/deploy.md): GitHub Pages,
    Cloudflare Pages со своим доменом, свой сервер через Cloudflare Tunnel или локально в Docker.
