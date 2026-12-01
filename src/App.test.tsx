@@ -106,6 +106,19 @@ describe("page", () => {
     const html = renderToString(<App data={aPage({ theme: { tokens: { accent: "#ff00aa" } } })} />);
     expect(html).toContain("--acc:#ff00aa");
   });
+
+  // Regression: in editorial the accent only reached thin rules; links, bold words and the
+  // portrait initials read --acc-ink, so the page kept the palette's own brick red.
+  test("an accent override also recolours accent text and fills", () => {
+    const html = renderToString(<App data={aPage({ theme: { style: "editorial", tokens: { accent: "#ff00aa" } } })} />);
+    for (const name of ["--acc-ink", "--acc-soft", "--acc-top", "--acc-s0"])
+      expect(html).toMatch(new RegExp(`${name}:[^;"]*#ff00aa`));
+  });
+
+  test("an explicit accentSoft wins over the one derived from accent", () => {
+    const html = renderToString(<App data={aPage({ theme: { tokens: { accent: "#ff00aa", accentSoft: "#fde" } } })} />);
+    expect(html).toContain("--acc-soft:#fde");
+  });
 });
 
 describe("head", () => {

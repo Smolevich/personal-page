@@ -31,8 +31,26 @@ const TOKEN_VAR: Record<string, string> = {
 const SIDEBAR = new Set(["hero", "stats", "contact"]);
 const STORAGE_KEY = "personal-page:style";
 
-export const tokenStyle = (theme?: Theme): CSSProperties =>
-  Object.fromEntries(Object.entries(theme?.tokens ?? {}).map(([key, value]) => [TOKEN_VAR[key], value])) as CSSProperties;
+// Every palette pairs --acc with darker text and lighter fills; without these the accent only
+// reached thin rules and the palette's own colour stayed on links, bold words and figures.
+const accentFamily = (accent: string): Record<string, string> => {
+  const mix = (share: number, base: string) => `color-mix(in srgb, ${accent} ${share}%, ${base})`;
+  return {
+    "--acc-ink": mix(85, "#000"),
+    "--acc-soft": mix(14, "var(--bg)"),
+    "--acc-top": mix(24, "var(--surface)"),
+    "--acc-s0": mix(55, "var(--surface)"),
+    "--acc-s1": mix(47, "var(--surface)"),
+    "--acc-s2": mix(39, "var(--surface)"),
+    "--acc-s3": mix(31, "var(--surface)"),
+  };
+};
+
+export const tokenStyle = (theme?: Theme): CSSProperties => {
+  const tokens = theme?.tokens ?? {};
+  const explicit = Object.fromEntries(Object.entries(tokens).map(([key, value]) => [TOKEN_VAR[key], value]));
+  return { ...(tokens.accent ? accentFamily(tokens.accent) : {}), ...explicit } as CSSProperties;
+};
 
 const isStyle = (value: unknown, allowed: string[]): value is string => allowed.includes(value as string);
 

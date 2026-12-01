@@ -68,6 +68,8 @@
 - есть минимум 3 кейса, в каждом ситуация → решение → почему → результат (меньше — только
   если человек правда больше не вспомнил; тогда напишите в отчёте, почему);
 - каждый кейс пересказан и подтверждён, проверка результата выше пройдена;
+- заданы обязательные вопросы анкеты: прошлые места работы (2, в начале), за что благодарили
+  (13), три вопроса про вкус (16);
 - пройдена самопроверка (раздел 7), названия и контакты разрешены явно.
 
 **Когда продолжать, а когда остановиться.** Продолжайте, пока ответ не отвечает на ступени
@@ -83,14 +85,18 @@
 
 ### Правила честности — до первого вопроса
 
-1. **Ни одной выдуманной цифры.** Цифра — только со слов человека или из документа.
+1. **Ни одной выдуманной цифры.** Цифра — только со слов человека или из документа. Новых
+   цифр из его цифр не вычисляем: «12 → 7» не превращаем в «−42 %», «почти вдвое» не
+   превращаем в «×2».
 2. **Оценка помечается.** Если человек говорит «примерно», пишем `≈ 20 %` или диапазон
    «15–25 %»; без цифры — словами («заметно меньше жалоб»).
 3. **Имена — с разрешения.** Работодателей, клиентов, коллег на странице называем, только
    если человек сказал «можно». Иначе обобщаем: «федеральная сеть аптек», «крупный банк».
 4. **NDA соблюдаем.** Если проект под соглашением — убираем названия и точные суммы, оставляем
    суть («сократили расходы на логистику примерно на треть»).
-5. **Свои слова человека** важнее красивых. Перефразируем только для ясности.
+5. **Свои слова человека** важнее красивых. Причины и мотивы не пересказываем по смыслу
+   («гости заметили бы раньше» ≠ «перекладывает на гостей»): его формулировка или уточняющий
+   вопрос.
 6. **«Мы» и «я» различаем.** Спрашиваем: «что из этого делали лично вы?»
 
 ### 1. Разогрев: по местам работы
@@ -321,6 +327,8 @@ to leave it out.
 - at least 3 cases, each with situation → decision → why → result (fewer only if the person truly
   has no more; say why in the report);
 - every case read back and confirmed, the result check above done;
+- the required questionnaire questions asked: past jobs (2, at the start), what they were
+  thanked for (13), the three taste questions (16);
 - the self-check (section 7) done, names and contacts explicitly allowed or generalised.
 
 **Continue or stop.** Continue while an answer leaves a ladder step empty. Change topic when two
@@ -335,13 +343,16 @@ material on this" in the report and invent nothing.
 
 ### Honesty rules, before the first question
 
-1. **No invented numbers.** A number comes from the person or a document.
+1. **No invented numbers.** A number comes from the person or a document. Compute nothing
+   new from it: "12 → 7" never becomes "−42 %", "almost twice" never becomes "×2".
 2. **Mark estimates.** "About" becomes `≈ 20 %` or a range "15–25 %"; with no number, say it in
    words ("noticeably fewer complaints").
 3. **Names need permission.** Employers, clients and colleagues are named only if the person
    says so; otherwise generalise ("a national pharmacy chain").
 4. **Respect NDAs.** Drop names and exact sums, keep the substance.
-5. **The person's own words** over polished ones.
+5. **The person's own words** over polished ones. Never reword a reason or motive by its
+   meaning ("guests would have noticed sooner" is not "shifts it onto guests"): their wording,
+   or a clarifying question.
 6. **Separate "we" from "I":** "What did you do yourself?"
 
 ### 1. Warm-up by timeline
