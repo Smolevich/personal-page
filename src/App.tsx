@@ -4,6 +4,7 @@ import { LookContext } from "./blocks/lookContext";
 import { FIGURES, SECTIONS } from "./blocks/registry";
 import { initials } from "./blocks/shared";
 import { fontsHref, resolveLook, type Look } from "./lib/look";
+import { describeSources, pageLang } from "./lib/sources";
 import { ALL_STYLE_NAMES, ALL_STYLES, themeByName, themeCss } from "./lib/themes";
 import type { BlockRef, PageData, Theme } from "./lib/types";
 import "./figures/iso/iso.css";
@@ -186,7 +187,7 @@ export function App({ data }: { data: PageData }) {
           </nav>
           <main id="top">{body}</main>
           <footer className="foot">
-            {data.x.sources?.length ? <>Откуда факты: {data.x.sources.join(", ")}. </> : null}
+            {data.x.sources?.length ? <>{describeSources(data.x.sources, pageLang([data.basics.label, data.basics.summary]))} </> : null}
             Сделано на <a href="https://github.com/Smolevich/personal-page">personal-page</a> — каркасе персональной страницы
             человека, из IT и не только.
           </footer>

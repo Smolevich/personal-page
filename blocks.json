@@ -477,7 +477,7 @@
     {
       "type": "before-after",
       "kind": "figure",
-      "purpose": "Paired bars: each metric before and after, with the change in percent.",
+      "purpose": "Paired bars: each metric before and after, with the change as \"before → after\" or in the person's own words.",
       "use": "When the result is a set of measured improvements: latency, cost, error rate, time to do something.",
       "props": {
         "type": "object",
@@ -530,6 +530,10 @@
                     "higher"
                   ],
                   "default": "lower"
+                },
+                "change": {
+                  "type": "string",
+                  "description": "The change exactly as the person said it, e.g. \"≈ −50 %\". Without it the figure shows \"25 → 12 мин\"; it never computes a percent."
                 }
               }
             }
