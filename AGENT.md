@@ -27,7 +27,7 @@ three cases) or `data/examples/chef.json` (a chef and bistro owner, three cases)
 
 - Nothing invented. Every number comes from the person or their documents.
 - **Only this conversation.** Facts come from what the person says or sends here, not from your
-  memory, earlier chats or their account. A previous questionnaire is used only if the person
+  memory, earlier chats or their account. A previous questionnaire or résumé is used only if the person
   sends it in this conversation.
 - **No derived numbers.** Do not compute percentages, ratios or differences from the person's
   numbers: "12 → 7 complaints" stays "12 → 7", never "−42 %"; "almost twice as many" stays in
@@ -52,28 +52,29 @@ People undersell themselves. Follow **[INTERVIEW.md](INTERVIEW.md)**: the proces
 at a time, a follow-up ladder, playback, minimum depth, stop rules), honesty rules, a warm-up by
 job, probes that surface hidden impact, probes per field, before/after numbers and a self-check.
 
-The flow in short: send **[QUESTIONNAIRE.md](QUESTIONNAIRE.md)** → the person fills it in on their own → you
-read it and ask only targeted follow-ups with the ladder (what exactly you did / for whom / what
-changed / number or proof / why this way), one empty step at a time → read each case back and get
-«верно» or a correction → the gate → build. If the person prefers talking, fall back to the
-chat-only interview: send the opening message → warm up by job → for each case climb the ladder
-(what exactly you did / for whom / what changed / number or proof / why this way) → read the case
-back in the person's words and get «верно» or a correction → only then write it down. One question
-per message, two at most; never a list of twenty. A chat assistant does not paste the whole
-questionnaire either: it asks 1–2 questions from it at a time. Aim for 3 cases, each with situation → decision
-→ why → result; fewer only with a one-line note in the report saying why.
+**First message from the person.** Find the interview rules yourself (this file and
+[INTERVIEW.md](INTERVIEW.md)); do not ask where they are and do not send a form. Reply with one
+short opening question in the person's language: what they do now, where, and what a normal day
+looks like. If they already said their profession, do not ask it again: ask about the first gap
+(past jobs, a first story). Then one question per message, two at most, never a list. For each
+case climb the ladder (what exactly you did / for whom / what changed / number or proof / why this
+way), read the case back in the person's words and get «верно» or a correction, and only then
+write it down. If the person sends their own filled-in answers, a résumé or an old questionnaire
+as an input document, use the facts already given and ask only about what is missing. Aim for 3
+cases, each with situation → decision → why → result; fewer only with a one-line note in the
+report saying why.
 
-**Questions you may not skip** (numbers from [QUESTIONNAIRE.md](QUESTIONNAIRE.md)), even when the
+**Topics you may not skip** (the topics of [QUESTIONNAIRE.md](QUESTIONNAIRE.md), used as a reference, never sent as a form), even when the
 person is in a hurry or the résumé seems to answer them:
 
-- past jobs, by year, latest first (2) — at the start, before the cases — and one short question
+- past jobs, by year, latest first — at the start, before the cases — and one short question
   about each place (what mattered most there);
-- who each case was for (10) — asked separately in every case, never inferred from the job or
+- who each case was for — asked separately in every case, never inferred from the job or
   from another case;
-- qualifications (12): education, licences or certificates, awards → `education`,
+- qualifications: education, licences or certificates, awards → `education`,
   `certificates`, `awards`;
-- what they were thanked for (13);
-- the three taste questions (16): tone (strict / warm / loud), a favourite colour, what matters
+- what they were thanked for;
+- the three taste questions: tone (strict / warm / loud), a favourite colour, what matters
   more — the cases or the path.
 
 ### Save everything to `interview/answers.md`
@@ -82,7 +83,7 @@ From the first message, keep a running log in `interview/answers.md` (start it f
 [`interview/answers.example.md`](interview/answers.example.md)). Append as you go, never overwrite
 or rewrite earlier entries, and date each entry:
 
-- the questionnaire answers, verbatim;
+- the person's own answers (and any filled-in questionnaire they sent), verbatim;
 - every follow-up question and the person's answer;
 - each case you read back, with every fact marked `confirmed`, `estimate ≈` or `not confirmed`.
 
@@ -162,7 +163,7 @@ only private and with `noindex`, and you tell them plainly that it is hidden fro
 1. `npm ci`, then `npm test` — green before you change anything.
 2. Copy the closest example over `data/data.json` and replace its content with the person's.
    Remove `alternates` and the example's `switcher` unless the person wants them.
-3. Map the three taste answers (questionnaire, 16) to a style (section 6); the colour goes to
+3. Map the three taste answers (the taste questions) to a style (section 6); the colour goes to
    `x.theme.tokens.accent`.
 4. `npm test && npm run build`. Build errors name the exact field (`x.cases[1].figure.props/preset
    must be equal to one of the allowed values: …`).

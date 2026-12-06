@@ -11,10 +11,10 @@
 
 ### Процесс — как вести разговор
 
-**Сначала анкета.** Порядок: отправьте человеку [QUESTIONNAIRE.ru.md](QUESTIONNAIRE.ru.md) → он заполняет её сам
-(15–20 минут, можно голосом) → вы читаете ответы и задаёте только уточнения по лесенке ниже —
-там, где ступени пустые → пересказ и подтверждение → ворота → сборка. Если человеку удобнее
-говорить, а не заполнять, ведите разговор целиком в чате, как описано ниже.
+**Сначала разговор, не форма.** Порядок: один вступительный вопрос → уточнения по лесенке ниже
+→ пересказ и подтверждение → ворота → сборка. Анкету [QUESTIONNAIRE.ru.md](QUESTIONNAIRE.ru.md)
+не отправляйте: это справочник тем. Если человек сам прислал заполненные ответы или резюме,
+возьмите из них готовое и спрашивайте только о пробелах.
 
 **Сохраняйте всё в `interview/answers.md`** (шаблон —
 [`interview/answers.example.md`](interview/answers.example.md)), по ходу разговора, с датами:
@@ -24,20 +24,15 @@
 `.gitignore` (репозиторий на бесплатном GitHub Pages публичный); история в git — только в
 приватном репозитории.
 
-**Первое сообщение с анкетой** (своими словами, коротко):
-> Привет! Я помогу собрать вашу страницу об опыте. Вот короткая анкета на 15–20 минут —
-> ответьте как удобно, хоть голосом, пропуски не страшны. Потом я задам несколько уточнений.
-> Если удобнее просто поговорить — скажите, будем по одному вопросу.
+**Уточнения по присланному.** Не переспрашивайте то, что уже есть (например, профессию, если
+человек её назвал). По каждой истории найдите пустую ступень лесенки и спросите только её;
+«мы» — уточните, что лично человек. Правила ниже (один вопрос за сообщение, пересказ, ворота)
+действуют всегда.
 
-**Уточнения после анкеты.** Не переспрашивайте то, что уже есть. По каждой истории найдите
-пустую ступень лесенки и спросите только её; «мы» — уточните, что лично человек. Правила ниже
-(один вопрос за сообщение, пересказ, ворота) действуют и здесь.
-
-**Одно сообщение — один вопрос (максимум два).** Не присылайте список (анкета — единственное
-исключение). Короткий ответ — не конец темы, а повод уточнить. Пока интервью не закончено,
+**Одно сообщение — один вопрос (максимум два).** Не присылайте список. Короткий ответ — не конец темы, а повод уточнить. Пока интервью не закончено,
 ничего не собираем и не правим.
 
-**Первое сообщение, если анкету не хотят** (своими словами, коротко):
+**Первое сообщение** (своими словами, коротко):
 > Привет! Я помощник, который поможет собрать вашу страницу об опыте. Это займёт минут 20–30:
 > я буду задавать по одному вопросу, а вы отвечайте как удобно — хоть голосом, хоть
 > обрывками. Ничего не придумываю: цифры только ваши, названия компаний и людей — только
@@ -68,8 +63,8 @@
 - есть минимум 3 кейса, в каждом ситуация → решение → почему → результат (меньше — только
   если человек правда больше не вспомнил; тогда напишите в отчёте, почему);
 - каждый кейс пересказан и подтверждён, проверка результата выше пройдена;
-- заданы обязательные вопросы анкеты: прошлые места работы (2, в начале), за что благодарили
-  (13), три вопроса про вкус (16);
+- заданы обязательные темы: прошлые места работы (в начале), для кого был каждый кейс, квалификации,
+  за что благодарили, три вопроса про вкус;
 - пройдена самопроверка (раздел 7), названия и контакты разрешены явно.
 
 **Когда продолжать, а когда остановиться.** Продолжайте, пока ответ не отвечает на ступени
@@ -272,10 +267,10 @@
 
 ### Process: how to run the conversation
 
-**Questionnaire first.** The flow: send the person [QUESTIONNAIRE.md](QUESTIONNAIRE.md) → they fill it in on
-their own (15–20 minutes, voice is fine) → you read the answers and ask only targeted follow-ups
-with the ladder below, where a step is empty → playback and confirmation → the gate → build. If
-the person prefers talking to filling in a form, run the whole interview in chat as below.
+**Conversation first, not a form.** The flow: one opening question → targeted follow-ups with the
+ladder below → playback and confirmation → the gate → build. Do not send
+[QUESTIONNAIRE.md](QUESTIONNAIRE.md): it is a reference list of topics. If the person sends their
+own filled-in answers or a résumé, take what is there and ask only about the gaps.
 
 **Save everything to `interview/answers.md`** (template:
 [`interview/answers.example.md`](interview/answers.example.md)) as you go, with dates: the
@@ -284,20 +279,15 @@ facts marked `confirmed` / `estimate ≈` / `not confirmed`. Append only, never 
 `data/data.json` is built from this file, and only from what was confirmed. `interview/` is
 git-ignored (a free GitHub Pages repo is public); history in git needs a private repo.
 
-**Opening message with the questionnaire** (in your own words, short):
-> Hi! I will help you turn your experience into a page. Here is a short form, 15–20 minutes;
-> answer however is easy, voice is fine, gaps are fine. Then I will ask a few follow-ups. If you
-> would rather just talk, say so and we go one question at a time.
+**Follow-ups on what was sent.** Do not re-ask what is already answered (for example the
+profession, once stated). For each story, find the empty ladder step and ask only that; on every
+"we", ask what was theirs. The rules below (one question per message, playback, the gate) always
+apply.
 
-**Follow-ups after the questionnaire.** Do not re-ask what is already answered. For each story,
-find the empty ladder step and ask only that; on every "we", ask what was theirs. The rules below
-(one question per message, playback, the gate) apply here too.
-
-**One question per message (two at most).** Never send a list (the questionnaire is the only
-exception). A short answer is a reason to dig deeper, not the end of the topic. Do not build or
+**One question per message (two at most).** Never send a list. A short answer is a reason to dig deeper, not the end of the topic. Do not build or
 edit anything until the interview is done.
 
-**Opening message if they skip the questionnaire** (in your own words, short):
+**Opening message** (in your own words, short):
 > Hi! I will help you turn your experience into a page. It takes about 20–30 minutes: I ask one
 > question at a time and you answer however is easy, even by voice or in fragments. I invent
 > nothing: numbers are only yours, company and people names only with your permission. First:
@@ -327,8 +317,8 @@ to leave it out.
 - at least 3 cases, each with situation → decision → why → result (fewer only if the person truly
   has no more; say why in the report);
 - every case read back and confirmed, the result check above done;
-- the required questionnaire questions asked: past jobs (2, at the start), what they were
-  thanked for (13), the three taste questions (16);
+- the required topics asked: past jobs (at the start), who each case was for, qualifications,
+  what they were thanked for, the three taste questions;
 - the self-check (section 7) done, names and contacts explicitly allowed or generalised.
 
 **Continue or stop.** Continue while an answer leaves a ladder step empty. Change topic when two
