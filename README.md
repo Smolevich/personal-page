@@ -111,7 +111,6 @@ keep the origin hidden: [Why this stack](#why-this-stack).
    [INTERVIEW.md](INTERVIEW.md), in your language, one question at a time (about 20–30 minutes,
    voice answers are fine), and builds nothing until you have confirmed your cases, so you do
    not undersell yourself.
-   Start with the questionnaire [QUESTIONNAIRE.md](QUESTIONNAIRE.md): fill it in yourself in 15–20 minutes, then the agent asks only follow-ups.
    Paste this into ChatGPT or Claude as your first message:
    ```text
    Work strictly by AGENT.md from this repository, step by step, skipping nothing and inventing nothing: https://github.com/Smolevich/personal-page/blob/main/AGENT.md

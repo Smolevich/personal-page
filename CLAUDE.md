@@ -1,8 +1,10 @@
 # personal-page
 
 Template for a personal page: `data/data.json` → prerendered static site. What it is:
-[README](README.md). **Filling it for a person: [AGENT.md](AGENT.md).** How code is written
+[README](README.md). **Filling it for a person: follow the rules imported below.** How code is written
 here: [docs/conventions.md](docs/conventions.md).
+
+@AGENT.md
 
 ## Done means the checks pass
 
